@@ -60,7 +60,10 @@ def main(minw=0.004):
     dmax = max(sum(max(abs(x[0] - QF), abs(x[1] - QF)) for x in s) / 2 for s in surv)
     print(f'm0={M0} B={B} mu={MU} nu={NU}: boxes={n}, surviving={len(surv)}, time={time.time()-t:.1f}s')
     print(f'WINDOW every area in [{amin:.6f}, {amax:.6f}];  Delta <= {dmax:.6f}')
-    print('RESULT True')
+    # the later checks (layouts_pen.py, hpen.py) use the window [0.635, 0.939]
+    ok = amin >= 0.635 and amax <= 0.939 and dmax <= 0.154
+    print(f'checks window within [0.635, 0.939] and Delta <= 0.154: {ok}')
+    print(f'RESULT {ok}')
     return amin, amax
 
 

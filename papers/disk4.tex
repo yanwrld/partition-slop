@@ -219,7 +219,7 @@ The Euclidean curvature of the geodesic through $x$ with unit normal $n$ is $\ka
 Layout & Lower bound on $L$ & Excess over $\Lstar$\\
 \midrule
 $n_\partial\le2$ & $\pi+I(\pi/4)\ge4.89175$ & $0.946$\\
-$n_\partial=3$ & $(\pi+3I(\pi/4))/2\ge4.19604$ & $0.250$\\
+$n_\partial=3$ & $(\pi+3I(\pi/4))/2\ge4.19603$ & $0.250$\\
 $n_\partial=4$, H (two junctions) & --- (Steps 2--4) & ---\\
 $n_\partial=4$, Y plus a chord & $2I(\pi/4)+1\ge4.50032$ & $0.555$\\
 $n_\partial=4$, three chords (star) & $3I(\pi/4)\ge5.25048$ & $1.305$\\
@@ -246,7 +246,7 @@ with $\Delta$ the angular distance from $t$ to $\arg b$. The four arcs of $H_s$ 
 \end{itemize}
 Both are checked in ball arithmetic (\texttt{step3.py}, log \texttt{step3.log}, under a second).
 
-\emph{Step 4 (uniqueness; computer-assisted).} On $s\in[0,0.99]$ and $b$ in the quarter disk $|b|\le0.95$, the three equations ``area $=\pi/4$'' have exactly one solution, $s=\sstar$, $b=0$. A Krawczyk test \cite{Krawczyk} shows that the box $|s-\sstar|\le0.0101$, $|\operatorname{Re}b|\le0.0101$, $|\operatorname{Im}b|\le0.0101$ contains exactly one zero (\texttt{krawczyk.log}). A branch and bound over the rest of the search region (3152 boxes, none unresolved, \texttt{bb\_final.log}) excludes every box by arc-angle or area enclosures. The degenerate case $s=0$ is inside the search region and is excluded there.
+\emph{Step 4 (uniqueness; computer-assisted).} On $s\in[0,0.99]$ and $b$ in the quarter disk $|b|\le0.95$, the three equations ``area $=\pi/4$'' have exactly one solution, $s=\sstar$, $b=0$. A Krawczyk test \cite{Krawczyk} shows that the box $|s-\sstar|\le0.01$, $|\operatorname{Re}b|\le0.01$, $|\operatorname{Im}b|\le0.01$ contains exactly one zero (\texttt{krawczyk.log}). A branch and bound over the rest of the search region (3152 boxes, none unresolved, \texttt{bb\_final.log}) excludes every box by arc-angle or area enclosures, or because it lies outside $|b|\le0.95$ or inside the Krawczyk box. The degenerate case $s=0$ is inside the search region and is excluded there.
 \end{proof}
 
 \begin{remark}
@@ -351,7 +351,7 @@ m\ge2.45396682,\quad B\le0.588813,\quad \mathrm{Lip}\le1.91697,\quad \eta(t_0)\g
 so $\eta(t_0)-\mathrm{Lip}\ge10.2524>B/t_0=9.8136$, which gives (a), and in (b) the smallest margin over 95 subintervals is $0.0397>0$.
 \end{proof}
 
-The same certificate with $t_0=0.05$ fails narrowly (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_005.log}), and numerically the limit of this method is about $0.046$.
+The same certificate with $t_0=0.05$ fails (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_005.log}).
 
 \section{Connectedness via a penalized problem}\label{sec:gap}
 
@@ -409,7 +409,7 @@ For (b) we cover $\{(x,T):T\ge t_0,\ 0\le x\le\pi-T\}$ by cells and bound $\rho$
 
 All of this is checked in ball arithmetic (\texttt{stray/pen\_stray.py}, log \texttt{stray/pen\_stray.log}). The lower bounds for $\tilde\Phi$ come from a table over 1224 cells of $[0,\pi]$; below $t=0.02$ we use $\tilde\Phi(t)/t\ge I(t)/t\ge I(0.02)/0.02$, and above $t=2.6$ the complement form $\tilde\Phi(t)\ge2\pi\lambda+\min_\theta\bigl(K(\theta,\pi-t)-\lambda\theta\bigr)$, which follows from $K(\theta,t)=K(2\pi-\theta,\pi-t)$. The certificate gives
 \[
-m_0\ge2.45383501,\quad B\le0.589340,\quad \Lambda\le1.99621,\quad \tilde\eta(t_0)\ge12.01701,
+m_0\ge2.4538350,\quad B\le0.589341,\quad \Lambda\le1.99621,\quad \tilde\eta(t_0)\ge12.01701,
 \]
 so (a1) reads $10.0208>9.8223$, (a2) reads $0.17076\ge0.09623$, (a3) holds, and in (b) the smallest margin over 303{,}659 cells is $0.0303$.
 \end{proof}
@@ -460,7 +460,7 @@ Every minimizer of $F$ has connected regions.
 \end{corollary}
 
 \begin{proof}
-Let $E$ be a minimizer with stray area $T>0$. By Proposition~\ref{prop:penstray}, $T<t_0$, and since $I(t)/t$ is decreasing, $I(T)/(4T)\ge I(t_0)/(4t_0)\ge2.44271>\mu$ (\texttt{stray/pen\_stray.log}). By Lemma~\ref{lem:merge}, $F(E')\le F(E)-\tfrac14I(T)+\mu T<F(E)$, a contradiction.
+Let $E$ be a minimizer with stray area $T>0$. By Proposition~\ref{prop:penstray}, $T<t_0$, and since $I(t)/t$ is decreasing, $I(T)/(4T)\ge I(t_0)/(4t_0)\ge2.4427>\mu$ (\texttt{stray/pen\_stray.log}). By Lemma~\ref{lem:merge}, $F(E')\le F(E)-\tfrac14I(T)+\mu T<F(E)$, a contradiction.
 \end{proof}
 
 \subsection*{Area window and layouts}
@@ -512,7 +512,7 @@ Let $H=e^{i\alpha}M_b(H_s)$ with all four areas in $[0.635,0.939]$. Then $F(H)\g
 \[
 F-\Lstar=\bigl(G(x)-G(x^*)\bigr)+\sum_i\tilde p_i(a_i-q)+\mu\Delta\ \ge\ (\mu-\varpi)\Delta-|G(x)-G(x^*)|,\qquad \varpi=\max\tilde p-\min\tilde p .
 \]
-By the mean-value theorem $|G(x)-G(x^*)|\le\kappa\,|x-x^*|_\infty$ with $\kappa=\sum_j\sup_N|\partial_jG|$, and $a(x)-a(x^*)=M(x-x^*)$ for a matrix $M$ in the interval hull over $N$ of the Jacobian of the three areas $(a_A,a_B,a_C)$ (the two end regions and the upper middle region). With $R_0$ an approximate inverse of the midpoint and $\|I-R_0M\|_\infty\le\delta<1$ for all such $M$, $|x-x^*|_\infty\le\|R_0\|_\infty\max_i|a_i-q|/(1-\delta)\le\|R_0\|_\infty\Delta/(1-\delta)$. On $8^3$ sub-boxes of $N$ we get $\kappa\le0.6774$, $\|R_0\|_\infty\le1.1095$, $\delta\le0.4280$, so $|G(x)-G(x^*)|\le1.3137\,\Delta<(\mu-\varpi)\Delta=1.9855\,\Delta$. Hence $F>\Lstar$ on $N$ unless $\Delta=0$, which forces $x=x^*$.
+By the mean-value theorem $|G(x)-G(x^*)|\le\kappa\,|x-x^*|_\infty$ with $\kappa=\sum_j\sup_N|\partial_jG|$, and $a(x)-a(x^*)=M(x-x^*)$ for a matrix $M$ in the interval hull over $N$ of the Jacobian of the three areas $(a_A,a_B,a_C)$ (the two end regions and the upper middle region). With $R_0$ an approximate inverse of the midpoint and $\|I-R_0M\|_\infty\le\delta<1$ for all such $M$, $|x-x^*|_\infty\le\|R_0\|_\infty\max_i|a_i-q|/(1-\delta)\le\|R_0\|_\infty\Delta/(1-\delta)$. On $8^3$ sub-boxes of $N$ we get $\kappa\le0.6774$, $\|R_0\|_\infty\le1.1096$, $\delta\le0.4280$, where $\kappa$, $\|R_0\|_\infty$ and $\delta$ are enclosed over the hull of all sub-boxes, and the ball enclosure of $\kappa\|R_0\|_\infty/(1-\delta)$ gives $|G(x)-G(x^*)|\le1.3138\,\Delta<1.9854\,\Delta\le(\mu-\varpi)\Delta$. Hence $F>\Lstar$ on $N$ unless $\Delta=0$, which forces $x=x^*$.
 
 \emph{Inner part.} On the rest, $s\in[0,0.5]$ and $|b|\le0.7$, a branch and bound like Step~4 discards every box on which an area enclosure leaves the window or the lower bound of $F$ exceeds $\Lstar$; lengths and areas are enclosed both directly and by mean-value forms (with derivatives from \texttt{hgeom\_ad.py}), and where the two junctions can coincide the central wall is dropped from the lower bound of $L$. All three parts are in \texttt{hpen.py} (log \texttt{hpen.log}); the inner branch and bound uses 60{,}946 boxes, none unresolved.
 \end{proof}
@@ -522,7 +522,7 @@ Let $E$ minimize $F$. By Corollary~\ref{cor:penconn}, Proposition~\ref{prop:penl
 \end{proof}
 
 \begin{remark}
-Theorem~\ref{thm:D} contains Theorem~\ref{thm:A} and makes the stray-area bound of Theorem~\ref{thm:C} unnecessary for the final result; we keep Sections~\ref{sec:A}--\ref{sec:C} because they are simpler and because the penalized argument reuses their pieces. The constants have to satisfy $\mu<I(t_0)/(4t_0)$ for the merge, while degenerate competitors (one region taking the whole disk) need $\mu\cdot3\pi/4>\Lstar$, that is $\mu>1.6746$; in floating-point exploration (not part of the proof) nearby choices of $\lambda,\mu,\nu$ also work.
+Theorem~\ref{thm:D} contains Theorem~\ref{thm:A} and makes the stray-area bound of Theorem~\ref{thm:C} unnecessary for the final result; we keep Sections~\ref{sec:A}--\ref{sec:C} because they are simpler and because the penalized argument reuses their pieces. The constants have to satisfy $\mu<I(t_0)/(4t_0)$ for the merge, while degenerate competitors (one region taking the whole disk) need $\mu\cdot3\pi/4>\Lstar$, that is $\mu>1.67461$; in floating-point exploration (not part of the proof) nearby choices of $\lambda,\mu,\nu$ also work.
 \end{remark}
 
 \section{Code and how to rerun it}\label{sec:code}

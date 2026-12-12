@@ -93,7 +93,7 @@ refereed. Theorem 7.2 reuses most of the checks below.
 
 Logs sit next to the scripts: `constants.log`, `krawczyk.log`, `bb_final.log`, `budget.log`,
 `budget2.log`, `stray/stray_thm_006.log`, `step3.log`, `stray/pen_stray.log`, `window.log`, `layouts_pen.log`,
-`hpen.log`. The Krawczyk box is `s*` plus or minus 0.0101 in each of
+`hpen.log`. The Krawczyk box is `s*` plus or minus 0.01 in each of
 three variables. The branch and bound needs the central wall's area term rewritten as a series in
 the squared junction distance (smooth at the junctions' collision), see `hgeom.py`.
 
