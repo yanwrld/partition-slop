@@ -41,10 +41,11 @@ Written by Claude for the next session or agent picking up this project. Read `R
 
 ## Next steps, in order
 
-1. **Independent referee pass of `disk4.tex` Section 7** (and the rest of the paper), and rerun all disk checks from a fresh clone (commands in `code/README.md`; `pen_stray.py` takes about 5 min and must run before `window.py`). Check in particular the use of (C4) in Lemma K for sets of finite perimeter, the monotonicity assumptions listed under "Known, left as is" below, and the hypercycle-lens lemma.
-2. **Square into 5:** find the replacement for the "touches a side" step (the centre cell is an island); a calibration in aishvar's style may fit better than reflection plus Dido. The penalized-minimization idea from the disk proof may also help with connectedness.
-3. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits. A quick web search (Dec 2026) found no proof of the square-3 or disk-4 results.
-4. Optional: hand proof of the three-region case via the exact identity (note: the identity's side brackets are only locally nonnegative).
+1. **Remove the (C4) caveat.** Theorem D assumes that circular symmetrization does not increase perimeter for arbitrary planar sets of finite perimeter (and keeps the trace on the circle; the trace argument is now in Lemma K's proof). Unverified leads from a web search (arXiv was blocked from the session, so nothing was read): M. Perugini, *Perimeter inequality under circular and Steiner symmetrisation: geometric characterisation of extremals*, arXiv:2311.17818; F. Cagnetti, M. Perugini, D. Stöger, *Rigidity for perimeter inequality under spherical symmetrisation*, Calc. Var. (2020), arXiv:1908.04865. Check whether either states the inequality for n = 2 and sets of finite perimeter; if so, cite it in (C4) and drop the caveat everywhere (README, disk4.tex abstract, Theorem D, status table).
+2. **Independent referee pass of `disk4.tex` Section 7** (and the rest of the paper). A first agent pass found no fatal issue (`reviews/disk4_referee1_2026-12-12.md`, fixes applied) and all new checks were rerun from a fresh clone; still wanted: a fully independent pass that reruns everything (commands in `code/README.md`; `pen_stray.py` takes about 5 min and must run before `window.py`). Check in particular the use of (C4) in Lemma K for sets of finite perimeter, the monotonicity assumptions listed under "Known, left as is" below, and the hypercycle-lens lemma.
+3. **Square into 5:** find the replacement for the "touches a side" step (the centre cell is an island); a calibration in aishvar's style may fit better than reflection plus Dido. The penalized-minimization idea from the disk proof may also help with connectedness.
+4. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits. A quick web search (Dec 2026) found no proof of the square-3 or disk-4 results.
+5. Optional: hand proof of the three-region case via the exact identity (note: the identity's side brackets are only locally nonnegative).
 
 ## Session log, 2026-12-12 (cleanup pass)
 
