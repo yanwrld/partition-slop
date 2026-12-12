@@ -9,9 +9,7 @@ cross-checks or explorations.
 | `n3/` | square into 3 equal areas | `papers/square3.pdf` | computer-assisted proof |
 | `n4/` | square into 4 equal areas | `papers/square4.pdf` | computer-assisted proof (second proof) |
 | `n5to10/` | square into 5 to 10 equal areas | none (see `n5to10/README.md`) | numerical |
-| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | partial: proven, computer-assisted and open parts |
-
-The disk note refers to the project folder `square/disk4/`; here it is `code/disk4/`.
+| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | computer-assisted proof (not yet independently refereed) |
 
 ## Setup
 
@@ -31,33 +29,31 @@ that log.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
-| Lemma 7.1 away from the Y | `python3 cert_far.py 0.02 far_run.log` | `'fail': 0` | 3 s |
+| Lemma 7.1 away from the Y | `python3 cert_far.py 0.02 far_run.log` | `'fail': 0` | 2 s |
 | Hessian on the box around the Y | `python3 cert_local.py 0.02 local_run.log` | `'fails': 0` | 15 s |
 | Constants of the connectedness section | `cd conn && python3 constants.py` | all `True` | seconds |
-| Unequal areas, main case (Theorem 9.3) | `cd conn && python3 cert_alpha.py 1.4 0.092 alpha_run.log` | `'fail': 0` | 50 s |
+| Unequal areas, main case (Theorem 9.1) | `cd conn && python3 cert_alpha.py 1.4 0.092 alpha_run.log` | `'fail': 0` | 50 s |
 
 `dido.py` holds the certified Dido bounds used by all three. Not part of the proof: `sanity_far.py`,
 `relax.py`, `hess_num.py`, `conn/explore_alpha.py`, `tricks/`.
 
 ## Square into 4 (`n4/`)
 
-The final paper's proof needs one computer check, `alpha_cases.py` (every layout except the main case
-of Theorem 9.2). Its shorter route (Section 10) handles the main case by calibration, with no computer. The
-other three checks prove the main case by the original route and are kept as an independent
-confirmation.
+The paper's proof needs one computer check, `alpha_cases.py` (Theorem 9.1, every layout except the main
+case). Its shorter route (Section 10) handles the main case by calibration, with no computer. The other
+three checks prove the main case by the original route and are kept as an independent confirmation.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
 | Lemma 7.2, part 1 (original route) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
 | Lemma 7.2, part 2 (original route) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
-| Theorem 9.2, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,933 boxes | 2 min |
-| Theorem 9.2, main case (original route) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
+| Theorem 9.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,549 boxes | 2 min |
+| Theorem 9.1, main case (original route) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
 | Symbolic identities | `python3 symcheck.py` | the four lines with a minus sign print `0` | seconds |
 
 Logs: `final_run.log`, `local4_run.log`, `alpha_cases.log`, `verify_alpha_run.log` (`alpha_run.log` is an
-older run kept for the record). More detail in
-`n4/README.md`, which uses the first version's numbering (its Lemma 9 is Lemma 7.2, its Theorem 1-alpha
-is Theorem 9.2, and its Section 8 is Section 9). Not part of the proof: `sanity.py`, `F.py`, `gmin.py`, `chk.py`, `as_bound.py`.
+older run kept for the record). More detail in `n4/README.md`. Not part of the proof: `sanity.py`, `F.py`,
+`chk.py`, `as_bound.py`.
 
 ## Square into 5 to 10 (`n5to10/`)
 
@@ -75,16 +71,35 @@ layouts are in `results.json` and `nN_layouts.pkl`.
 
 ## Disk into 4 (`disk4/`)
 
+Statuses follow `papers/disk4.pdf`: Theorem 4.1 (the H is optimal if regions are connected),
+Theorem 5.2 and Theorem 6.4 are computer-assisted, and Theorem 7.2 (the H is the unique least-perimeter
+partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted (Lemma K uses circular symmetrization for sets of finite perimeter,
+Cagnetti–Perugini–Stöger, Calc. Var. 2020, Theorem 1.1 with n = 2). It has not been independently
+refereed. Theorem 7.2 reuses most of the checks below.
+
 | Check | Command | Expected | Time |
 |---|---|---|---|
-| Constants (L*, s*, areas) | `python3 constants.py` | all `True` | seconds |
-| Unique equal-area H near s* (Krawczyk) | `python3 krawczyk.py` | `RESULT True` | seconds |
-| No other equal-area H (branch and bound) | `python3 bb.py 0.01` | `RESULT True`, 0 fails | 1 s |
-| Topology budget | `python3 budget.py` | all `True` | seconds |
-| Topology budget, case split | `python3 budget2.py` | `True`, one intended `False` | seconds |
-| Stray area below 0.06 (Theorem C) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
+| Constants (L*, s*, areas), Proposition 3.1 | `python3 constants.py` | all `True` | seconds |
+| Unique equal-area H near s* (Krawczyk), Step 4 | `python3 krawczyk.py` | `RESULT True` | seconds |
+| No other equal-area H (branch and bound), Step 4 | `python3 bb.py 0.01` | `RESULT True`, 3152 boxes, 0 fails | 1 s |
+| Topology budget, Step 1 and Theorem 5.2 | `python3 budget.py` | all `True` | seconds |
+| Topology budget, case split, Theorem 5.2 | `python3 budget2.py` | `True`, one intended `False` | seconds |
+| Stray area below 0.06 (Theorem 6.4) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
+| Compactness, Step 3 of Theorem 4.1 | `python3 step3.py` | `RESULT True` | under 1 s |
+| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (Section 7) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
+| Area window, Lemma 7.7 (run after `pen_stray.py`) | `python3 window.py` | window [0.635068, 0.938796] | seconds |
+| Non-H layouts excluded at unequal areas | `python3 layouts_pen.py 2.2 0.635 0.939` | `RESULT True`, 49 boxes (Proposition 7.8) | seconds |
+| H family at unequal areas (Proposition 7.10): $F\ge L^*$, equality only at the H | `python3 hpen.py 2.2 0.635 0.939` | `RESULT True`, 60,946 inner boxes, none unresolved | under 1 min |
 
-`stray_thm_005.log` records that the same check fails at 0.05. `merge_threshold.py` and `penalty.py`
-are work toward the open step (see `HANDOFF.md`), not part of any theorem. In `stray/`, only `rkx.py`
-and `stray_thm.py` are rigorous; the rest are floating-point explorations, and `conc.py` and
-`pen_scan.py` need a 1.9 MB grid file that is not included.
+Logs sit next to the scripts: `constants.log`, `krawczyk.log`, `bb_final.log`, `budget.log`,
+`budget2.log`, `stray/stray_thm_006.log`, `step3.log`, `stray/pen_stray.log`, `window.log`, `layouts_pen.log`,
+`hpen.log`. The Krawczyk box is `s*` plus or minus 0.01 in each of
+three variables. The branch and bound needs the central wall's area term rewritten as a series in
+the squared junction distance (smooth at the junctions' collision), see `hgeom.py`.
+
+`stray/stray_thm_005.log` records that the same check fails at 0.05. `numsearch.py` is a
+non-rigorous random search. `merge_threshold.py` and `penalty.py` are floating-point explorations
+that guided the choice of constants, not part of any theorem. In `stray/`, `rkx.py`, `stray_thm.py`
+and `pen_stray.py` are rigorous; `kfun.py`, `pen_scan.py` and `conc.py`
+are floating-point explorations; `conc.py` needs a 1.9 MB grid file `kx_grid.pkl` that is not
+included (`pen_scan.py` regenerates it).

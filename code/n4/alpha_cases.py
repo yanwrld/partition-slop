@@ -1,12 +1,13 @@
 """Rigorous check (Arb) of the unequal-area bounds for every layout except the main one.
 Areas x_i = 1/4 + delta_i with |delta_i| <= A, sum delta_i = 0, sum|delta_i| <= 2A.
 Claim: every case bound >= P0 - LAM * sum|delta_i|  (all role assignments)."""
-import itertools, time
+import itertools, time, math
 from flint import arb, ctx
 ctx.prec=80
 import verify as V
 PI=V.PI; P0=V.P0
-A=arb('0.1384'); Af=0.1384; LAM=arb('0.79')
+A=arb('0.1384'); Af=math.nextafter(0.1384, math.inf)  # float above 0.1384, so the boxes cover the domain
+LAM=arb('0.79')
 def lo(x): return x.lower()
 def mx(*a):
     b=lo(a[0])

@@ -1,6 +1,6 @@
 """Merge argument (coordinator's suggestion) for the disk: what pressure bound would close connectedness.
 Not a proof of connectedness. Uses budget.py's I_bounds."""
-exec(open('budget.py').read().split("print('I(pi/4)")[0])
+import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'budget.py')).read().split("print('I(pi/4)")[0])
 Lstar_hi = arb('3.9457029672671857139'); beta = 2*Lstar_hi - 4*Ilo
 T0 = arb('0.25'); _, I_q = I_bounds(q)
 hT0 = I_bounds(T0)[0] + I_bounds(q - T0)[0] - I_q

@@ -1,6 +1,6 @@
 /-
-  Lemma C (the dual form of Dido's inequality), proved from Mathlib's calculus.
-  Only the calculus statement is formalized here; Dido's inequality itself (Lemma B, which rests on
+  Lemma 4.3 (the dual form of Dido's inequality), proved from Mathlib's calculus.
+  Only the calculus statement is formalized here; Dido's inequality itself (Lemma 4.2, which rests on
   the isoperimetric inequality for curves) is not.
 -/
 import SqProof.Constants
@@ -61,7 +61,7 @@ lemma fD_contOn (x : ℝ) {a b : ℝ} (ha : 0 < a) (hb : b < π) : ContinuousOn 
 lemma fD_at (α : ℝ) (hs : sin α ≠ 0) : fD (sin α) α = α + sin α * cos α := by
   unfold fD; field_simp; ring
 
-/-- Lemma C in normalized form: for `0 < α ≤ π/2` and `0 < θ ≤ π - α`,
+/-- Lemma 4.3 in normalized form: for `0 < α ≤ π/2` and `0 < θ ≤ π - α`,
   `fD (sin α) θ ≥ α + sin α cos α`, with equality at `θ = α`. -/
 theorem dual_core {α θ : ℝ} (hα0 : 0 < α) (hα1 : α ≤ π / 2) (hθ0 : 0 < θ) (hθ1 : θ ≤ π - α) :
     α + sin α * cos α ≤ fD (sin α) θ := by
@@ -120,7 +120,7 @@ lemma hD_strictMono : StrictMonoOn hD (Ioo 0 π) := by
     have := sin_pos_of_pos_of_lt_pi ht.1 ht.2
     positivity
 
-/-- **Lemma C (dual form), as stated in the proof.** Let `r > 0`, `0 < c ≤ 2r`, and let a circular
+/-- **Lemma 4.3 (dual form), as stated in the proof.** Let `r > 0`, `0 < c ≤ 2r`, and let a circular
   arc on a chord of length `c` with half-angle `θ ∈ (0, π)` cut off area `A = c² h(θ) ≤ π r²/2`.
   Then `φ(c, A) - A/r ≥ M_r(c)`, where `φ(c, A) = c θ / sin θ` is the arc length and
   `M_r(c) = r arcsin(c/2r) + (c/2) √(1 - c²/(4r²))`. -/

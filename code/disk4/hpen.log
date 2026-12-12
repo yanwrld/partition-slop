@@ -1,0 +1,15 @@
+mu=[2.20000000000000 +/- 3.56e-16] window=[[0.635000000000000 +/- 1.79e-17], [0.939000000000000 +/- 1.09e-16]]
+outer (a): s >= 0.5: end arc A <= [0.883874 +/- 3.38e-7], so its region has area <= hcap <= [0.381919 +/- 1.91e-7] < A_MIN = [0.635000000000000 +/- 1.79e-17]: True
+part (b) (end arcs only), r >= 0.7, s <= 0.5, threshold [1.26200 +/- 1e-10]: boxes=348 why={'poisson': 258, 'exact': 44} fails=0 time=0.0s
+outer (b): |b| >= 0.7: an end arc < [1.2620000000000000 +/- 2.18e-17] everywhere, hcap <= [0.634843 +/- 3.26e-7] on [0, [1.2620000000000000 +/- 2.18e-17]], < A_MIN: True
+local: N radius 0.01, 8^3 sub-boxes; sum sup|dG| <= [0.67733 +/- 3.63e-6], ||R0|| <= [1.1095 +/- 2.16e-5], delta <= [0.42794 +/- 4.40e-6];  constant [1.3137 +/- 1.19e-5] < mu - gap = [1.9855 +/- 2.13e-5]: True
+[    0.3s] 1/512 n=113 fails=0
+[    1.8s] 65/512 n=99 fails=0
+[    3.6s] 129/512 n=51 fails=0
+[    5.5s] 193/512 n=25 fails=0
+[    7.3s] 257/512 n=15 fails=0
+[    9.1s] 321/512 n=115 fails=0
+[   11.1s] 385/512 n=19 fails=0
+[   13.6s] 449/512 n=31 fails=0
+inner: boxes=60946 why={'win': 28907, 'F': 499, 'p': 1320, 'N': 3} fails=0 time=17.5s
+RESULT True

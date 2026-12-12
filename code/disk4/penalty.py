@@ -1,7 +1,7 @@
 """Penalized-problem attempt: minimize L + mu * D(a), D(a) = (1/2) sum |a_i - pi/4| (mass to move).
 Merge moves total stray area T and changes D by at most T, so the merge step needs mu < saving/T (>= 1.1398).
 Global requirement: L + mu*D >= L* for every partition, including degenerate ones."""
-exec(open('budget.py').read().split("print('I(pi/4)")[0])
+import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'budget.py')).read().split("print('I(pi/4)")[0])
 Lstar_lo = arb('3.9457029672671857138'); Lstar_hi = arb('3.9457029672671857139')
 # degenerate competitors (exact lengths): one region = disk (L=0, D=3pi/4); two half-disks (L=2, D=pi/2);
 # three thirds by three radii (L=3, D=pi/4 + 3(pi/3-pi/4)/... computed directly)

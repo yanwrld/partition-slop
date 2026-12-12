@@ -1,0 +1,10 @@
+lam=0.4 mu=2.2 nu=-1.4 t0=0.06 delta=0.08
+table: 1224 cells, 277s
+m0 >= 2.45383501   B <= 0.589340
+Lam <= 1.99621 (theta boxes kept 602/4000, I slope 0.7999);  eta(t0) >= 12.01701
+(a1) eta(t0) - Lam = 10.02080 > B/t0 = 9.82233: True
+(a2) min_(x<=q-delta) psi - m0 = 0.17076 >= (mu-nu-Lam) t0 = 0.09623: True
+(a3) Lam <= mu - nu: True
+(b) 303659 cells, smallest margin 0.03033: True
+merge: I(t0)/(4 t0) >= 2.44271 > mu = 2.2: True
+RESULT True  stray area of every F-minimizer < 0.06  time 278s

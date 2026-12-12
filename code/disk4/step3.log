@@ -1,0 +1,4 @@
+THMIN = [0.4859376661 +/- 2.54e-11]  THMAX = [1.932415880 +/- 3.52e-10]
+part (a): g = gamma([0.99,1]) in [+/- 7.25e-3]  theta_A <= [+/- 0.0145] < THMIN = [0.48593767 +/- 3.88e-9] : True
+part (b), r >= 0.95, s <= 0.99, threshold [0.485938 +/- 3.34e-7]: boxes=256 why={'poisson': 256, 'exact': 0} fails=0 time=0.0s
+RESULT True

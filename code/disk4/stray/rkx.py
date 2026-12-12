@@ -16,8 +16,10 @@ def iv(lo, hi):
     lo, hi = arb(lo), arb(hi)
     return lo.union(hi)
 
-def lo(x): return float(x.lower())
-def hi(x): return float(x.upper())
+import math
+# outward rounding: float() rounds to nearest, so step one ulp outward
+def lo(x): return math.nextafter(float(x.lower()), -math.inf)
+def hi(x): return math.nextafter(float(x.upper()), math.inf)
 
 def Dfun(c, psi):
     # c, psi arb (points); psi in (0, 2pi)

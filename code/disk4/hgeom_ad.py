@@ -151,3 +151,61 @@ def edge_int_smooth(P, Q, k):
     if G is None or Gd is None: return None
     Gdual = D(acb(G), [acb(Gd * g.real) for g in v.g])
     return (P.conj() * Q).im() / 2 + k / 8 * _pow32(d2) * Gdual
+
+# ---- wall length with derivatives (used by hpen.py) -------------------------------------------
+# Euclidean length of the arc of curvature k on a chord of length d: d * S(u), u = k d / 2,
+# S(u) = asin(u)/u = sum b_n u^{2n}, b_n = binom(2n,n) / (4^n (2n+1)) > 0; S, S' monotone in |u|.
+
+def _S_pt(u, deriv=False):
+    a = abs(u)
+    if a.upper() < 0.25:
+        N = 30; tot = arb(0); c = arb(1); u2 = u * u; up = arb(1) if not deriv else u
+        for n in range(N + 1):
+            bn = c / (2 * n + 1)
+            if deriv:
+                if n >= 1: tot += 2 * n * bn * up; up *= u2
+            else:
+                tot += bn * up; up *= u2
+            c = c * (2 * n + 1) / (2 * n + 2)
+        au = a.upper()
+        tail = (arb(2 * N + 4) * au ** (2 * N + 3) / (1 - au * au) ** 2) if deriv else (au ** (2 * N + 2) / (1 - au * au))
+        return tot + arb(0, tail)
+    if not deriv: return u.asin() / u
+    return (1 / (1 - u * u).sqrt() - u.asin() / u) / u
+
+def _S_iv(u, deriv=False):
+    """S is even and increasing in |u|; S' is odd and increasing on (-1, 1)."""
+    lo, hi = arb(u.lower()), arb(u.upper())
+    if not (abs(lo) < 1 and abs(hi) < 1): return None
+    if deriv:
+        return _S_pt(lo, True).union(_S_pt(hi, True))
+    m = max(abs(lo).upper(), abs(hi).upper())
+    mn = arb(0) if (u.lower() <= 0 <= u.upper()) else arb(min(abs(lo).lower(), abs(hi).lower()))
+    return _S_pt(mn).union(_S_pt(arb(m)))
+
+def arc_len_ad(P, Q, k):
+    d2 = ((Q - P) * (Q - P).conj()).re()
+    if not d2.v.real > 0: return None
+    d = sqrt_r(d2)
+    u = k * d / 2
+    S = _S_iv(u.v.real); Sd = _S_iv(u.v.real, True)
+    if S is None or Sd is None: return None
+    return d * D(acb(S), [acb(Sd * g.real) for g in u.g])
+
+def length_ad(s, px, py):
+    """Total wall length with gradient enclosure over the box (None if the central chord can vanish)."""
+    S = D(acb(s), [acb(1), acb(0), acb(0)])
+    P = D(acb(px), [acb(0), acb(1), acb(0)]) + D(acb(0, py), [acb(0), acb(0), acb(0, 1)])
+    w120 = _c(cexp_i(2 * arb.pi() / 3)); w60 = _c(cexp_i(arb.pi() / 3))
+    J1c, J2c = -S, S
+    q1c = Mx(w120, J1c); q2c = Mx(w120.conj(), J1c); q3c = Mx(w60, J2c); q4c = Mx(w60.conj(), J2c)
+    f1 = dirfac(J1c, P); f2 = dirfac(J2c, P)
+    J1 = Mp(J1c, P); J2 = Mp(J2c, P)
+    t0 = f1; t1 = f1 * w120; t2 = f1 * w120.conj(); t3 = f2 * w60; t4 = f2 * w60.conj()
+    q1, q2, q3, q4 = [Mp(q, P) for q in (q1c, q2c, q3c, q4c)]
+    L = None
+    for (A, t, B) in ((J1, t0, J2), (J1, t1, q1), (J1, t2, q2), (J2, t3, q3), (J2, t4, q4)):
+        e = arc_len_ad(A, B, curv(A, t))
+        if e is None: return None
+        L = e if L is None else L + e
+    return L

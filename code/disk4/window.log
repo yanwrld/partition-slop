@@ -1,0 +1,4 @@
+m0=2.453835005161037 B=0.5893400367620577 mu=2.2 nu=-1.4: boxes=776759, surviving=360479, time=4.2s
+WINDOW every area in [0.635068, 0.938796];  Delta <= 0.153398
+checks window within [0.635, 0.939] and Delta <= 0.154: True
+RESULT True

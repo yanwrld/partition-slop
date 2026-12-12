@@ -2,7 +2,7 @@
 Phi(x,y,b) = phi(x,|cl|/2) + phi(1-x,|cr|/2) + phi(y,|b|/2),  cl = 1/3 - x y - b,  cr = 1/3 - (1-x) y + b.
 Symmetry (x,b) -> (1-x,-b) covers x in [1/2,1]; |b|>1.1 is handled by hand (phi(y,|b|/2) >= sqrt(2 pi |b|) - y).
 N = [1/2-d,1/2] x [y*-d,y*+d] x [-d,d] (half of the local box) is left to cert_local.py."""
-import sys, math, time
+import sys, time
 import os; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from dido import *
 from flint import arb

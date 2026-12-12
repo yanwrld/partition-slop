@@ -1,7 +1,7 @@
 """Theorem B (ii) small-principal-component case: if every component of a region has area <= m,
 then (I concave, I(0)=0 => I(a)/a decreasing) the region's relative perimeter >= (pi/4) I(m)/m."""
 import sys; sys.argv=['x']
-exec(open('budget.py').read().split("print('I(pi/4)")[0])
+import os; exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'budget.py')).read().split("print('I(pi/4)")[0])
 Lstar_hi = arb('3.9457029672671857139'); beta = 2*Lstar_hi - 4*Ilo
 m = q - arb('0.25')
 Im_lo, _ = I_bounds(m)

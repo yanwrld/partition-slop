@@ -641,7 +641,7 @@ corner of $Q$.
 \end{proposition}
 
 \begin{proof}
-We go through the layouts of Lemma~\ref{lem:layouts}, after splits with islands; Table~\ref{tab:HX} lists
+We treat splits with islands first, then the layouts of Lemma~\ref{lem:layouts}; Table~\ref{tab:HX} lists
 the H and X cases. Note $\Lstar+0.037=2.01259\ldots<2.0128$.
 \begin{itemize}[leftmargin=*]
 \item \emph{Islands.} $z=1$: $2L\ge\sqrt\pi+3\sqrt\pi/2$, $L\ge5\sqrt\pi/4=2.2156$. $z=2$: the two
@@ -1378,7 +1378,7 @@ and $\sqrt{\pi(1-b)}\ge\sqrt{\pi-1}>1$; this is Lemma~\ref{lem:cell} without the
 \paragraph{The shorter proof.} Combining: Theorem~\ref{thm:A} follows from Sections~\ref{sec:count}
 and~\ref{sec:cases} and Corollary~\ref{cor:calib}, with no computer. Theorem~\ref{thm:main} follows from
 Sections~\ref{sec:reg} and~\ref{sec:conn}, where Theorem~\ref{thm:alpha} now needs the computer only for
-the layouts other than the main case: a check over the area deviations $\delta$ with $23{,}933$ boxes
+the layouts other than the main case: a check over the area deviations $\delta$ with $23{,}549$ boxes
 (Appendix~\ref{app:alpha}). We did not find a short hand proof of that check; the bounds there lose up to
 about $1.5|\delta_i|$ per region against a slack of $0.037+0.79\sum|\delta_i|$, so a hand proof would need
 a case split by the signs of the $\delta_i$.
@@ -1406,9 +1406,9 @@ normal component.
 connected case. Its reduction is a classification: Euler's formula leaves four layouts in any simply
 connected domain, and in the square the reflection bounds remove all but one. Its unequal-area
 theorem gives an explicit loss, $L\ge \Lstar-0.79\sum|\delta_i|$, near the equal-area problem.
-\item \emph{The combination} (Section~\ref{sec:short}) is shorter than ours and keeps the classification:
-the calibration is used only for the one layout where it is needed, and only one small computer check
-remains, for the unequal-area version of the easy layouts.
+\item \emph{The combination} (Section~\ref{sec:short}) is shorter than ours and keeps the classification; the
+calibration handles the one layout where it is needed, and the one remaining computer check is the
+unequal-area version for the easy layouts.
 \end{itemize}
 
 \paragraph{Other domains.} The constant-field calibration uses two features of the square: on each side,
@@ -1466,13 +1466,12 @@ $\sum\delta_i=0$, $|\delta_i|\le0.1384$, $\sum|\delta_i|\le0.2768$, slightly lar
 $0.13835$, $0.2767$ that the theorem needs (boxes on which every point has $\sum|\delta_i|>0.2768$ are
 skipped).
 \begin{itemize}[leftmargin=*]
-\item All layouts except the main case, cases (1)--(5): $23{,}933$ boxes in $\delta$, smallest margin $3.3\cdot10^{-7}$.
+\item All layouts except the main case, cases (1)--(5): $23{,}549$ boxes in $\delta$, smallest margin $9.3\cdot10^{-6}$.
 \item The main case, case (6), outside $[u-0.01,u+0.01]^4$: $713{,}621$ boxes, smallest margin $1.36\cdot10^{-9}$.
 Inside, with $r=1/\kappa$ as in Part~2, the program certifies $0.393\le\kappa\le0.730<0.79$ and
 admissibility for all areas in range; changing the area by $\delta$ changes $B_{1/\kappa}$ by at most
 $\kappa|\delta|$, so the penalized bound dominates $\beta_{\rm loc}$ and Part~2 applies.
 \end{itemize}
-Corollary~\ref{cor:calib} makes the second item unnecessary.
 
 \paragraph{Reproducibility.} Four scripts, with their logs, in the folder \texttt{code/n4/} of the
 repository \cite{Repo}, carry out these checks:

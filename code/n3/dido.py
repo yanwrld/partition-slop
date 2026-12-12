@@ -20,10 +20,6 @@ def h_float(t):
 
 _KS = 16
 _F = [arb(math.factorial(n)) for n in range(2*_KS+6)]
-def _alt(u, coeffs, rem):
-    s = arb(0); p = arb(1)
-    for c in coeffs: s += c*p; p = p*u
-    return s + arb(0, float((rem*1.0001).mid()) if False else 0) + rem
 def h_arb(t):  # t a thin arb, 0<t<pi; certified enclosure of h(t)
     if t < arb(0.5):
         # h = t*U/S^2, U = (t - sin t cos t)/t^3 = sum_{k>=1} (-1)^(k+1) 4^k u^(k-1)/(2k+1)!,

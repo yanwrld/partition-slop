@@ -7,9 +7,10 @@ shared no code with the authors and reran every computer check from a fresh copy
 - `referee_report_v2_n3.md`: second pass on the three-region paper (v2).
 - `referee_report_v2_n4.md`: second pass on the four-region paper (v2).
 - `constants_check.py`, `v2_n4_checks.py`: the referee's own recomputations of the constants.
+- `disk4_referee1_2026-12-12.md`: first pass on the new parts of the disk paper (Step 3 and the penalized proof, Section 7), by a separate Claude agent that read the code and reran `step3.py` but not the long checks. No fatal issues; all fixes listed there were applied (directed rounding margin in the $\tilde\Phi$ table, stale docstrings and defaults, the trace argument in Lemma K, the explicit (C4) assumption in Theorem D, notation). A full independent rerun pass is still to do.
 - `rerun_logs/`: outputs of the referee's reruns of the certificate scripts.
 
-The reports use the project's working folder names. In this repository:
+The reports use the project's working folder names, and cite section and theorem numbers of the v1/v2 papers (the papers have since been revised to revision 3, and some numbers have moved). In this repository:
 
 | In the reports | Here |
 |---|---|
@@ -19,4 +20,4 @@ The reports use the project's working folder names. In this repository:
 | `square/proof/` | `code/n4/` |
 | `square/verify/` | `reviews/` |
 
-The v1 papers the first report refers to are superseded by the v2 papers in `papers/`.
+The v1 and v2 papers the reports refer to are superseded by the revision 3 papers in `papers/`. The reports are kept unchanged as a historical record.
