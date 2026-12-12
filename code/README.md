@@ -9,7 +9,7 @@ cross-checks or explorations.
 | `n3/` | square into 3 equal areas | `papers/square3.pdf` | computer-assisted proof |
 | `n4/` | square into 4 equal areas | `papers/square4.pdf` | computer-assisted proof (second proof) |
 | `n5to10/` | square into 5 to 10 equal areas | none (see `n5to10/README.md`) | numerical |
-| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | partial: proven, computer-assisted and open parts |
+| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | computer-assisted proof (uses circular symmetrization for finite-perimeter sets; not yet independently refereed) |
 
 ## Setup
 
@@ -71,26 +71,35 @@ layouts are in `results.json` and `nN_layouts.pkl`.
 
 ## Disk into 4 (`disk4/`)
 
-Statuses follow `papers/disk4.pdf`: Theorem 4.1 (the H is optimal if regions are connected) is
-computer-assisted and conditional on its sketched Step 3, Theorem 5.2 and Theorem 6.4 are
-computer-assisted, and the connectedness itself is open.
+Statuses follow `papers/disk4.pdf`: Theorem 4.1 (the H is optimal if regions are connected),
+Theorem 5.2 and Theorem 6.4 are computer-assisted, and Theorem 7.2 (the H is the unique least-perimeter
+partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted and uses Lemma K, which assumes
+Pólya–Szegő circular symmetrization for sets of finite perimeter. It has not been independently
+refereed. Theorem 7.2 reuses most of the checks below.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
 | Constants (L*, s*, areas), Proposition 3.1 | `python3 constants.py` | all `True` | seconds |
 | Unique equal-area H near s* (Krawczyk), Step 4 | `python3 krawczyk.py` | `RESULT True` | seconds |
-| No other equal-area H (branch and bound), Step 4 | `python3 bb.py 0.01` | `RESULT True`, 3154 boxes, 0 fails | 1 s |
+| No other equal-area H (branch and bound), Step 4 | `python3 bb.py 0.01` | `RESULT True`, 3152 boxes, 0 fails | 1 s |
 | Topology budget, Step 1 and Theorem 5.2 | `python3 budget.py` | all `True` | seconds |
 | Topology budget, case split, Theorem 5.2 | `python3 budget2.py` | `True`, one intended `False` | seconds |
 | Stray area below 0.06 (Theorem 6.4) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
+| Compactness, Step 3 of Theorem 4.1 | `python3 step3.py` | `RESULT True` | under 1 s |
+| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (Section 7) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
+| Area window, Lemma 7.7 (run after `pen_stray.py`) | `python3 window.py` | window [0.635068, 0.938796] | seconds |
+| Non-H layouts excluded at unequal areas | `python3 layouts_pen.py 2.2 0.635 0.939` | `RESULT True`, 49 boxes (Proposition 7.8) | seconds |
+| H family at unequal areas (Proposition 7.10): $F\ge L^*$, equality only at the H | `python3 hpen.py 2.2 0.635 0.939` | `RESULT True`, 60,946 inner boxes, none unresolved | under 1 min |
 
 Logs sit next to the scripts: `constants.log`, `krawczyk.log`, `bb_final.log`, `budget.log`,
-`budget2.log`, `stray/stray_thm_006.log`. The Krawczyk box is `s*` plus or minus 0.0101 in each of
+`budget2.log`, `stray/stray_thm_006.log`, `step3.log`, `stray/pen_stray.log`, `window.log`, `layouts_pen.log`,
+`hpen.log`. The Krawczyk box is `s*` plus or minus 0.0101 in each of
 three variables. The branch and bound needs the central wall's area term rewritten as a series in
 the squared junction distance (smooth at the junctions' collision), see `hgeom.py`.
 
 `stray/stray_thm_005.log` records that the same check fails at 0.05. `numsearch.py` is a
-non-rigorous random search. `merge_threshold.py` and `penalty.py` are work toward the open step (see
-`HANDOFF.md`), not part of any theorem. In `stray/`, only `rkx.py` and `stray_thm.py` are rigorous; `kfun.py`, `pen_scan.py` and `conc.py`
-are floating-point explorations kept for the open step; `conc.py` needs a 1.9 MB grid file `kx_grid.pkl` that is not
+non-rigorous random search. `merge_threshold.py` and `penalty.py` are floating-point explorations
+that guided the choice of constants, not part of any theorem. In `stray/`, `rkx.py`, `stray_thm.py`
+and `pen_stray.py` are rigorous; `kfun.py`, `pen_scan.py` and `conc.py`
+are floating-point explorations; `conc.py` needs a 1.9 MB grid file `kx_grid.pkl` that is not
 included (`pen_scan.py` regenerates it).

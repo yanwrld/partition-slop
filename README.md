@@ -49,15 +49,17 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
    | 9 | 3.9009601 |
    | 10 | 4.2297052 |
 
-5. **Disk into 4 equal areas** (partial results on a problem open since 2004). The expected answer is an H shape with wall length about 3.9457030. Everything below is computer-assisted, and none of it is a full proof.
-   - **Computer-assisted, conditional on a sketched compactness step:** the H is the shortest split whenever all four regions are connected.
-   - **Computer-assisted:** without that assumption, every region still reaches the circle and keeps more than 68% of its area in one piece.
-   - **Computer-assisted:** any stray pieces total less than 0.06 in area.
-   - **Open:** ruling out stray pieces entirely. That's where it stands for now. Paper: [`papers/disk4.pdf`](papers/disk4.pdf).
+5. **Disk into 4 equal areas** (computer-assisted proof, to our knowledge new, not yet independently refereed). This was open since 2004 (Cañete–Ritoré, Conjecture 5.2). The H shape, with wall length
+
+   ```math
+   L^* \approx 3.9457030,
+   ```
+
+   is the unique shortest split, up to rotation and reflection. Two parts: if all four regions are connected the H wins (checked in ball arithmetic); then we rule out disconnected regions by minimizing wall length plus a penalty for unequal areas, which shows stray pieces are tiny and merging them pays for itself, and the H is then the only penalized minimizer. The proof uses circular symmetrization (Pólya–Szegő) for sets of finite perimeter. Nobody else has checked it yet. Paper: [`papers/disk4.pdf`](papers/disk4.pdf).
 
 ## Repository layout
 
-- [`papers/`](papers/): LaTeX sources and PDFs (revision 3, December 2026)
+- [`papers/`](papers/): LaTeX sources and PDFs for the square into 3 and 4 and the disk into 4 (revision 3, December 2026)
 - [`code/`](code/): searches and interval-arithmetic certificates, with logs and rerun steps
 - [`lean/`](lean/): Lean 4 checks of the arithmetic in the four-region square proof (no `sorry`)
 - [`reviews/`](reviews/): independent referee reports on the square papers, with their rerun logs

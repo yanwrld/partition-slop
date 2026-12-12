@@ -4,7 +4,7 @@ Written by Claude for the next session or agent picking up this project. Read `R
 
 ## Goal
 
-**Make new discoveries.** The square into 3 and 4 is done; polishing it further is low value. Spend effort on results nobody has: first a full proof of the disk into 4 equal areas (Cañete–Ritoré Conjecture 5.2, open since 2004), then a proof for the square into 5 (Cox–Flikkema's candidate). Supporting work (rigor fixes, cleanup) is worth doing only when it unblocks one of these. When a side observation could itself be new (a closed form, a sharper bound, a lemma that generalizes), note it here with its status label.
+**Make new discoveries.** The square into 3 and 4 is done, and the disk into 4 equal areas (Cañete–Ritoré Conjecture 5.2, open since 2004) is now proved, computer-assisted, pending an independent referee pass; polishing these further is low value except for that pass. Next target: a proof for the square into 5 (Cox–Flikkema's candidate). Supporting work (rigor fixes, cleanup) is worth doing only when it unblocks one of these. When a side observation could itself be new (a closed form, a sharper bound, a lemma that generalizes), note it here with its status label.
 
 ## Ground rules
 
@@ -33,25 +33,18 @@ Written by Claude for the next session or agent picking up this project. Read `R
 - Closed form for $n = 5$, $L_5 \approx 2.5021129$ (see README). It follows directly once the D4-symmetric layout is assumed, so the new part is the formula; that this layout is optimal is numerical only, not proven.
 - $n = 5$ is the best candidate for the next proof: highly symmetric, and the runner-up is 0.73% longer. The four-region argument does not carry over directly, because the centre region touches no side of the square, and that step needs a new idea.
 
-### Disk into 4 equal areas: partial, open problem
-- Computer-assisted, **conditional on a sketched compactness step** (Step 3 of the proof of Theorem A, the bounds $|b|\le0.95$, $s\le0.99$): if all four regions are connected, the H is optimal ($L^* \approx 3.9457030$). The layout bounds and the uniqueness of the equal-area H are checked in ball arithmetic.
-- Computer-assisted (Theorem B): every region reaches the circle and has a component of area more than $\pi/4 - 0.25$.
-- Computer-assisted (Theorem C): total stray area (outside each region's largest piece) is below 0.06. This uses a new perimeter lower bound based on how much of the circle each piece touches (proven, assuming Pólya–Szegő circular symmetrization for sets of finite perimeter in the plane).
-- Open: proving stray area is zero. The missing pressure bound has relaxed to about 2.44; the H's own pressure gap is 0.215. A penalized approach (area window, then the H check at unequal areas) looks workable in floating point (numerical only) but four steps are unfinished.
-- Paper: `papers/disk4.tex`.
+### Disk into 4 equal areas: computer-assisted proof, not yet independently refereed
+- **Theorem D (computer-assisted; uses Lemma K):** the H partition is the unique least-perimeter partition of the disk into 4 equal areas ($L^* \approx 3.9457030$), i.e. Cañete–Ritoré Conjecture 5.2. To our knowledge new. Lemma K (trace-constrained isoperimetric bound) assumes Pólya–Szegő circular symmetrization for sets of finite perimeter (C4); that is a cited fact, not proved here.
+- Theorem A (computer-assisted, no longer conditional): if all regions are connected, the H is optimal. Step 3 (compactness, $s\le0.99$, $|b|\le0.95$) is now rigorous (`step3.py`, `step3.log`). Theorem B (regions reach the circle, largest component more than $\pi/4-0.25$) and Theorem C (stray area below 0.06) are computer-assisted.
+- Method for Theorem D: minimize $F=L+\mu\Delta$ with $\mu=2.2$, $\Delta=\tfrac12\sum|a_i-\pi/4|$. Stray area of $F$-minimizers is below 0.06; the merge lemma then gives connected regions since $I(0.06)/0.24\ge2.4427>2.2$; areas lie in the window $[0.635,0.939]$; non-H layouts are excluded; the H family at unequal areas has $F\ge L^*$ with equality only at the H.
+- Paper: `papers/disk4.tex`. Remaining risk: no one but the authors has checked Section 7 or the code.
 
 ## Next steps, in order
 
-1. **Disk Step 3, make it rigorous (small, do first).** It is the only thing keeping Theorem A conditional. Idea: each region is hyperbolically convex, so its boundary arc has angle $\theta_i\in[\theta_{\min},\theta_{\max}]\approx[0.486,1.933]$. Either reparametrize the H by its four ideal endpoints (arc angles in a compact window give a compact parameter set directly), or run a rigorous branch and bound on the harmonic-measure arc angles (`arcs.py`) over the complement of $s\le0.99$, $|b|\le0.95$, handling $|b|\to1$, $s\to1$ by a compactification or explicit limits. Then update `disk4.tex` (Theorem A, Table 1, Step 3), README and this file.
-2. **Disk connectedness via the penalized route** (minimize $L+\mu\Delta$, $\mu\approx2.5$; see `disk4.tex` Section 7, item 3). Suggested order:
-   - (iv) H at unequal areas: Lemma geod holds for any areas (leaf walls meet the circle at $90^\circ$, hence are geodesics whatever the pressures), so every stationary H is still $e^{i\alpha}M_b(H_s)$. Step (iv) is a 3-parameter branch and bound of $L+\mu\Delta$ over $(s,b)$ with `hgeom.py`/`hgeom_ad.py`, plus a mean-value argument near $H_{s^*}$ (pressure gap 0.215, so $\mu>0.43$ suffices locally).
-   - (i) stray bound for penalized minimizers: with multiplier $\nu$ for $\sum a_i=\pi$ the dual bound splits region by region into a 2-variable rigorous search in $(a_i,T_i)$, reusing `stray/rkx.py`.
-   - (ii) area window and (iii) layout bounds at unequal areas: bookkeeping.
-   - Cheap structural lemma (standard sliding trick): rotating about the origin preserves the disk, so a stray piece on the circle bordering one other piece slides at zero cost until it hits a wall, giving an irregular minimizer; same for an island inside one piece (translate) and a lens on a circular wall (rotate about its centre). Rules out the simplest stray pieces.
-   - Precedent: Engelstein, "The least-perimeter partition of a sphere into four equal areas", arXiv:0903.4097, proves connectedness in the sphere analogue. Read it first.
-3. Square into 5: find the replacement for the "touches a side" step (the centre cell is an island); a calibration in aishvar's style may fit better than reflection plus Dido.
-4. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits. A quick web search (Dec 2026) found no proof of the square-3 or disk-4 results.
-5. Optional: hand proof of the three-region case via the exact identity (note: the identity's side brackets are only locally nonnegative).
+1. **Independent referee pass of `disk4.tex` Section 7** (and the rest of the paper), and rerun all disk checks from a fresh clone (commands in `code/README.md`; `pen_stray.py` takes about 5 min and must run before `window.py`). Check in particular the use of (C4) in Lemma K for sets of finite perimeter, the monotonicity assumptions listed under "Known, left as is" below, and the hypercycle-lens lemma.
+2. **Square into 5:** find the replacement for the "touches a side" step (the centre cell is an island); a calibration in aishvar's style may fit better than reflection plus Dido. The penalized-minimization idea from the disk proof may also help with connectedness.
+3. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits. A quick web search (Dec 2026) found no proof of the square-3 or disk-4 results.
+4. Optional: hand proof of the three-region case via the exact identity (note: the identity's side brackets are only locally nonnegative).
 
 ## Session log, 2026-12-12 (cleanup pass)
 
@@ -63,3 +56,15 @@ Everything below is committed on branch `claude/sharp-ritchie-tvz24r`.
 - **Removed:** `n4/gmin.py`, ten unused explorations in `disk4/stray/`, duplicate `images/` (README shows `code/n5to10/overview_n5to10.png`).
 - **Known, left as is:** ball-arithmetic code assumes monotonicity of `cap_area` (`budget.I_bounds`) and of $D(\psi)$ (`rkx.py`), justified in the paper but not checked in code. `n3/conn/constants.py` prints values, not only booleans.
 - **Setup for a fresh session:** `pip install python-flint==0.9.0 mpmath scipy sympy numpy shapely matplotlib`; for PDFs, `apt-get install texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk lmodern`.
+
+## Session log, 2026-12-12 (disk proof)
+
+- **Step 3 made rigorous:** `step3.py` / `step3.log` (under 1 s). Two cases: $s\ge0.99$ (end arc angle at most $2g/\cos^2 g\le0.0145<\theta_{\min}$) and $s\le0.99,\ |b|\ge0.95$ (256 boxes). Theorem A is no longer conditional. `bb.py` box count is 3152 (the paper previously said 3154).
+- **Theorem D, penalized route** (`disk4.tex` Section 7, $\mu=2.2$):
+  - `stray/pen_stray.py 2.2 -1.4 0.06` (log `stray/pen_stray.log`, about 5 min, writes `stray/pen_table.json`): stray area of $F$-minimizers below 0.06.
+  - Merge lemma: needs $\mu<I(0.06)/0.24$, and $I(0.06)/0.24\ge2.4427>2.2$; so penalized minimizers have connected regions.
+  - `window.py` (log `window.log`, after `pen_stray.py`): area window $[0.635068,0.938796]$, used as $[0.635,0.939]$.
+  - `layouts_pen.py 2.2 0.635 0.939` (log `layouts_pen.log`): non-H layouts excluded (49 boxes, 0 fails).
+  - `hpen.py 2.2 0.635 0.939` (log `hpen.log`, under a minute): $F\ge L^*$ on the H family at unequal areas. Outer region via an end-arc bound plus the hypercycle-lens lemma (Lemma 7.9 in `disk4.tex`); local lemma near $H_{s^*}$ (pressure gap 0.215, $\gamma\le0.6774$, $|G-G^*|\le1.3137\Delta<1.9855\Delta$); inner branch and bound 60,946 boxes, none unresolved.
+- **Status:** Theorem D is computer-assisted and uses Lemma K, which assumes (C4) for sets of finite perimeter. It is not yet independently refereed. The old penalized-route TODO list is gone: all four steps are done.
+- **Docs touched:** `README.md` (Finding 5), `HANDOFF.md`, `code/README.md` (Disk section and table), `code/disk4/RESULTS.md`.
