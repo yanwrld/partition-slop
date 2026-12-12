@@ -641,7 +641,7 @@ corner of $Q$.
 \end{proposition}
 
 \begin{proof}
-We go through the layouts of Lemma~\ref{lem:layouts}, after splits with islands; Table~\ref{tab:HX} lists
+We treat splits with islands first, then the layouts of Lemma~\ref{lem:layouts}; Table~\ref{tab:HX} lists
 the H and X cases. Note $\Lstar+0.037=2.01259\ldots<2.0128$.
 \begin{itemize}[leftmargin=*]
 \item \emph{Islands.} $z=1$: $2L\ge\sqrt\pi+3\sqrt\pi/2$, $L\ge5\sqrt\pi/4=2.2156$. $z=2$: the two
@@ -1406,9 +1406,9 @@ normal component.
 connected case. Its reduction is a classification: Euler's formula leaves four layouts in any simply
 connected domain, and in the square the reflection bounds remove all but one. Its unequal-area
 theorem gives an explicit loss, $L\ge \Lstar-0.79\sum|\delta_i|$, near the equal-area problem.
-\item \emph{The combination} (Section~\ref{sec:short}) is shorter than ours and keeps the classification:
-the calibration is used only for the one layout where it is needed, and only one small computer check
-remains, for the unequal-area version of the easy layouts.
+\item \emph{The combination} (Section~\ref{sec:short}) is shorter than ours and keeps the classification; the
+calibration handles the one layout where it is needed, and the one remaining computer check is the
+unequal-area version for the easy layouts.
 \end{itemize}
 
 \paragraph{Other domains.} The constant-field calibration uses two features of the square: on each side,
@@ -1472,7 +1472,6 @@ Inside, with $r=1/\kappa$ as in Part~2, the program certifies $0.393\le\kappa\le
 admissibility for all areas in range; changing the area by $\delta$ changes $B_{1/\kappa}$ by at most
 $\kappa|\delta|$, so the penalized bound dominates $\beta_{\rm loc}$ and Part~2 applies.
 \end{itemize}
-Corollary~\ref{cor:calib} makes the second item unnecessary.
 
 \paragraph{Reproducibility.} Four scripts, with their logs, in the folder \texttt{code/n4/} of the
 repository \cite{Repo}, carry out these checks:
