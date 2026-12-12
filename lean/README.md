@@ -60,3 +60,36 @@ exactly (`P0_eq_note`). `NoteChecks.lean` checks its constants and numerical cut
 measure-theoretic steps (divergence theorem on triangulations, the Wulff and isoperimetric
 inequalities, the Jordan curve theorem, polygonal density of Braides–Conti–Garroni, and the
 Figalli–Maggi–Pratelli equality case) are not formalized here.
+
+---
+
+# Lean 4 formalization: the disk into four equal areas (`DiskProof`)
+
+Numbers refer to `papers/disk4.pdf` (revision 4). Build with `lake build DiskProof`, then
+`lake env lean DiskAxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
+each of the 45 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
+
+## What is proved
+
+| File | Theorem | Statement |
+|---|---|---|
+| Trig | `hasDerivAt_hf`, `hasDerivAt_gf`, `gd_eq` | derivatives of h(x) = (x − sin x cos x)/(4 sin²x) and g(x) = x/sin x, and g′ = 2 sin x · h′ |
+| Trig | `hasDerivAt_t_a`, `hasDerivAt_t_b`, `key_a`, `dK_level`, `curvature_ratio` | along a level set of t = 4 sin²a (h(a)+h(b)), dK/da = 2 cos(a+b), and ∂K/∂t = sin b / sin a (capillary profile proposition) |
+| Trig | `dt_line`, `h_reflect`, `h_neg`, `hasDerivAt_slope` | the monotonicity of t along lines a+b = c, h(a)+h(π−a) = π/(4 sin²a), oddness of h, and Φ″ < 0 |
+| Trig | `poisson_bound`, `hasDerivAt_poisson` | the two identities behind the harmonic-measure bound of the outer H region |
+| Concave | `chord_zero`, `sum_chord`, `region_bound`, `split_mono` | the concavity steps of Proposition stray (region total ≥ Φ(a−T̂)+Φ(T̂)) |
+| Concave | `psi_ge`, `f_pos`, `two_halves`, `stray`, `region_stray` | Proposition stray from the six inequalities (S1)–(S6), taken as hypotheses |
+| Concave | `stray_total` | summation over the four regions: total stray area < t₀ |
+| Concave | `merge`, `merge_wins` | the merging step (M) and Corollary conn |
+| Concave | `linearize` | the linearization lemma used for the three-boundary-wall layout |
+| Concave | `abs_le_half_sum`, `weighted_ge`, `local_lemma` | the arithmetic of the local lemma near H_{s*} |
+
+Φ and I appear as abstract concave functions with Φ(0) = 0; their concavity is the content of the
+capillary profile proposition, whose derivative identities are in `Trig`.
+
+## Not formalized
+
+- Circular symmetrization, the isoperimetric inequality for cycles, existence and regularity (C1, C2),
+  and the topological layout count. Mathlib has no isoperimetric inequality.
+- The numerical values: (S1)–(S6), (M), the window vertex enumeration, the layout constants, and the
+  branch and bound over the H family. These are checked in interval arithmetic by `code/disk4/v2`.
