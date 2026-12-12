@@ -40,7 +40,7 @@
 \begin{document}
 
 \begin{abstract}
-We prove, with computer assistance, a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. We drop the area constraint and minimize $L+\mu\Delta$, where $\Delta$ is the area that has to move to equalize the areas. A lower bound for the perimeter of a set in terms of its area and of how much of the boundary circle it touches, combined with a multiplier for the total trace, gives a concave profile $\Phi$ with an explicit parametrization; concavity reduces the stray-area estimate, the area window and the layout count to 23 explicit inequalities between closed-form numbers. Merging stray pieces then shows that penalized minimizers have connected regions, their walls are hyperbolic geodesics, and a small branch and bound over the H family at unequal areas (702 boxes) shows that the only penalized minimizer is the equal-area H. Apart from existence, regularity and the balancing condition, which we cite, and the classical isoperimetric inequality, all steps are proved here, including the circular symmetrization we need. The numerical inequalities are checked in interval arithmetic by code written from the formulas in this paper; the concavity arguments are also formalized in Lean~4. The result has not yet been independently refereed.
+We prove, with computer assistance, the equal-area case of a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. We drop the area constraint and minimize $L+\mu\Delta$, where $\Delta$ is the area that has to move to equalize the areas. A lower bound for the perimeter of a set in terms of its area and of how much of the boundary circle it touches, combined with a multiplier for the total trace, gives a concave profile $\Phi$ with an explicit parametrization; concavity reduces the stray-area estimate, the area window and the layout count to 19 explicit inequalities between closed-form numbers. Merging stray pieces then shows that penalized minimizers have connected regions, their walls are hyperbolic geodesics, and a small branch and bound over the H family at unequal areas (702 boxes) shows that the only penalized minimizer is the equal-area H. Apart from existence, regularity and the balancing condition, which we cite, and the classical isoperimetric inequality, all steps are proved here, including the circular symmetrization we need. The numerical inequalities are checked in interval arithmetic by code written from the formulas in this paper; the concavity arguments are also formalized in Lean~4. The result has not yet been independently refereed.
 \end{abstract}
 
 \maketitle
@@ -53,11 +53,11 @@ L(E)=\tfrac12\sum_{i=1}^4 P(E_i;\D);
 \]
 the boundary circle is free and not counted. The connected parts of a region are its \emph{components}.
 
-\begin{problem}[Ca\~nete--Ritor\'e {\cite[Conj.~5.2]{CR}}]\label{prob}
+\begin{problem}[equal-area case of Ca\~nete--Ritor\'e {\cite[Conj.~5.2]{CR}}]\label{prob}
 Show that the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition of Figure~\ref{fig:H}, unique up to rotation and reflection.
 \end{problem}
 
-For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is listed as open in \cite{CR}, which also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the whole plane; most of their paper is devoted to proving that the regions are connected. Companion papers treat three and four equal areas in the square \cite{Three,Four}.
+For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is open: \cite[Conj.~5.2]{CR} conjectures the minimizer for arbitrary prescribed areas, and we prove only the equal-area case. The same paper also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the whole plane; most of their paper is devoted to proving that the regions are connected. Companion papers treat three and four equal areas in the square \cite{Three,Four}.
 
 The closest prior result is in Ca\~nete's thesis \cite[Lemma~7.6.1]{CanThesis}: if the four regions are connected and have areas near $\pi/4$, the minimizer has the combinatorial type of the H and not the type with a three-sided inner region. There the reduction to these two types is stated without the case check, the competing type is assumed symmetric, connectedness is assumed, and the H is not identified within its family. Theorem~\ref{thm:main} adds connectedness (Corollary~\ref{cor:conn}), the full case check (Lemma~\ref{lem:topo} and Proposition~\ref{prop:layout}, with no symmetry assumed), and the identification of $H_{\sstar}$ within the H family (Proposition~\ref{prop:H}).
 
@@ -72,7 +72,7 @@ The proof (Section~\ref{sec:pen}) minimizes the penalized length $F=L+\mu\Delta$
 of the trace-constrained bound $K$ of Lemma~\ref{lem:K} is concave on $[0,\pi]$, with an explicit parametrization; $\Phi_0$ is the relative isoperimetric profile $I$ of the disk. Concavity is what turns the estimates into finitely many explicit inequalities.
 
 \subsection*{What changed since revision 3}
-Revision~3 cited circular symmetrization of sets of finite perimeter \cite{CPS} and the relative isoperimetric profile, and checked the stray-area bound by a branch and bound over 303{,}659 cells, the area window and the layouts by two more searches, and the H family on 60{,}946 boxes. Now: circular symmetrization is proved for the sets that occur (Lemma~\ref{lem:sym}); the profile $I$ and its concavity are proved (Proposition~\ref{prop:cap}); the stray bound, the window, the layouts and the outer part of the H family are proved by hand from 23 explicit inequalities, each a comparison of closed-form numbers checked in interval arithmetic; the branch and bound is confined to $s\le0.4$, $|b|\le0.65$ (702 boxes). All interval computations were redone by a second implementation that shares no code with the first and uses a different interval library (Section~\ref{sec:code}); the two agree. The intermediate Theorems A--C of revision~3 are not needed and are omitted.
+Revision~3 cited circular symmetrization of sets of finite perimeter \cite{CPS} and the relative isoperimetric profile, and checked the stray-area bound by a branch and bound over 303{,}659 cells, the area window and the layouts by two more searches, and the H family on 60{,}946 boxes. Now: circular symmetrization is proved for the sets that occur (Lemma~\ref{lem:sym}); the profile $I$ and its concavity are proved (Proposition~\ref{prop:cap}); the stray bound, the window, the layouts and the outer part of the H family are proved by hand from 19 explicit inequalities, each a comparison of closed-form numbers checked in interval arithmetic; the branch and bound is confined to $s\le0.4$, $|b|\le0.65$ (702 boxes). All interval computations were redone by a second implementation that shares no code with the first and uses a different interval library (Section~\ref{sec:code}); the two agree. The intermediate Theorems A--C of revision~3 are not needed and are omitted.
 
 \subsection*{Status of each claim}
 \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted (explicit)} means that the argument is given here and ends in finitely many inequalities between closed-form numbers, each checked in interval arithmetic. \emph{Computer-assisted (search)} means a branch and bound in interval arithmetic. Code and logs are public \cite{Repo}.
@@ -107,8 +107,8 @@ H family: outer part, near $H_{\sstar}$, inner part (Proposition~\ref{prop:H}) &
 We use the following and do not reprove them.
 
 \begin{enumerate}[label=(C\arabic*),ref=C\arabic*]
-\item\label{C1} \emph{Existence and regularity} (\cite[Thm.~1.7]{CR}, from Morgan \cite[Thm.~2.3]{Morgan94}). For any areas $a_1,\dots,a_4>0$ with sum $\pi$ a least-perimeter partition exists. Its walls are finitely many circular arcs or segments; inside $\D$ they meet only in threes, at $120^\circ$; a wall meets the circle only at an endpoint, at $90^\circ$. Each region has finitely many components.
-\item\label{C2} \emph{Balancing} (\cite[Prop.~1.2(iii)]{CR}). There are pressures $p_1,\dots,p_4$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
+\item\label{C1} \emph{Existence and regularity} (\cite[Thm.~1.7 and its proof]{CR}, from Morgan \cite[Thm.~2.3]{Morgan94}). For any areas $a_1,\dots,a_4>0$ with sum $\pi$ a least-perimeter partition exists. Its walls are finitely many circular arcs or segments; inside $\D$ they meet only in threes, at $120^\circ$; a wall meets the circle only at an endpoint, at $90^\circ$. Each region has finitely many components.
+\item\label{C2} \emph{Balancing} (\cite[Prop.~1.2(i),(iii) and (1.5)]{CR}). There are pressures $p_1,\dots,p_4$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
 \item\label{C3} \emph{Isoperimetric inequality} (classical; see \cite{Osserman}). An open set $U\subset\mathbb{R}^2$ of finite area whose boundary is a finite union of rectifiable arcs has $\operatorname{length}(\partial U)\ge2\sqrt{\pi|U|}$.
 \end{enumerate}
 
@@ -194,11 +194,11 @@ with $h$, $g_0$ as in Section~\ref{sec:H} (here $4\sin^2a\,h(a)=\seg(\theta)$). 
 \end{figure}
 
 \begin{lemma}[circular symmetrization]\label{lem:sym}
-Let $C\subset\D$ be arc-bounded with area $t$ and trace $\theta$, and for $0<r<1$ let $m(r)$ be the angular measure of $C\cap\{|z|=r\}$. The set $C^\circ=\{re^{i\varphi}:0<r<1,\ |\varphi|<m(r)/2\}$ (with the origin added if $0\in C$) has area $t$, its relative boundary is a finite union of rectifiable arcs of total length at most $P(C;\D)$, and $m(r)\to\theta$ as $r\to1$, so $C^\circ$ lies along the single arc $A=\{e^{i\varphi}:|\varphi|<\theta/2\}$ of $\partial\D$.
+Let $C\subset\D$ be arc-bounded with area $t$ and trace $\theta$, and for $0<r<1$ let $m(r)$ be the angular measure of $C\cap\{|z|=r\}$. The set $C^\circ=\operatorname{int}\overline{\{re^{i\varphi}:0<r<1,\ |\varphi|<m(r)/2\}}$ (taking the interior of the closure removes the slit along $\varphi=\pi$ where $m(r)=2\pi$, and adds the origin when needed) has area $t$, its relative boundary is a finite union of rectifiable arcs of total length at most $P(C;\D)$, and $m(r)\to\theta$ as $r\to1$, so $C^\circ$ lies along the single arc $A=\{e^{i\varphi}:|\varphi|<\theta/2\}$ of $\partial\D$.
 \end{lemma}
 
 \begin{proof}
-Area is $\int_0^1r\,m(r)\,dr$ for both sets. Let $R_0\subset(0,1)$ be the finite set of radii of the wall endpoints, of the circles $|z|=r$ tangent to a wall, and of the walls that lie on a circle centered at $0$. On each component $J$ of $(0,1)\setminus R_0$ the set $\partial C\cap\{|z|\in J\}$ is the union of $n$ disjoint smooth graphs $\varphi=\varphi_k(r)$, $n$ constant, crossing each circle transversally, and $C\cap\{|z|=r\}$ is the union of the open arcs between consecutive crossings that lie in $C$; so $m$ is smooth on $J$ and $|m'|\le\sum_k|\varphi_k'|$. If $n=0$ then $m\in\{0,2\pi\}$ on $J$ and $C^\circ$ has no boundary over $J$. If $n\ge2$ then $0<m<2\pi$, and since $u\mapsto\sqrt{1+r^2u^2}$ is convex,
+Area is $\int_0^1r\,m(r)\,dr$ for both sets. Let $R_0\subset(0,1)$ be the finite set of radii of the wall endpoints, of the circles $|z|=r$ tangent to a wall, and of the walls that lie on a circle centered at $0$. On each component $J$ of $(0,1)\setminus R_0$ the set $\partial C\cap\{|z|\in J\}$ is the union of $n$ disjoint smooth graphs $\varphi=\varphi_k(r)$, $n$ constant, crossing each circle transversally; since $C=\operatorname{int}\overline C$, no wall has $C$ on both sides, so the crossings alternate between entering and leaving $C$ and $n$ is even; and $C\cap\{|z|=r\}$ is the union of the open arcs between consecutive crossings that lie in $C$; so $m$ is smooth on $J$ and $|m'|\le\sum_k|\varphi_k'|$. If $n=0$ then $m\in\{0,2\pi\}$ on $J$ and $C^\circ$ has no boundary over $J$. If $n\ge2$ then $0<m<2\pi$, and since $u\mapsto\sqrt{1+r^2u^2}$ is convex,
 \[
 \sum_{k=1}^n\sqrt{1+r^2\varphi_k'^2}\ \ge\ \sqrt{n^2+r^2\Bigl(\sum_k|\varphi_k'|\Bigr)^2}\ \ge\ 2\sqrt{1+r^2(m'/2)^2},
 \]
@@ -212,7 +212,7 @@ Let $C\subset\D$ be arc-bounded with area $t\in(0,\pi)$ and trace $\theta$. Then
 \begin{proof}
 By Lemma~\ref{lem:sym} we may replace $C$ by $C^\circ$. Let $\Gamma$ be its relative boundary, oriented with $C^\circ$ on the left, so that $\Gamma$ followed by the arc $A$ is a cycle with winding number $1$ on $C^\circ$ and $0$ off $\overline{C^\circ}$.
 
-\emph{Isoperimetric inequality for cycles.} If a cycle $Z$ made of finitely many rectifiable arcs has integer winding number $w$, then $\operatorname{length}(Z)\ge2\sqrt{\pi\,|\!\int w|}$. Indeed, let $U_k=\{w\ge k\}$ and $U_{-k}=\{w\le-k\}$ for $k\ge1$. Across an arc of $Z$ traversed with net multiplicity $j$ the winding number jumps by $j$, so that arc lies in $\partial U_k$ for at most $|j|$ values of $k$, and $\sum_k\operatorname{length}(\partial U_k)\le\operatorname{length}(Z)$. By (\ref{C3}) and subadditivity of the square root,
+\emph{Isoperimetric inequality for cycles.} If a cycle $Z$ made of finitely many rectifiable arcs has integer winding number $w$, then $\operatorname{length}(Z)\ge2\sqrt{\pi\,|\!\int w|}$. Indeed, let $U_k=\operatorname{int}\overline{\{w\ge k\}}$ and $U_{-k}=\operatorname{int}\overline{\{w\le-k\}}$ for $k\ge1$; these have the areas of $\{w\ge k\}$ and $\{w\le -k\}$, and $\partial U_k$ consists of arcs of $Z$ across which $w$ jumps across $k$. Across an arc of $Z$ traversed with net multiplicity $j$ the winding number jumps by $j$, so that arc lies in $\partial U_k$ for at most $|j|$ values of $k$, and $\sum_k\operatorname{length}(\partial U_k)\le\operatorname{length}(Z)$. By (\ref{C3}) and subadditivity of the square root,
 $\operatorname{length}(Z)\ge\sum_k2\sqrt{\pi|U_k|}\ge2\sqrt{\pi\sum_k|U_k|}\ge2\sqrt{\pi|\!\int w|}$.
 
 If $\theta=0$, $\Gamma$ is a cycle with $\int w=t$, so $|\Gamma|\ge2\sqrt{\pi t}$. If $\theta=2\pi$, $-\Gamma$ has winding number $1$ on $\D\setminus\overline{C^\circ}$, and $|\Gamma|\ge2\sqrt{\pi(\pi-t)}$. Otherwise let $\chi$ be the chord of $A$ (Figure~\ref{fig:K}), oriented like $A$. The cycle $\Gamma+\chi$ has signed area $t-\seg(\theta)$, since $A-\chi$ bounds the segment. If $b=0$, $\sigma=\chi$ and $|\Gamma|\ge|\chi|=K$ because $\Gamma$ joins the endpoints of $\chi$. If $b\ne0$, let $\sigma$ (oriented like $\Gamma$) lie on a circle of radius $\rho$ and let $\tau$ be the rest of that circle, oriented so that $\sigma+\tau$ is the full circle with signed area $\pm\pi\rho^2$. Signed area is additive, so
@@ -222,7 +222,7 @@ If $\theta=0$, $\Gamma$ is a cycle with $\int w=t$, so $|\Gamma|\ge2\sqrt{\pi t}
 and the cycle inequality gives $|\Gamma|+|\tau|\ge2\pi\rho=|\sigma|+|\tau|$.
 \end{proof}
 
-Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} below are the disk analogues of the half-space argument in Maggi's book: \cite[Thm.~19.15]{Maggi} minimizes the relative perimeter in a half-space at fixed volume and fixed trace, and the proof of \cite[Thm.~19.21]{Maggi} then minimizes over the trace with a multiplier. Maggi's energy $P(E;A)-\beta P(E;\partial A)$ is ours with $\beta=-\lambda$.
+Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} below are the disk analogues of the half-space argument in Maggi's book: \cite[Thm.~19.15]{Maggi} minimizes the relative perimeter in a half-space at fixed volume and fixed trace, and the proof of \cite[Thm.~19.21]{Maggi} then minimizes over the trace with a multiplier. Maggi's energy $P(E;A)-\beta P(E;\partial A)$ is ours with $\beta=-\lambda$. The contact condition $a+b=\beta_0$ found below is Young's law \cite[Thm.~19.8]{Maggi}, \cite[Thm.~6.10 and (6.38)]{Finn}; Finn's functional $\Gamma-\Sigma^*\cos\gamma-H\Omega^*$ with $0\le\gamma\le\pi/2$ has $\cos\gamma=-\lambda$, which for $\lambda\ge0$ is reached through the complement, by his adjoint functional with contact weight $+\cos\gamma$ \cite[\S6.12]{Finn}.
 
 \subsection*{The capillary profile}
 The traces of all components of a stationary partition add up to $2\pi$, so a multiplier $\lambda$ for the trace decouples the components:
@@ -258,7 +258,7 @@ and $t$ runs from $0$ (as $a\to0$) to $\pi$ (as $a\to\pi$). Since $h$ is odd and
 The identities \eqref{eq:dK}, the line derivative, $h(a)+h(\pi-a)=\pi/(4\sin^2a)$ and the derivative of $\sin(\beta_0-a)/\sin a$ are checked in Lean (file \texttt{Trig.lean}). For example $\Phi_{0.45}(\pi/4)=2.531678362\ldots$ and $I(\pi/4)=1.750160837\ldots$.
 
 \begin{lemma}[dual bound]\label{lem:dual}
-For every stationary partition $E$ and every $\lambda\in[0,1)$,
+For every stationary partition $E$ in which no wall has the same region on both sides (in particular every minimizer of $L$ for its own areas) and every $\lambda\in[0,1)$,
 \[
 2L(E)\ \ge\ \sum_{C}\Phi_\lambda(|C|)-2\pi\lambda,
 \]
@@ -291,7 +291,7 @@ Since $\sum_i(a_i-q)=0$, $\sum_i\pen(a_i)=2\mu\Delta$.
 Every minimizer of $F$ is $H_{\sstar}$ up to rotation and reflection.
 \end{theorem}
 
-Theorem~\ref{thm:main} follows: a least-perimeter partition $E$ with equal areas has $F(E)=L(E)\le L(H_{\sstar})=F(H_{\sstar})$, and $\min F\le\Lstar$, so $E$ minimizes $F$.
+Theorem~\ref{thm:main} follows. By Lemma~\ref{lem:penbasic} a minimizer of $F$ exists, and by Theorem~\ref{thm:pen} it is $H_{\sstar}$, so $\min F=\Lstar$. A least-perimeter partition $E$ with equal areas has $F(E)=L(E)\le L(H_{\sstar})=\min F$, so $E$ minimizes $F$ and $E=H_{\sstar}$ by Theorem~\ref{thm:pen}; and every equal-area partition $E'$ has $L(E')=F(E')\ge\min F=\Lstar$.
 
 \begin{lemma}\label{lem:penbasic}
 $F$ has a minimizer. Every minimizer $E$ is a least-perimeter partition for its own areas, so it is stationary, and $F(E)\le\Lstar$.
@@ -381,6 +381,8 @@ with $\Phi$ an abstract concave function with $\Phi(0)=0$ and (S1)--(S6) as hypo
 \end{tikzpicture}
 \caption{The merge argument (schematic). Left: a hypothetical partition with two stray pieces of $E_1$ (shaded), one touching the circle inside $E_2$ and one sitting on the wall between $E_2$ and $E_3$. Right: each piece is merged into $E_2$, the main component it shares the most wall with; the removed walls are dashed. The areas change by at most $T$.}\label{fig:merge}
 \end{figure}
+
+Removing small components to lower the energy has precedents: the move-component variations of Paolini and Tamagnini \cite[\S3]{PaoliniTamagnini}, and Finn's removal of small components and arcs of a capillary minimizer by the isoperimetric inequality \cite[Lemmas~6.7--6.8, p.~150]{Finn}. Here the areas are not fixed, and the penalty prices the area that moves.
 
 \begin{lemma}\label{lem:merge}
 Let $E$ be stationary with total stray area $T$. Group the stray components into \emph{clusters}, the connected unions of adjacent stray components, and merge each cluster into the main component with which it shares the longest wall. The resulting partition $E'$ has connected regions, $\Delta(E')\le\Delta(E)+T$, and $L(E')\le L(E)-\tfrac14I(T)$.
@@ -487,7 +489,7 @@ A minimizer of $F$ has all four regions on the circle and the H layout.
 \begin{proof}
 Let the areas be $a_i\in[w_1,w_2]$ (Lemma~\ref{lem:window}). A region missing the circle has perimeter at least $2\sqrt{\pi a}$ (Lemma~\ref{lem:K} with $\theta=0$), every region or union of adjacent regions of area $a$ at least $I(a)$ (Proposition~\ref{prop:cap}), and $I$ is concave, so on $[w_1,w_2]$ it is at least $I_{\min}=\min(I(w_1),I(w_2))$, and on $[2w_1,2w_2]$ at least $I_2=\min(I(2w_1),I(2w_2))$. Using $2L=\sum_iP(E_i;\D)$:
 \begin{itemize}
-\item[(L1)] $n_\partial\le2$: $2L\ge2\cdot2\sqrt{\pi w_1}+2I_{\min}>2\Lstar$.
+\item[(L1)] $n_\partial\le2$: $2L\ge2\cdot2\sqrt{\pi w_1}+2I_{\min}>2\Lstar$ (for $n_\partial=2$; for $n_\partial=1$ there are three islands and one region on the circle, and $2\sqrt{\pi w_1}=2.835\ldots>I_{\min}$, so the same bound holds).
 \item[(L2)] star: each of three regions is cut off by one wall, $L\ge3I_{\min}>\Lstar$.
 \item[(L3)] path: $L\ge2I_{\min}+I_2>\Lstar$, the middle wall cutting off two regions.
 \item[(L4)] Y plus a chord: the chord cuts off a region $A$, so has length at least $I(a_A)$; the Y separates the regions $B$ (next to $A$), $C$, $D$, with arms $y_{BC},y_{BD},y_{CD}$, and $y_{BC}+y_{BD}\ge I(a_A+a_B)$, $y_{BC}+y_{CD}\ge I(a_C)$, $y_{BD}+y_{CD}\ge I(a_D)$. Adding, $L\ge I_{\min}+\tfrac12(I_2+2I_{\min})>\Lstar$.
@@ -520,7 +522,7 @@ The image of an arc $J$ of $\partial\D$ under $M_b$ has angle $\int_J P_r(t-\phi
 
 \emph{Outer part, $s\ge0.4$ (proven from (H1)).} For $t\in[\pi-g,\pi+g]$, $\cos(t-\phi)\le\sin g$, so $|e^{it}-b|^2\ge1+r^2-2r\sin g\ge(1-r^2)\cos^2g$, the difference being $(\sin g-r)^2+r^2\cos^2g$. The left end arc therefore has angle at most $2g/\cos^2g$, where $g=\gamma(s)\le\gamma(0.4)$. (H1): $\hcap\bigl(2\gamma(0.4)/\cos^2\gamma(0.4)\bigr)<w_1$ (margin $0.0232$; $2\gamma(0.4)/\cos^2\gamma(0.4)=1.2399<2\pi/3$), so by Lemma~\ref{lem:hcap} that end region is below the window.
 
-\emph{Outer part, $|b|\ge0.65$ (proven from (H2), (H3)).} Since $P_r$ is even and decreasing on $[0,\pi]$, $\phi\mapsto\int_{-g}^{g}P_r(t-\phi)\,dt$ is decreasing on $[0,\pi]$, so for $\phi\le\pi/2$ the left end arc has angle at most its value at $\phi=\pi/2$, namely $\theta_B(r,g)=\int_{\pi/2-g}^{\pi/2+g}P_r(x)\,dx$. This increases with $g\le\pi/3$, and decreases with $r$ when $\cos x<2r/(1+r^2)$ on the interval of integration, since $\partial_rP_r$ has the sign of $2r-(1+r^2)\cos x$; for $r\ge0.65$ this holds because $\cos(\pi/6)<2r/(1+r^2)$ (H2, margin $0.0479$). So the arc angle is at most $\theta_B(0.65,\pi/3)=2\bigl[\arctan(k\tan\tfrac{5\pi}{12})-\arctan(k\tan\tfrac{\pi}{12})\bigr]=1.22570\ldots$, $k=1.65/0.35$, and (H3): $\hcap(\theta_B(0.65,\pi/3))<w_1$ (margin $0.0332$).
+\emph{Outer part, $|b|\ge0.65$ (proven from (H2), (H3)).} The left end arc has angle $G(\pi-\phi)$ with $G(\psi)=\int_{\psi-g}^{\psi+g}P_r(x)\,dx$. Since $P_r$ is even, $2\pi$-periodic and decreasing on $[0,\pi]$, $G'(\psi)=P_r(\psi+g)-P_r(\psi-g)\le0$ on $[0,\pi]$, so for $\phi\le\pi/2$ the left end arc has angle at most $G(\pi/2)$, namely $\theta_B(r,g)=\int_{\pi/2-g}^{\pi/2+g}P_r(x)\,dx$. This increases with $g\le\pi/3$, and decreases with $r$ when $\cos x<2r/(1+r^2)$ on the interval of integration, since $\partial_rP_r$ has the sign of $(1+r^2)\cos x-2r$; for $r\ge0.65$ this holds because $\cos(\pi/6)<2r/(1+r^2)$ (H2, margin $0.0479$). So the arc angle is at most $\theta_B(0.65,\pi/3)=2\bigl[\arctan(k\tan\tfrac{5\pi}{12})-\arctan(k\tan\tfrac{\pi}{12})\bigr]=1.22570\ldots$, $k=1.65/0.35$, and (H3): $\hcap(\theta_B(0.65,\pi/3))<w_1$ (margin $0.0332$).
 
 \emph{Near $H_{\sstar}$ (computer-assisted (explicit)).} Let $N=[\sstar-0.01,\sstar+0.01]\times[0,0.01]^2$ in $x=(s,u,v)$, $x^*=(\sstar,0,0)$. Take approximate pressures $\tilde p=0.21452126$ for the two end regions and $0$ for the middle ones, and $G=L-\sum_i\tilde p_ia_i$. Since $\sum_i(a_i-q)=0$,
 \[
@@ -552,7 +554,7 @@ The certificates are in \texttt{code/disk4/v2/} of the repository \cite{Repo}. T
 Command (in \texttt{code/disk4/v2}) & Log & Expected output\\
 \midrule
 \texttt{python3 constants.py} & \texttt{logs/constants.log} & enclosures of $\sstar$ and $\Lstar$\\
-\texttt{python3 explicit.py} & \texttt{logs/explicit.log} & 23 lines \texttt{ok}; \texttt{ALL OK}\\
+\texttt{python3 explicit.py} & \texttt{logs/explicit.log} & 20 lines \texttt{ok} ((W) in two halves); \texttt{ALL OK}\\
 \texttt{python3 hfam.py} & \texttt{logs/hfam.log} & local lemma $c\ge1.3532$; 702 boxes, 0 unresolved; \texttt{ALL OK}\\
 \bottomrule
 \end{tabular}
@@ -588,10 +590,13 @@ R.~Liu and Claude, \emph{The least-perimeter partition of the square into three 
 R.~Liu and Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, revision 3, December 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
 
 \bibitem{Repo}
-R.~Liu and Claude, \emph{partition-slop}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partition-slop}.
+R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
 
 \bibitem{CanThesis}
 A.~Ca\~nete, \emph{Problemas isoperim\'etricos en superficies}, PhD thesis, Universidad de Granada, 2007, ISBN 978-84-338-4467-5, \S7.6.
+
+\bibitem{Finn}
+R.~Finn, \emph{Equilibrium Capillary Surfaces}, Grundlehren der mathematischen Wissenschaften \textbf{284}, Springer, New York, 1986.
 
 \bibitem{Maggi}
 F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge Studies in Advanced Mathematics \textbf{135}, Cambridge University Press, 2012, Chapter~19, \href{https://doi.org/10.1017/CBO9781139108133.023}{doi:10.1017/CBO9781139108133.023}.
