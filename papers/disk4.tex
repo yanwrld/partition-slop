@@ -75,7 +75,7 @@ of the trace-constrained bound $K$ of Lemma~\ref{lem:K} is concave on $[0,\pi]$,
 Revision~3 cited circular symmetrization of sets of finite perimeter \cite{CPS} and the relative isoperimetric profile, and checked the stray-area bound by a branch and bound over 303{,}659 cells, the area window and the layouts by two more searches, and the H family on 60{,}946 boxes. Now: circular symmetrization is proved for the sets that occur (Lemma~\ref{lem:sym}); the profile $I$ and its concavity are proved (Proposition~\ref{prop:cap}); the stray bound, the window, the layouts and the outer part of the H family are proved by hand from 19 explicit inequalities, each a comparison of closed-form numbers checked in interval arithmetic; the branch and bound is confined to $s\le0.4$, $|b|\le0.65$ (702 boxes). All interval computations were redone by a second implementation that shares no code with the first and uses a different interval library (Section~\ref{sec:code}); the two agree. The intermediate Theorems A--C of revision~3 are not needed and are omitted.
 
 \subsection*{Status of each claim}
-\emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted (explicit)} means that the argument is given here and ends in finitely many inequalities between closed-form numbers, each checked in interval arithmetic. \emph{Computer-assisted (search)} means a branch and bound in interval arithmetic. Code and logs are public \cite{Repo}.
+Table~\ref{tab:status} gives the status of each result. \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted (explicit)} means that the argument is given here and ends in finitely many inequalities between closed-form numbers, each checked in interval arithmetic. \emph{Computer-assisted (search)} means a branch and bound in interval arithmetic. Code and logs are public \cite{Repo}.
 
 \begin{table}[ht]
 \centering
@@ -185,8 +185,8 @@ with $h$, $g_0$ as in Section~\ref{sec:H} (here $4\sin^2a\,h(a)=\seg(\theta)$). 
 \node[font=\scriptsize] at (0.24,0) {$\theta$};
 \draw[thin] (\th:0.14) arc (\th:-\th:0.14);
 \node[font=\small,orange!70!black] at (1.12,0) {$A$};
-\node[font=\small,blue!60!black] at (0.36,-0.5) {$\sigma$};
-\node[font=\scriptsize] at ({cos(\th)-0.08},-0.35) {$c$};
+\node[font=\small,blue!60!black] at (0.32,-0.22) {$\sigma$};
+\node[font=\scriptsize] at ({cos(\th)+0.07},-0.35) {$c$};
 \draw[thin,->] (1.35,0.55) node[right,font=\scriptsize] {$\operatorname{seg}(\theta)$} -- (0.8,0.25);
 \draw[thin,->] (-0.75,0.85) node[left,font=\scriptsize] {area $t-\operatorname{seg}(\theta)$} -- (0.48,0.2);
 \end{tikzpicture}
@@ -382,7 +382,7 @@ with $\Phi$ an abstract concave function with $\Phi(0)=0$ and (S1)--(S6) as hypo
 \caption{The merge argument (schematic). Left: a hypothetical partition with two stray pieces of $E_1$ (shaded), one touching the circle inside $E_2$ and one sitting on the wall between $E_2$ and $E_3$. Right: each piece is merged into $E_2$, the main component it shares the most wall with; the removed walls are dashed. The areas change by at most $T$.}\label{fig:merge}
 \end{figure}
 
-Removing small components to lower the energy has precedents: the move-component variations of Paolini and Tamagnini \cite[\S3]{PaoliniTamagnini}, and Finn's removal of small components and arcs of a capillary minimizer by the isoperimetric inequality \cite[Lemmas~6.7--6.8, p.~150]{Finn}. Here the areas are not fixed, and the penalty prices the area that moves.
+Removing small components to lower the energy has precedents: the move-component variations of Paolini and Tamagnini \cite[\S3]{PaoliniTamagnini}, and Finn's removal of small components and arcs of a capillary minimizer by the isoperimetric inequality \cite[Lemmas~6.7--6.8, p.~150]{Finn}. Here the areas are not fixed, and the penalty prices the area that moves; Figure~\ref{fig:merge} shows the construction.
 
 \begin{lemma}\label{lem:merge}
 Let $E$ be stationary with total stray area $T$. Group the stray components into \emph{clusters}, the connected unions of adjacent stray components, and merge each cluster into the main component with which it shares the longest wall. The resulting partition $E'$ has connected regions, $\Delta(E')\le\Delta(E)+T$, and $L(E')\le L(E)-\tfrac14I(T)$.
@@ -611,7 +611,7 @@ R.~Osserman, \emph{The isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf
 E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1303--1331. \href{https://doi.org/10.1051/cocv/2017066}{doi:10.1051/cocv/2017066}.
 
 \bibitem{CPS}
-F.~Cagnetti, M.~Perugini and D.~St\"oger, Rigidity for perimeter inequality under spherical symmetrisation, \emph{Calc. Var. Partial Differential Equations} \textbf{59} (2020), no.~4, Paper No.~139.
+F.~Cagnetti, M.~Perugini and D.~St\"oger, \emph{Rigidity for perimeter inequality under spherical symmetrisation}, Calc. Var. Partial Differential Equations \textbf{59} (2020), no.~4, Paper No.~139.
 
 \end{thebibliography}
 
