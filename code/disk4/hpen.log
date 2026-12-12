@@ -5,11 +5,11 @@ outer (b): |b| >= 0.7: an end arc < [1.2620000000000000 +/- 2.18e-17] everywhere
 local: N radius 0.01, 8^3 sub-boxes; sum sup|dG| <= [0.67733 +/- 3.63e-6], ||R0|| <= [1.1095 +/- 2.16e-5], delta <= [0.42794 +/- 4.40e-6];  constant [1.3137 +/- 1.19e-5] < mu - gap = [1.9855 +/- 2.13e-5]: True
 [    0.3s] 1/512 n=113 fails=0
 [    1.8s] 65/512 n=99 fails=0
-[    3.7s] 129/512 n=51 fails=0
-[    5.6s] 193/512 n=39 fails=0
-[    7.6s] 257/512 n=15 fails=0
-[    9.4s] 321/512 n=115 fails=0
-[   11.4s] 385/512 n=31 fails=0
-[   13.9s] 449/512 n=31 fails=0
-inner: boxes=60946 why={'win': 28907, 'F': 499, 'p': 1320, 'N': 3} fails=0 time=17.6s
+[    3.6s] 129/512 n=51 fails=0
+[    5.5s] 193/512 n=25 fails=0
+[    7.3s] 257/512 n=15 fails=0
+[    9.1s] 321/512 n=115 fails=0
+[   11.1s] 385/512 n=19 fails=0
+[   13.6s] 449/512 n=31 fails=0
+inner: boxes=60946 why={'win': 28907, 'F': 499, 'p': 1320, 'N': 3} fails=0 time=17.5s
 RESULT True

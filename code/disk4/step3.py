@@ -115,5 +115,5 @@ if __name__ == '__main__':
     print('THMIN =', THMIN.str(10), ' THMAX =', THMAX.str(10))
     a = part_a()
     b = part_b()
-    c = part_b(ends_only=True)    # used by hpen.py: an end arc is below THMIN
-    print('RESULT', a and b and c)
+    print('RESULT', a and b)
+    # hpen.py calls part_b(ends_only=True, thr=1.262, r_lo=0.7, s_hi=0.5) and logs it in hpen.log

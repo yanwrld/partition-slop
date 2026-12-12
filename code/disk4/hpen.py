@@ -4,10 +4,10 @@ satisfies F > L* on every stationary H  e^{i alpha} M_b(H_s)  whose four areas l
 [A_MIN, A_MAX], except at H_{s*} itself, where F = L*.
 
 Domain (reflections): s in [0, 1), b = px + i py with px, py >= 0, |b| < 1.
-  * Outer part, s >= 0.5 or |b| >= 0.95: an end arc is small (for s >= 0.5, A <= 2g/cos^2 g; for |b| >= 0.95,
-    one end arc < THMIN by step3.py with end arcs only), and an end region whose arc has angle theta has
-    area at most hcap(theta) (hypercycle lens, see disk4.tex), which is below A_MIN.
-  * Inner part, s in [0, 0.5], |b| <= 0.95: branch and bound.  A box is discarded when an area
+  * Outer part, s >= 0.5 or |b| >= 0.7: an end arc is small (for s >= 0.5, A <= 2g/cos^2 g; for |b| >= 0.7,
+    s <= 0.5, one end arc < 1.262 by step3.part_b with end arcs only), and an end region whose arc has
+    angle theta <= 2pi/3 has area at most hcap(theta) (hypercycle lens, see disk4.tex), below A_MIN.
+  * Inner part, s in [0, 0.5], |b| <= 0.7: branch and bound.  A box is discarded when an area
     enclosure leaves the window, or the lower bound of F exceeds L*, or it lies in the box N around
     H_{s*}, where the local lemma (local_check) applies.
   * Local lemma on N = [s*-R, s*+R] x [0, R]^2: with p~ approximate pressures (p_D = 0) and
@@ -26,8 +26,8 @@ from hgeom_ad import areas_ad, length_ad
 from arcs import gamma, image_arcs
 
 MU = arb(sys.argv[1]) if len(sys.argv) > 1 else arb('2.2')
-A_MIN = arb(sys.argv[2]) if len(sys.argv) > 2 else arb('0.50')
-A_MAX = arb(sys.argv[3]) if len(sys.argv) > 3 else arb('1.10')
+A_MIN = arb(sys.argv[2]) if len(sys.argv) > 2 else arb('0.635')   # window.log
+A_MAX = arb(sys.argv[3]) if len(sys.argv) > 3 else arb('0.939')
 PI = arb.pi(); Q = PI / 4
 LSTAR_LO = arb('3.9457029672671857138'); LSTAR_HI = arb('3.9457029672671857139')
 SSTAR = arb('0.12201015667671759164')
@@ -79,7 +79,7 @@ def outer_check():
     import step3
     ok_b = step3.part_b(ends_only=True, thr=TH_W, r_lo=R_OUT, s_hi=S_OUT, minw=1e-4)
     top_b = hcap_max(float(TH_W.upper()), 256)
-    ok_b = ok_b and top_b < A_MIN
+    ok_b = ok_b and top_b < A_MIN and TH_W < 2 * PI / 3
     print(f'outer (b): |b| >= {R_OUT}: an end arc < {TH_W} everywhere, hcap <= {top_b.str(6)} on [0, {TH_W}], < A_MIN: {ok_b}')
     return ok_a and ok_b
 
@@ -171,7 +171,8 @@ def excluded(b):
         for i in range(3):
             g = r[0][i].g
             mv = Fm[i] + g[0].real * dS + g[1].real * dX + g[2].real * dY
-            A[i] = A[i].intersection(mv) if A[i].overlaps(mv) else mv
+            assert A[i].overlaps(mv), 'two enclosures of the same area must overlap'
+            A[i] = A[i].intersection(mv)
         A[3] = PI - A[0] - A[1] - A[2]
     for a in A:
         if a < A_MIN or a > A_MAX:

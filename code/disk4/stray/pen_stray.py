@@ -158,12 +158,12 @@ def lip_bound():
     th0 = 1.5
     U = max(Kx_upper_box(th0, th0, J[0] + k * (J[1] - J[0]) / 40, J[0] + (k + 1) * (J[1] - J[0]) / 40) for k in range(40))
     I_hi_q = hi(cap_len(arb('1.4474')))   # I(q) <= cap_len(1.4474) (constants.log); I <= I(q) on J
-    U = max(U, I_hi_q) + LAM * th0
+    U = max(U, I_hi_q) + LAM * th0 + 1e-12      # float rounding: keep U an upper bound
     N = 4000; tp = hi(TWO_PI); Lam = 0.0; kept = 0
     IJ = I_cell_lo(*J)
     for k in range(N):
         a, b = k * tp / N, (k + 1) * tp / N
-        if max(Kx_lower(a, b, *J), IJ) + LAM * a <= U:
+        if max(Kx_lower(a, b, *J), IJ) + LAM * a - 1e-12 <= U:
             kept += 1
             kap = kappa_upper(a, b, *J)
             assert kap is not None, (a, b)
@@ -190,6 +190,9 @@ def main():
     cells = make_cells()
     with mp.Pool(4) as pool:
         table = pool.map(phi_cell, cells, chunksize=1)
+    # M_lower_signed and Kx_lower add and compare in round-to-nearest floats; subtracting 1e-12
+    # (far above the accumulated rounding, ~1e-15) makes every entry a directed lower bound.
+    table = [p - 1e-12 for p in table]
     print(f'table: {len(cells)} cells, {time.time()-t_start:.0f}s')
     # m0
     m0 = min(lo(arb(p) + arb(pen_lo(a, b))) for (a, b), p in zip(cells, table))

@@ -55,7 +55,7 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
    L^* \approx 3.9457030,
    ```
 
-   is the unique shortest split, up to rotation and reflection. Two parts: if all four regions are connected the H wins (checked in ball arithmetic); then we rule out disconnected regions by minimizing wall length plus a penalty for unequal areas, which shows stray pieces are tiny and merging them pays for itself, and the H is then the only penalized minimizer. The proof uses circular symmetrization (Pólya–Szegő) for sets of finite perimeter. Nobody else has checked it yet. Paper: [`papers/disk4.pdf`](papers/disk4.pdf).
+   is the unique shortest split, up to rotation and reflection. Two parts: if all four regions are connected the H wins (checked in ball arithmetic); then we rule out disconnected regions by minimizing wall length plus a penalty for unequal areas, which shows stray pieces are tiny and merging them pays for itself, and the H is then the only penalized minimizer. One honest caveat: the proof assumes that circular symmetrization (Pólya–Szegő) doesn't increase perimeter for general sets of finite perimeter, a standard-looking fact for which we haven't pinned down a reference. Nobody else has checked it yet. Paper: [`papers/disk4.pdf`](papers/disk4.pdf).
 
 ## Repository layout
 

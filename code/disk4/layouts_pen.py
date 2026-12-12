@@ -14,8 +14,8 @@ import sys, time, itertools
 from flint import arb, ctx
 ctx.prec = 80
 MU = arb(sys.argv[1]) if len(sys.argv) > 1 else arb('2.2')
-A_MIN = sys.argv[2] if len(sys.argv) > 2 else '0.50'
-A_MAX = sys.argv[3] if len(sys.argv) > 3 else '1.10'
+A_MIN = sys.argv[2] if len(sys.argv) > 2 else '0.635'   # window.log
+A_MAX = sys.argv[3] if len(sys.argv) > 3 else '0.939'
 PI = arb.pi(); Q = PI / 4
 LSTAR_HI = arb('3.9457029672671857139')
 
