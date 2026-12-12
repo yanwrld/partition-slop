@@ -38,9 +38,24 @@ Written by Claude for the next session or agent picking up this project. Read `R
 
 ## Next steps, in order
 
-1. Disk into 4: finish the penalized approach's four open steps, or sharpen the stray-area bound to force zero.
-   - Engelstein, "The least-perimeter partition of a sphere into four equal areas", arXiv:0903.4097, proved connectedness in the sphere analogue; it is the closest precedent for the open connectedness step.
-   - Lemma geod (walls are hyperbolic geodesics) holds for any areas, so step (iv) of the penalized route reuses the same 3-parameter $(s,b)$ family and `code/disk4/hgeom.py`.
-2. Square into 5: find the replacement for the "touches a side" step, then follow the four-region proof's structure.
-3. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits.
-4. Optional: look for a hand proof of the three-region case via the exact identity.
+1. **Disk Step 3, make it rigorous (small, do first).** It is the only thing keeping Theorem A conditional. Idea: each region is hyperbolically convex, so its boundary arc has angle $\theta_i\in[\theta_{\min},\theta_{\max}]\approx[0.486,1.933]$. Either reparametrize the H by its four ideal endpoints (arc angles in a compact window give a compact parameter set directly), or run a rigorous branch and bound on the harmonic-measure arc angles (`arcs.py`) over the complement of $s\le0.99$, $|b|\le0.95$, handling $|b|\to1$, $s\to1$ by a compactification or explicit limits. Then update `disk4.tex` (Theorem A, Table 1, Step 3), README and this file.
+2. **Disk connectedness via the penalized route** (minimize $L+\mu\Delta$, $\mu\approx2.5$; see `disk4.tex` Section 7, item 3). Suggested order:
+   - (iv) H at unequal areas: Lemma geod holds for any areas (leaf walls meet the circle at $90^\circ$, hence are geodesics whatever the pressures), so every stationary H is still $e^{i\alpha}M_b(H_s)$. Step (iv) is a 3-parameter branch and bound of $L+\mu\Delta$ over $(s,b)$ with `hgeom.py`/`hgeom_ad.py`, plus a mean-value argument near $H_{s^*}$ (pressure gap 0.215, so $\mu>0.43$ suffices locally).
+   - (i) stray bound for penalized minimizers: with multiplier $\nu$ for $\sum a_i=\pi$ the dual bound splits region by region into a 2-variable rigorous search in $(a_i,T_i)$, reusing `stray/rkx.py`.
+   - (ii) area window and (iii) layout bounds at unequal areas: bookkeeping.
+   - Cheap structural lemma (standard sliding trick): rotating about the origin preserves the disk, so a stray piece on the circle bordering one other piece slides at zero cost until it hits a wall, giving an irregular minimizer; same for an island inside one piece (translate) and a lens on a circular wall (rotate about its centre). Rules out the simplest stray pieces.
+   - Precedent: Engelstein, "The least-perimeter partition of a sphere into four equal areas", arXiv:0903.4097, proves connectedness in the sphere analogue. Read it first.
+3. Square into 5: find the replacement for the "touches a side" step (the centre cell is an island); a calibration in aishvar's style may fit better than reflection plus Dido.
+4. Read Tomonaga (1974) and Bleicher once available and update the novelty claims and credits. A quick web search (Dec 2026) found no proof of the square-3 or disk-4 results.
+5. Optional: hand proof of the three-region case via the exact identity (note: the identity's side brackets are only locally nonnegative).
+
+## Session log, 2026-12-12 (cleanup pass)
+
+Everything below is committed on branch `claude/sharp-ritchie-tvz24r`.
+
+- **Docs:** this file previously called disk Theorems A and B "proven"; now matches `disk4.tex`. READMEs use current theorem numbers, stale paths removed, $n=5$ uses $K=1+(2+\sqrt3)(\pi/3-1)$ and says the formula follows once the D4 layout is assumed. Lean comments renumbered (comments only).
+- **Papers:** `square3` remark after Prop. 12.1 wrongly called the identity's brackets nonnegative (they go negative for large $|a|$, e.g. $\mathcal F(0.98,1.5)<\mathcal F_{\min}(0.98)$); reworded, never used in the proof. Slope bound 1.804 to 1.805; timings matched to logs. `disk4`: certificate uses $\Phi\ge\sqrt{\pi t}$ only for $t\le0.02$. `square4`: wording. All PDFs rebuilt (TeX Live installed via apt; build with `latexmk -pdf`).
+- **Certificates:** float domain endpoints (0.99, 0.95 in `bb.py`; 0.1384 in `alpha_cases.py`; 0.092 in `cert_alpha.py`) and `rkx.lo/hi` now round outward (effects were ~1e-16, below every margin). All checks rerun and pass except `n4/verify_alpha.py` (30 min, original route only). New counts: `alpha_cases` 23,549 boxes, margin $9.3\times10^{-6}$; `cert_alpha` 93,597 boxes, margin $4.1\times10^{-7}$; disk checks identical.
+- **Removed:** `n4/gmin.py`, ten unused explorations in `disk4/stray/`, duplicate `images/` (README shows `code/n5to10/overview_n5to10.png`).
+- **Known, left as is:** ball-arithmetic code assumes monotonicity of `cap_area` (`budget.I_bounds`) and of $D(\psi)$ (`rkx.py`), justified in the paper but not checked in code. `n3/conn/constants.py` prints values, not only booleans.
+- **Setup for a fresh session:** `pip install python-flint==0.9.0 mpmath scipy sympy numpy shapely matplotlib`; for PDFs, `apt-get install texlive-latex-recommended texlive-latex-extra texlive-pictures latexmk lmodern`.
