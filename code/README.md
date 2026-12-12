@@ -53,7 +53,7 @@ three checks prove the main case by the original route and are kept as an indepe
 
 Logs: `final_run.log`, `local4_run.log`, `alpha_cases.log`, `verify_alpha_run.log` (`alpha_run.log` is an
 older run kept for the record). More detail in `n4/README.md`. Not part of the proof: `sanity.py`, `F.py`,
-`gmin.py`, `chk.py`, `as_bound.py`.
+`chk.py`, `as_bound.py`.
 
 ## Square into 5 to 10 (`n5to10/`)
 
@@ -91,6 +91,6 @@ the squared junction distance (smooth at the junctions' collision), see `hgeom.p
 
 `stray/stray_thm_005.log` records that the same check fails at 0.05. `numsearch.py` is a
 non-rigorous random search. `merge_threshold.py` and `penalty.py` are work toward the open step (see
-`HANDOFF.md`), not part of any theorem. In `stray/`, only `rkx.py` and `stray_thm.py` are rigorous; the
-rest are floating-point explorations; `conc.py` needs a 1.9 MB grid file `kx_grid.pkl` that is not
+`HANDOFF.md`), not part of any theorem. In `stray/`, only `rkx.py` and `stray_thm.py` are rigorous; `kfun.py`, `pen_scan.py` and `conc.py`
+are floating-point explorations kept for the open step; `conc.py` needs a 1.9 MB grid file `kx_grid.pkl` that is not
 included (`pen_scan.py` regenerates it).

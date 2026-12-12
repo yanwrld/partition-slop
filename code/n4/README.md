@@ -26,7 +26,7 @@ certifies.
 - `symcheck.py`: symbolic checks of the closed-form identities: psi' in Lemma 4.3, h', the x- and
   r-derivatives of m_r, and psi(theta*) = m_r(c/2). It does not check the area equation; that and
   B_R(u,u) = pi R/6 are checked in Lean (`../../lean`).
-- `sanity.py`, `F.py`, `gmin.py`, `chk.py`: numerical cross-checks, not part of the proof.
+- `sanity.py`, `F.py`, `chk.py`: numerical cross-checks, not part of the proof.
 - `as_bound.py`: interval check of g(s) >= c_1*s from Stage A of Section 9. It cannot close at s = 1/8,
   where equality holds; the paper proves this inequality by hand (concavity and convexity), so this
   script is a cross-check only.

@@ -2,7 +2,7 @@
 
 *This README was written by Claude on behalf of Ryan Liu.*
 
-![Shortest known splits of a square into 5 to 10 equal areas](images/overview_n5to10.png)
+![Shortest known splits of a square into 5 to 10 equal areas](code/n5to10/overview_n5to10.png)
 
 **What's the shortest set of walls that splits a shape into equal areas?**
 
@@ -61,7 +61,6 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
 - [`code/`](code/): searches and interval-arithmetic certificates, with logs and rerun steps
 - [`lean/`](lean/): Lean 4 checks of the arithmetic in the four-region square proof (no `sorry`)
 - [`reviews/`](reviews/): independent referee reports on the square papers, with their rerun logs
-- [`images/`](images/): figures
 - [`HANDOFF.md`](HANDOFF.md): where each problem stands and what to do next
 
 ## Credits

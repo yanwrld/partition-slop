@@ -37,6 +37,6 @@ is the formula; that this layout is optimal is numerical only.
    force balance at junctions, zero tangential force where walls meet sides) by Newton, then mpmath at 40 digits.
    Residuals < 1e-36. Junction angles are 120 deg to 1e-13 deg and walls meet sides at 90 deg to 1e-6 (per-layout deviations are in results.json).
 5. final.py collects everything -> results.json, nN.png (best + 3 runners-up), nN_best.png, overview_n5to10.png
-   (the same picture is in `../../images/`).
+   (the top README shows this file).
 
 runs/ holds raw results (pickles) and logs. Not rigorous: the search can miss a layout, though both methods agree.
