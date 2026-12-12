@@ -59,6 +59,8 @@ Show that the least-perimeter partition of $\D$ into four regions of area $\pi/4
 
 For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is listed as open in \cite{CR}, which also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the whole plane; most of their paper is devoted to proving that the regions are connected. Companion papers treat three and four equal areas in the square \cite{Three,Four}.
 
+The closest prior result is in Ca\~nete's thesis \cite[Lemma~7.6.1]{CanThesis}: if the four regions are connected and have areas near $\pi/4$, the minimizer has the combinatorial type of the H and not the type with a three-sided inner region. There the reduction to these two types is stated without the case check, the competing type is assumed symmetric, connectedness is assumed, and the H is not identified within its family. Theorem~\ref{thm:main} adds connectedness (Corollary~\ref{cor:conn}), the full case check (Lemma~\ref{lem:topo} and Proposition~\ref{prop:layout}, with no symmetry assumed), and the identification of $H_{\sstar}$ within the H family (Proposition~\ref{prop:H}).
+
 \begin{theorem}[computer-assisted]\label{thm:main}
 The H partition $H_{\sstar}$ of Section~\ref{sec:H} is the unique least-perimeter partition of $\D$ into four regions of area $\pi/4$, up to rotation and reflection. This proves Problem~\ref{prob}.
 \end{theorem}
@@ -219,6 +221,8 @@ If $\theta=0$, $\Gamma$ is a cycle with $\int w=t$, so $|\Gamma|\ge2\sqrt{\pi t}
 \]
 and the cycle inequality gives $|\Gamma|+|\tau|\ge2\pi\rho=|\sigma|+|\tau|$.
 \end{proof}
+
+Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} below are the disk analogues of the half-space argument in Maggi's book: \cite[Thm.~19.15]{Maggi} minimizes the relative perimeter in a half-space at fixed volume and fixed trace, and the proof of \cite[Thm.~19.21]{Maggi} then minimizes over the trace with a multiplier. Maggi's energy $P(E;A)-\beta P(E;\partial A)$ is ours with $\beta=-\lambda$.
 
 \subsection*{The capillary profile}
 The traces of all components of a stationary partition add up to $2\pi$, so a multiplier $\lambda$ for the trace decouples the components:
@@ -584,7 +588,13 @@ R.~Liu and Claude, \emph{The least-perimeter partition of the square into three 
 R.~Liu and Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, revision 3, December 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
 
 \bibitem{Repo}
-R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
+R.~Liu and Claude, \emph{partition-slop}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partition-slop}.
+
+\bibitem{CanThesis}
+A.~Ca\~nete, \emph{Problemas isoperim\'etricos en superficies}, PhD thesis, Universidad de Granada, 2007, ISBN 978-84-338-4467-5, \S7.6.
+
+\bibitem{Maggi}
+F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge Studies in Advanced Mathematics \textbf{135}, Cambridge University Press, 2012, Chapter~19, \href{https://doi.org/10.1017/CBO9781139108133.023}{doi:10.1017/CBO9781139108133.023}.
 
 \bibitem{Morgan94}
 F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361. \href{https://doi.org/10.2140/pjm.1994.165.347}{doi:10.2140/pjm.1994.165.347}.
