@@ -21,7 +21,7 @@ Written by Claude for the next session or agent picking up this project. Read `R
 ### Square into 4 equal areas: done, independently refereed
 - Result: $L^* = \sqrt2 + \sqrt{1 + \pi/3 - \sqrt3} \approx 1.9755929$ (computer-assisted), and $L^*$ is transcendental (via Lindemann, proven).
 - Paper: `papers/square4.tex`, framed as an independent second proof. Section 10 uses aishvar's calibration on the one layout our case analysis ends at, which removes all but one small computer check (the other layouts at slightly unequal areas, Theorem 9.1). Uniqueness of the minimizer is not claimed; aishvar proves it.
-- Review: two referees found no error that changes a result; all fixes are in, and the final version passed a second independent pass. The one remaining computer check, `alpha_cases.py`, reran from a fresh copy (23,933 boxes, smallest margin $3.3\times10^{-7}$). Reports are in `reviews/`.
+- Review: two referees found no error that changes a result; all fixes are in, and the final version passed a second independent pass. The one remaining computer check, `alpha_cases.py`, reran from a fresh copy (23,549 boxes, smallest margin $9.3\times10^{-6}$ after a rounding fix in December 2026). Reports are in `reviews/`.
 - Lean: 41 theorems, no `sorry`, covering the arithmetic layers. The geometry (isoperimetric inequality, Euler count, regularity) is not formalized; see `lean/README.md`.
 
 ### Square into 5 to 10 equal areas: numerical

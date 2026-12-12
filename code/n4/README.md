@@ -15,7 +15,7 @@ certifies.
 - `alpha_cases.py`: Theorem 9.1, cases (1)-(5) (every layout except the main case). Branch and bound over
   delta in [-0.1384, 0.1384]^3 with delta_4 = -sum, sum |delta_i| <= 0.2768. This is the one check the
   final proof needs (with Section 10 handling the main case).
-  Run: `python3 alpha_cases.py`. Log: `alpha_cases.log` (RESULT True, 23,933 boxes, margin 3.3e-7).
+  Run: `python3 alpha_cases.py`. Log: `alpha_cases.log` (RESULT True, 23,549 boxes, margin 9.3e-6).
 - `verify_alpha.py`: Theorem 9.1, case (6), the main case, by the original route: area penalty
   0.79*|delta| outside [u-0.01, u+0.01]^4; it also checks kappa <= 0.79 and admissibility on
   [u-0.01, u+0.01]^2. Section 10 makes this unnecessary, so it is an independent confirmation.

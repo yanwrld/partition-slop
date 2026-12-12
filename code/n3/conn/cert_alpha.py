@@ -8,7 +8,7 @@ Each 5-d box passes by one of three certified lower bounds:
   LB3 anchor: Phi_0 >= L* everywhere (Lemma G, proven by cert_far/cert_local), and
       Phi_d >= Phi_0 - k1|d1| - k2|d2| with k_i = sup |dPhi/dalpha_i| = sup sin(theta)/chord over the box,
       the alpha path from 1/3 to 1/3+d_i included.  Passes when the piecewise-linear remainder is >= 0."""
-import sys, math, time
+import sys, time, math
 import os; sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from dido import *
 from flint import arb
@@ -96,6 +96,7 @@ def anchor_ok(box, K):
 
 def run(K=1.4, D=0.092, B=1.1, maxdepth=60, log=None, maxboxes=10**8):
     Ka = arb(K)
+    D = math.nextafter(D, math.inf)  # float above the nominal bound, so the domain is covered exactly
     stack = [(0.0,0.5,0.0,1.0,-B,B,-D,D,-D,D,0)]
     st = dict(direct=0, mv=0, anchor=0, skipped=0); fail=[]; minm=None; t0=time.time(); n=0
     while stack:

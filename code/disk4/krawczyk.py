@@ -1,6 +1,5 @@
 """Krawczyk test: the area map F(s,px,py) = (area A, area B, area C) - pi/4 has exactly one zero in
 N = [s*-d, s*+d] x [-d, d]^2 (Krawczyk 1969; Moore 1977: K(N) inside int(N) => unique zero in N)."""
-import sys
 import numpy as np
 from flint import arb, acb
 from hgeom import areas

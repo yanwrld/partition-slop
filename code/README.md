@@ -47,7 +47,7 @@ three checks prove the main case by the original route and are kept as an indepe
 |---|---|---|---|
 | Lemma 7.2, part 1 (original route) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
 | Lemma 7.2, part 2 (original route) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
-| Theorem 9.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,933 boxes | 2 min |
+| Theorem 9.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,549 boxes | 2 min |
 | Theorem 9.1, main case (original route) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
 | Symbolic identities | `python3 symcheck.py` | the four lines with a minus sign print `0` | seconds |
 
