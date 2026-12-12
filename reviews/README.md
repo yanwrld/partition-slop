@@ -9,7 +9,7 @@ shared no code with the authors and reran every computer check from a fresh copy
 - `constants_check.py`, `v2_n4_checks.py`: the referee's own recomputations of the constants.
 - `rerun_logs/`: outputs of the referee's reruns of the certificate scripts.
 
-The reports use the project's working folder names. In this repository:
+The reports use the project's working folder names, and cite section and theorem numbers of the v1/v2 papers (the papers have since been revised to revision 3, and some numbers have moved). In this repository:
 
 | In the reports | Here |
 |---|---|
@@ -19,4 +19,4 @@ The reports use the project's working folder names. In this repository:
 | `square/proof/` | `code/n4/` |
 | `square/verify/` | `reviews/` |
 
-The v1 papers the first report refers to are superseded by the v2 papers in `papers/`.
+The v1 and v2 papers the reports refer to are superseded by the revision 3 papers in `papers/`. The reports are kept unchanged as a historical record.
