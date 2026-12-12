@@ -8,7 +8,7 @@
 \usepackage[expansion=false]{microtype}
 \usepackage{tikz}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdfusetitle]{hyperref}
-\hypersetup{pdftitle={Partitioning the disk into four equal areas: a reduction to connectedness},pdfauthor={Ryan Liu and Claude}}
+\hypersetup{pdftitle={The least-perimeter partition of the disk into four equal areas},pdfauthor={Ryan Liu and Claude}}
 
 \numberwithin{equation}{section}
 \setlength{\emergencystretch}{2em}
@@ -28,7 +28,7 @@
 \newcommand{\D}{\mathbb{D}}
 \newcommand{\status}[1]{\textup{[\emph{#1}]}}
 
-\title[Four equal areas in a disk]{Partitioning the disk into four equal areas:\\ a reduction to connectedness}
+\title[Four equal areas in a disk]{The least-perimeter partition of the disk\\ into four equal areas}
 \author{Ryan Liu}
 \author{Claude}
 \date{December 12, 2026 (revision 3)}
@@ -38,7 +38,7 @@
 \begin{document}
 
 \begin{abstract}
-We report progress on a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment. We show that \emph{if} a least-perimeter partition has four connected regions, then it is the H partition, with wall length $\Lstar=3.94570296726718571384\ldots$ (computer-assisted). Without the connectedness assumption we prove that every region of a minimizer reaches the circle and that each region has one component of area greater than $\pi/4-0.25$, and, using a trace-constrained isoperimetric bound, that the total area outside the largest components is less than $0.06$ (both computer-assisted; the second also uses circular symmetrization for sets of finite perimeter). The numerical inequalities, and the uniqueness step for the H, are checked in rigorous ball arithmetic. The conjecture itself remains open: what is missing is a proof that this small stray area is zero. We describe where each approach we tried stops. This is a note on work in progress, not a complete proof.
+We prove, with computer assistance, a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. The proof has two parts. First, if a minimizer has connected regions, it is the H; here the walls are hyperbolic geodesics, so the candidates form a three-parameter family that we search in rigorous ball arithmetic. Second, to rule out disconnected regions we drop the area constraint and minimize $L+\mu\Delta$, where $\Delta$ is the area that has to move to equalize the areas. A trace-constrained isoperimetric bound, which uses how much of the boundary circle each piece touches, shows that stray pieces of a penalized minimizer have total area below $0.06$; merging them into main components then saves more wall than the penalty it incurs, so penalized minimizers have connected regions, and a branch and bound over the H family at unequal areas shows that the only penalized minimizer is the equal-area H. The isoperimetric bound uses circular symmetrization for sets of finite perimeter; all numerical inequalities are checked in ball arithmetic and the code and logs are public. The result has not yet been independently refereed.
 \end{abstract}
 
 \maketitle
@@ -55,7 +55,7 @@ the boundary circle is free and not counted. We consider areas $|E_i|=\pi/4$. Th
 Show that the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition of Figure~\ref{fig:H}, unique up to rotation and reflection.
 \end{problem}
 
-For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is listed as open in \cite{CR}, which also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the whole plane; most of their paper is devoted to proving that the regions are connected. We are not aware of a paper proving Problem~\ref{prob}, even under a connectedness assumption. Companion papers treat three and four equal areas in the square \cite{Three,Four}.
+For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is listed as open in \cite{CR}, which also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the whole plane; most of their paper is devoted to proving that the regions are connected. We are not aware of an earlier proof of Problem~\ref{prob}, even under a connectedness assumption. Companion papers treat three and four equal areas in the square \cite{Three,Four}.
 
 \subsection*{Main results}
 We call the total area of all components that are not the largest component of their region the \emph{stray area} $T$ (Definition~\ref{def:stray}); a partition has connected regions exactly when $T=0$.
@@ -63,8 +63,9 @@ We call the total area of all components that are not the largest component of t
 \item \textbf{Theorem~\ref{thm:A}} (computer-assisted). If a least-perimeter partition has connected regions, it is the H partition $H_{\sstar}$.
 \item \textbf{Theorem~\ref{thm:B}} (computer-assisted). Every region of a least-perimeter partition meets the circle and has a component of area greater than $\pi/4-0.25$.
 \item \textbf{Theorem~\ref{thm:C}} (computer-assisted; uses Lemma~\ref{lem:K}). The stray area of a least-perimeter partition is less than $0.06$.
+\item \textbf{Theorem~\ref{thm:D}} (computer-assisted; uses Lemma~\ref{lem:K}). The H partition $H_{\sstar}$ is the unique least-perimeter partition, up to rotation and reflection. This proves Problem~\ref{prob}.
 \end{itemize}
-What is new here is the reduction of Problem~\ref{prob} to the statement $T=0$ (Problem~\ref{prob:conn}), and the trace-constrained bound of Lemma~\ref{lem:K}, which uses how much of the circle each set touches; we have not found it in the literature. Section~\ref{sec:cited} lists the cited facts, Section~\ref{sec:H} the H partition, Sections~\ref{sec:A}--\ref{sec:C} prove the three theorems, Section~\ref{sec:gap} describes the remaining gap, and Section~\ref{sec:code} the code.
+Theorems~\ref{thm:A}--\ref{thm:C} are steps toward Theorem~\ref{thm:D}, which is proved in Section~\ref{sec:gap} by a penalized version of the same arguments; they are kept because they are simpler and because Theorem~\ref{thm:D} reuses their pieces. What is new here, besides the result, is the trace-constrained bound of Lemma~\ref{lem:K}, which uses how much of the circle each set touches (we have not found it in the literature), and the penalized merge argument of Section~\ref{sec:gap}, which proves connectedness without any a priori bound on the pressures. Section~\ref{sec:cited} lists the cited facts, Section~\ref{sec:H} the H partition, Sections~\ref{sec:A}--\ref{sec:C} prove Theorems~\ref{thm:A}--\ref{thm:C}, Section~\ref{sec:gap} proves Theorem~\ref{thm:D}, and Section~\ref{sec:code} lists the code.
 
 \subsection*{Status of each claim}
 We use five labels. \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted} means a proof in which finitely many inequalities are checked in rigorous ball arithmetic (python-flint, which wraps FLINT/Arb \cite{Arb}); the code and logs are public \cite{Repo}. \emph{Numerical only} means floating-point evidence, not a proof. \emph{Open} means not proved. \emph{Sketched} means that the argument is outlined but not every estimate is written out or checked; a result that uses a sketched step is conditional on it. Table~\ref{tab:status} lists the results.
@@ -85,10 +86,13 @@ Exactly one equal-area stationary H exists, up to symmetry (Proposition~\ref{pro
 Trace-constrained isoperimetric bound (Lemma~\ref{lem:K}) & proven, assuming (C4) for sets of finite perimeter\\\addlinespace[3pt]
 \textbf{Theorem~\ref{thm:C}}: stray area $T<0.06$ & computer-assisted; uses Lemma~\ref{lem:K}\\\addlinespace[3pt]
 Merging stray components saves wall length $I(T)/4$ (Lemma~\ref{lem:merge}) & proven\\\addlinespace[3pt]
-Every region of a minimizer is connected (Problem~\ref{prob:conn}) & \textbf{open}\\
+Minimizers of $L+\mu\Delta$ have stray area below $0.06$, hence connected regions (Proposition~\ref{prop:penstray}, Corollary~\ref{cor:penconn}) & computer-assisted; uses Lemma~\ref{lem:K}\\\addlinespace[3pt]
+Area window, layouts and the H family at unequal areas (Lemma~\ref{lem:window}, Propositions~\ref{prop:penlayout} and \ref{prop:penH}) & computer-assisted\\\addlinespace[3pt]
+End regions of an H lie in a hypercycle lens (Lemma~\ref{lem:hcap}) & proven\\\addlinespace[3pt]
+\textbf{Theorem~\ref{thm:D}}: the H is the unique minimizer (Problem~\ref{prob}) & computer-assisted; uses Lemma~\ref{lem:K}\\
 \bottomrule
 \end{tabular}
-\caption{What is proven, computer-assisted and open.}\label{tab:status}
+\caption{Status of each result.}\label{tab:status}
 \end{table}
 
 \section{Cited facts}\label{sec:cited}
@@ -349,13 +353,66 @@ so $\eta(t_0)-\mathrm{Lip}\ge10.2524>B/t_0=9.8136$, which gives (a), and in (b) 
 
 The same certificate with $t_0=0.05$ fails narrowly (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_005.log}), and numerically the limit of this method is about $0.046$.
 
-\section{The connectedness gap}\label{sec:gap}
+\section{Connectedness via a penalized problem}\label{sec:gap}
 
-By Theorem~\ref{thm:A}, Problem~\ref{prob} is equivalent to the following, and by Theorem~\ref{thm:C} only stray area below $0.06$ remains to be ruled out.
+By Theorem~\ref{thm:A}, Problem~\ref{prob} reduces to showing that a minimizer has connected regions (Conjecture~5.1 of \cite{CR} in this case), and by Theorem~\ref{thm:C} only stray area below $0.06$ has to be ruled out. Merging stray pieces into main components saves wall length (Lemma~\ref{lem:merge}) but unbalances the areas, and we have no a priori control of the pressures that would price the rebalancing. We avoid this by dropping the area constraint and charging for the imbalance instead.
 
-\begin{problem}\label{prob:conn}
-Show that a least-perimeter partition of $\D$ into four regions of area $\pi/4$ has connected regions, that is, stray area $T=0$. This is Conjecture~5.1 of \cite{CR} in this case.
-\end{problem}
+\begin{definition}\label{def:pen}
+For a partition $E$ of $\D$ into four regions of any areas $a_1,\dots,a_4$ (so $\sum_ia_i=\pi$), let
+\[
+\Delta(E)=\tfrac12\sum_{i=1}^4\Bigl|a_i-\frac\pi4\Bigr|,\qquad F(E)=L(E)+\mu\,\Delta(E),\qquad \mu=2.2 .
+\]
+$\Delta$ is the total area that has to move to make the areas equal; $|a_i-\pi/4|\le\Delta$ for every $i$.
+\end{definition}
+
+\begin{theorem}[computer-assisted; uses Lemma~\ref{lem:K}]\label{thm:D}
+Every minimizer of $F$ is $H_{\sstar}$ up to rotation and reflection. Consequently the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition $H_{\sstar}$, unique up to rotation and reflection, with wall length $\Lstar$. This settles Problem~\ref{prob}.
+\end{theorem}
+
+The proof occupies the rest of this section. Its steps mirror Sections~\ref{sec:A}--\ref{sec:C}, now at unequal areas: a stray bound (Proposition~\ref{prop:penstray}), a merge (Lemma~\ref{lem:merge}), an area window (Lemma~\ref{lem:window}), the layouts (Proposition~\ref{prop:penlayout}) and the H family (Proposition~\ref{prop:penH}).
+
+\begin{lemma}\label{lem:penbasic}
+$F$ has a minimizer. Every minimizer $E$ is a least-perimeter partition for its own areas, so it satisfies (\ref{C1}) and (\ref{C2}), and $F(E)\le F(H_{\sstar})=\Lstar$.
+\end{lemma}
+
+\begin{proof}
+Perimeter is lower semicontinuous and areas are continuous under $L^1$ convergence, and partitions of bounded perimeter are compact in $L^1$, so the direct method gives a minimizer. Since $\Delta$ depends only on the areas, a minimizer of $F$ minimizes $L$ among partitions with its own areas, and (\ref{C1}), (\ref{C2}) apply to it. The last claim holds because $\Delta(H_{\sstar})=0$.
+\end{proof}
+
+\subsection*{Stray area}
+We strengthen the bound of Lemma~\ref{lem:K} with the plain profile: a set $C$ of area $t$ and trace $\theta$ has $P(C;\D)\ge\max\{K(\theta,t),I(t)\}$. Put
+\[
+\tilde\Phi(t)=\min_{\theta\in[0,2\pi]}\bigl(\max\{K(\theta,t),I(t)\}+\lambda\theta\bigr),\qquad \tilde\eta(\tau)=\inf_{0<t\le\tau}\frac{\tilde\Phi(t)}t,\qquad \lambda=0.4,
+\]
+so that, exactly as in \eqref{eq:dual}, $2L\ge\sum_C\tilde\Phi(|C|)-2\pi\lambda$ over the components $C$ of any partition with the regularity of (\ref{C1}). Let $\nu=-1.4$, $q=\pi/4$,
+\[
+\operatorname{pen}(a)=\mu|a-q|+\nu(a-q),\qquad \psi(a)=\tilde\Phi(a)+\operatorname{pen}(a).
+\]
+Since $\sum_i(a_i-q)=0$, $\sum_i\operatorname{pen}(a_i)=2\mu\Delta$; the term $\nu(a-q)$ is a Lagrange multiplier for the total area and costs nothing. Let $m_0\le\min_a\psi(a)$ be a rigorous lower bound and $B=2\Lstar+2\pi\lambda-4m_0$.
+
+\begin{proposition}[computer-assisted; uses Lemma~\ref{lem:K}]\label{prop:penstray}
+Every minimizer of $F$ has stray area $T<t_0=0.06$.
+\end{proposition}
+
+\begin{proof}
+Let $E$ be a minimizer, $x_i$ the area of the main component of $E_i$ and $T_i=a_i-x_i$. Every other component of $E_i$ has area at most $\min(T_i,x_i)$, so those components contribute at least $T_i\tilde\eta(\min(T_i,x_i))$ to the dual bound. With Lemma~\ref{lem:penbasic},
+\[
+2\Lstar\ge2F(E)\ge\sum_{i=1}^4\Bigl[\tilde\Phi(x_i)+\operatorname{pen}(x_i+T_i)+T_i\,\tilde\eta(\min(T_i,x_i))\Bigr]-2\pi\lambda .
+\]
+Let $\rho(T)=\inf_{0\le x\le\pi-T}\bigl[\tilde\Phi(x)+\operatorname{pen}(x+T)+T\tilde\eta(\min(T,x))\bigr]-m_0\ge0$. Then $\sum_i\rho(T_i)\le B$, and as in the proof of Theorem~\ref{thm:C} it suffices to show (a) $\rho(T)>(B/t_0)T$ for $0<T\le t_0$ and (b) $\rho(T)>B$ for $T\ge t_0$.
+
+For (a) let $\delta=0.08$ and let $\Lambda$ bound $(\tilde\Phi(q)-\tilde\Phi(x))/(q-x)$ on $[q-\delta,q)$; by the envelope argument of Theorem~\ref{thm:C}, $\Lambda$ is the larger of a bound for $\partial_tK$ (the curvature of the comparison arc) over the angles that can minimize in $\tilde\Phi(t)$ for some $t\in[q-\delta,q]$, and of a bound for $I'$ on that interval. Fix $T\le t_0$. If $x\ge q$, then $\operatorname{pen}(x+T)\ge\operatorname{pen}(x)$ (as $\mu+\nu>0$), so $\tilde\Phi(x)+\operatorname{pen}(x+T)\ge m_0$. If $x=q-d$ with $0<d\le\delta$, then $\tilde\Phi(x)\ge\tilde\Phi(q)-\Lambda d\ge m_0-\Lambda d$, and $\operatorname{pen}(x+T)$ equals $(\mu+\nu)(T-d)\ge0$ if $T\ge d$ and $(\mu-\nu)(d-T)$ if $T<d$; in both cases $\tilde\Phi(x)+\operatorname{pen}(x+T)\ge m_0-\Lambda T$ provided $\Lambda\le\mu-\nu$. In these two cases $x\ge T$ and so $\rho\ge T(\tilde\eta(T)-\Lambda)$. If $x<q-\delta$, then $\operatorname{pen}(x+T)\ge\operatorname{pen}(x)-(\mu-\nu)T$ and $\tilde\eta(\min(T,x))\ge\tilde\eta(T)$, so the same bound holds provided $\psi(x)-m_0\ge(\mu-\nu-\Lambda)T$. Hence (a) follows from
+\[
+\text{(a1)}\ \tilde\eta(t_0)-\Lambda>B/t_0,\qquad \text{(a2)}\ \min_{x\le q-\delta}\psi(x)-m_0\ge(\mu-\nu-\Lambda)t_0,\qquad \text{(a3)}\ \Lambda\le\mu-\nu .
+\]
+For (b) we cover $\{(x,T):T\ge t_0,\ 0\le x\le\pi-T\}$ by cells and bound $\rho$ from below on each, using that $\tilde\eta$ is nonincreasing and $\operatorname{pen}$ is convex.
+
+All of this is checked in ball arithmetic (\texttt{stray/pen\_stray.py}, log \texttt{stray/pen\_stray.log}). The lower bounds for $\tilde\Phi$ come from a table over 1224 cells of $[0,\pi]$; below $t=0.02$ we use $\tilde\Phi(t)/t\ge I(t)/t\ge I(0.02)/0.02$, and above $t=2.6$ the complement form $\tilde\Phi(t)\ge2\pi\lambda+\min_\theta\bigl(K(\theta,\pi-t)-\lambda\theta\bigr)$, which follows from $K(\theta,t)=K(2\pi-\theta,\pi-t)$. The certificate gives
+\[
+m_0\ge2.45383501,\quad B\le0.589340,\quad \Lambda\le1.99621,\quad \tilde\eta(t_0)\ge12.01701,
+\]
+so (a1) reads $10.0208>9.8223$, (a2) reads $0.17076\ge0.09623$, (a3) holds, and in (b) the smallest margin over 303{,}659 cells is $0.0303$.
+\end{proof}
 
 \begin{figure}[ht]
 \centering
@@ -384,36 +441,89 @@ Show that a least-perimeter partition of $\D$ into four regions of area $\pi/4$ 
 \draw[wall] (0.40,-0.48) ++(-51:0.14) arc (-51:-231:0.14);
 \end{scope}
 \end{tikzpicture}
-\caption{The merge argument (schematic). Left: a hypothetical minimizer with two stray pieces of $E_1$ (shaded), one touching the circle inside $E_2$ and one sitting on the wall between $E_2$ and $E_3$. Right: each piece is merged into $E_2$, the main component it shares the most wall with; the removed walls are dashed. The areas change by at most $T$.}\label{fig:merge}
+\caption{The merge argument (schematic). Left: a hypothetical partition with two stray pieces of $E_1$ (shaded), one touching the circle inside $E_2$ and one sitting on the wall between $E_2$ and $E_3$. Right: each piece is merged into $E_2$, the main component it shares the most wall with; the removed walls are dashed. The areas change by at most $T$.}\label{fig:merge}
 \end{figure}
 
 \begin{lemma}\label{lem:merge}
-Group the non-main components of a minimizer $E$ into \emph{clusters}, the connected unions of adjacent non-main components, and merge each cluster into the main component with which it shares the longest wall. The resulting partition $E'$ has connected regions and
+Let $E$ satisfy (\ref{C1}) and have stray area $T$. Group the non-main components into \emph{clusters}, the connected unions of adjacent non-main components, and merge each cluster into the main component with which it shares the longest wall. The resulting partition $E'$ has connected regions, $\Delta(E')\le\Delta(E)+T$, and
 \[
 L(E')\le L(E)-\tfrac14 I(T).
 \]
 \end{lemma}
 
 \begin{proof}
-Let $G$ be a cluster of area $g$. Its relative boundary in $\D$ consists of walls between $G$ and main components only, since clusters are maximal, and there are at most four main components, so one of them shares at least $\tfrac14P(G;\D)\ge\tfrac14I(g)$ of it. Merging $G$ into that one removes this shared wall (and the walls inside $G$) and adds none. Summing over clusters and using subadditivity of $I$ gives a saving of at least $\tfrac14\sum_GI(g)\ge\tfrac14I(T)$.
+Let $G$ be a cluster of area $g$. Its relative boundary in $\D$ consists of walls between $G$ and main components only, since clusters are maximal, and there are at most four main components, so one of them shares at least $\tfrac14P(G;\D)\ge\tfrac14I(g)$ of it. Merging $G$ into that one removes this shared wall (and the walls inside $G$) and adds none, and the union is connected. Summing over clusters and using subadditivity of $I$ gives a saving of at least $\tfrac14\sum_GI(g)\ge\tfrac14I(T)$. Each unit of moved area leaves one region and enters another, so $\sum_i|a_i'-a_i|\le2T$ and $\Delta(E')\le\Delta(E)+T$.
 \end{proof}
 
-By Theorem~\ref{thm:C}, the saving per unit of moved area is at least $I(0.06)/0.24\approx2.44$ (Theorem~\ref{thm:B} alone gives about $1.18$). But $E'$ has areas off by up to $T$, and restoring them costs, to first order, at most $(p_{\max}-p_{\min})\,T$ in terms of the pressures of (\ref{C2}). So $T=0$ would follow from the following.
+\begin{corollary}[computer-assisted; uses Lemma~\ref{lem:K}]\label{cor:penconn}
+Every minimizer of $F$ has connected regions.
+\end{corollary}
 
-\begin{conjecture}[missing lemma]\label{conj:pressure}
-The pressures of every least-perimeter partition with stray area $T<0.06$ satisfy $p_{\max}-p_{\min}<2.44$, and restoring the areas of $E'$ costs at most $(p_{\max}-p_{\min})T+o(T)$.
-\end{conjecture}
+\begin{proof}
+Let $E$ be a minimizer with stray area $T>0$. By Proposition~\ref{prop:penstray}, $T<t_0$, and since $I(t)/t$ is decreasing, $I(T)/(4T)\ge I(t_0)/(4t_0)\ge2.44271>\mu$ (\texttt{stray/pen\_stray.log}). By Lemma~\ref{lem:merge}, $F(E')\le F(E)-\tfrac14I(T)+\mu T<F(E)$, a contradiction.
+\end{proof}
 
-For the H the pressure gap is about $0.215$, so the margin is large, but we have no a priori bound on the curvatures of an unknown, possibly disconnected minimizer \status{open}.
+\subsection*{Area window and layouts}
 
-\subsection*{Approaches that stop}
-\begin{enumerate}[label=(\arabic*),ref=\arabic*]
-\item \emph{Gauss--Bonnet on the highest-pressure region} bounds only an average of pressure differences weighted by wall length, not $p_{\max}-p_{\min}$, since nothing forces the extreme regions to share a long wall.
-\item \emph{Local wall moves} cost at most the curvature times the area moved, but need a wall of known length and curvature between the right regions: again a priori control.
-\item\label{route:pen} \emph{A penalized problem.} Minimize $L+\mu\Delta$ over all partitions, where $\Delta=\tfrac12\sum_i|a_i-\pi/4|$ is the area defect. A minimizer is a least-perimeter partition for its own areas, merging changes $\Delta$ by at most $T$, and the merge wins if $I(T)/(4T)>\mu$. With the plain profile this needs $\mu<1.18$, while beating degenerate competitors (one region taking the whole disk, two half-disks, a Y with a vanishing region) needs $\mu>1.6746$, so it fails. With the trace bound the window opens: a stray bound of about $0.05$ for penalized minimizers allows $\mu$ up to $I(0.05)/0.2\approx2.69$. A multiplier $\nu$ for the area constraint decouples \eqref{eq:dual} region by region; numerically, with $\lambda=0.4$, $\nu=-1.6$, $\mu=2.5$, the stray bound for penalized minimizers comes out near $0.05$ and the area window is $\Delta\lesssim0.3$ \status{numerical only}. To finish this route one needs (i) a rigorous stray bound for penalized minimizers, where Theorem~\ref{thm:B} is not available, (ii) a rigorous area window, (iii) the layout bounds of Step~1 for unequal areas, and (iv) an extension of the H computation to unequal areas in that window, showing $L+\mu\Delta\ge\Lstar$ with equality only at $H_{\sstar}$. Item (iv) is a three-parameter branch and bound like Step~4, plus a mean-value argument near $H_{\sstar}$ that needs $\mu$ larger than about twice the pressure gap ($\approx0.43$). We have not done (i)--(iv).
-\end{enumerate}
+\begin{lemma}[computer-assisted]\label{lem:window}
+Every region of a minimizer of $F$ has area in $[0.635,\,0.939]$.
+\end{lemma}
 
-We regard the penalized route (item~\eqref{route:pen}) as the most promising: every ingredient is of a kind already carried out here, and the numerics leave room.
+\begin{proof}
+By Corollary~\ref{cor:penconn} every region is one component, so the dual bound and Lemma~\ref{lem:penbasic} give $\sum_i(\psi(a_i)-m_0)\le B$ with $\sum_ia_i=\pi$. A single term does not suffice (a vanishing region costs only $\operatorname{pen}(0)-m_0<B$), but the joint constraint does: a branch and bound over $(a_1,a_2,a_3)$, $a_4=\pi-a_1-a_2-a_3$, with the $\tilde\Phi$ table of Proposition~\ref{prop:penstray}, discards every box outside the stated window (\texttt{window.py}, log \texttt{window.log}). It also gives $\Delta\le0.154$.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:penlayout}
+A minimizer of $F$ has all four regions on the circle and the H layout.
+\end{proposition}
+
+\begin{proof}
+The topological part of Step~1 of the proof of Theorem~\ref{thm:A} uses only connectedness and (\ref{C1}), so it applies. The bounds of the table in Step~1 become, at areas $a_i$ (with $P\ge2\sqrt{\pi a}$ for an island and the relabelings of each layout),
+\begin{align*}
+n_\partial\le2&:\ 2L\ge2\sqrt{\pi a_i}+2\sqrt{\pi a_j}+I(a_k)+I(a_l), & n_\partial=3&:\ 2L\ge2\sqrt{\pi a_i}+\textstyle\sum_{j\ne i}I(a_j),\\
+\text{star}&:\ L\ge\textstyle\sum_{j\ne c}I(a_j), & \text{path}&:\ L\ge I(a_1)+I(a_1+a_2)+I(a_4),\\
+\text{Y plus a chord}&:\ L\ge I(a_A)+\tfrac12\bigl(I(a_A+a_B)+I(a_C)+I(a_D)\bigr),
+\end{align*}
+by the same arguments. A branch and bound over the areas in the window of Lemma~\ref{lem:window} shows that each bound plus $\mu\Delta$ exceeds $\Lstar$ (\texttt{layouts\_pen.py}, log \texttt{layouts\_pen.log}, 49 boxes). So $F>\Lstar$ for every other layout, contradicting Lemma~\ref{lem:penbasic}.
+\end{proof}
+
+\subsection*{The H family at unequal areas}
+By Lemma~\ref{lem:geod}, which does not use the areas, a minimizer of $F$ is $e^{i\alpha}M_b(H_s)$, and as before we may take $\operatorname{Re}b,\operatorname{Im}b\ge0$. The compactness argument of Step~3 used equal areas; we replace it by the following bound.
+
+\begin{lemma}\label{lem:hcap}
+Let $R$ be an end region of a stationary H (bounded by two walls from one junction $J$ and an arc of the circle of angle $\theta\le2\pi/3$). Then $|R|\le\operatorname{hcap}(\theta)$, the area of the lens bounded by the arc and by the circular arc through its endpoints that meets the unit circle at interior angle $120^\circ$:
+\[
+\operatorname{hcap}(\theta)=\frac{\theta-\sin\theta}2+\rho^2\,\frac{\psi-\sin\psi}2,\qquad \psi=\frac{4\pi}3-\theta,\quad \rho=\frac{\sin(\theta/2)}{\sin(\psi/2)}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $q_\pm$ be the endpoints of the arc and $\gamma$ the geodesic joining them. The walls of $R$ are the geodesics $Jq_\pm$, which meet at $120^\circ$. Dropping the perpendicular from $J$ to $\gamma$ splits the triangle $Jq_+q_-$ into two right triangles with one ideal vertex and angle $60^\circ$ at $J$, so $\cosh d=1/\sin60^\circ$, where $d$ is the distance from $J$ to $\gamma$. The distance to $\gamma$ is convex along geodesics and tends to $0$ at $q_\pm$, so every point of the triangle is within distance $d$ of $\gamma$, and $R$ lies in the cap of $\gamma$ together with the set of points on the other side within distance $d$ of $\gamma$. That set is bounded by a hypercycle, a circular arc through $q_\pm$ that meets $\gamma$ at the angle $\varphi$ with $\cos\varphi=1/\cosh d=\sin60^\circ$, that is $\varphi=30^\circ$, so it meets the unit circle at interior angle $90^\circ+30^\circ=120^\circ$. The chord $q_+q_-$ meets the unit circle at angle $\theta/2$, hence the hypercycle at angle $2\pi/3-\theta/2$, which gives the central angle $\psi$ and radius $\rho$ of the formula.
+\end{proof}
+
+\begin{proposition}[computer-assisted]\label{prop:penH}
+Let $H=e^{i\alpha}M_b(H_s)$ with all four areas in $[0.635,0.939]$. Then $F(H)\ge\Lstar$, with equality only for $s=\sstar$, $b=0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Outer part.} If $s\ge0.5$, the first bullet of Step~3 bounds the end arc by $2g/\cos^2g\le0.8839$ for every $b$ ($g=\gamma(s)$, enclosed on 100 subintervals), and $\operatorname{hcap}\le0.3820$ on $[0,0.8839]$. If $s\le0.5$ and $|b|\ge0.7$, the branch and bound of the second bullet of Step~3, run with the two end arcs only and the threshold $1.262$ in place of $\theta_{\min}$ (348 boxes), shows that one end arc has angle below $1.262$, and $\operatorname{hcap}\le0.63485$ on $[0,1.262]$. In both cases Lemma~\ref{lem:hcap} puts an end region below the window.
+
+\emph{Near $H_{\sstar}$.} Let $N=[\sstar-0.01,\sstar+0.01]\times[0,0.01]^2$ in the variables $x=(s,\operatorname{Re}b,\operatorname{Im}b)$, and $x^*=(\sstar,0,0)$. Take approximate pressures $\tilde p=(0.21452126,0.21452126,0,0)$ for the end regions and the middle regions, and $G=L-\sum_i\tilde p_ia_i$. Since $\sum_i(a_i-q)=0$,
+\[
+F-\Lstar=\bigl(G(x)-G(x^*)\bigr)+\sum_i\tilde p_i(a_i-q)+\mu\Delta\ \ge\ (\mu-g)\Delta-|G(x)-G(x^*)|,\qquad g=\max\tilde p-\min\tilde p .
+\]
+By the mean-value theorem $|G(x)-G(x^*)|\le\gamma\,|x-x^*|_\infty$ with $\gamma=\sum_j\sup_N|\partial_jG|$, and $a(x)-a(x^*)=M(x-x^*)$ for a matrix $M$ in the interval hull of the area Jacobian (three end and middle areas) over $N$. With $R_0$ an approximate inverse of the midpoint and $\|I-R_0M\|_\infty\le\delta<1$ for all such $M$, $|x-x^*|_\infty\le\|R_0\|_\infty\max_i|a_i-q|/(1-\delta)\le\|R_0\|_\infty\Delta/(1-\delta)$. On $8^3$ sub-boxes of $N$ we get $\gamma\le0.6774$, $\|R_0\|_\infty\le1.1095$, $\delta\le0.4280$, so $|G(x)-G(x^*)|\le1.3137\,\Delta<(\mu-g)\Delta=1.9855\,\Delta$. Hence $F>\Lstar$ on $N$ unless $\Delta=0$, which forces $x=x^*$.
+
+\emph{Inner part.} On the rest, $s\in[0,0.5]$ and $|b|\le0.7$, a branch and bound like Step~4 discards every box on which an area enclosure leaves the window or the lower bound of $F$ exceeds $\Lstar$; lengths and areas are enclosed both directly and by mean-value forms (with derivatives from \texttt{hgeom\_ad.py}), and where the two junctions can coincide the central wall is dropped from the lower bound of $L$. All three parts are in \texttt{hpen.py} (log \texttt{hpen.log}); the inner branch and bound uses 60{,}946 boxes, none unresolved.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+Let $E$ minimize $F$. By Corollary~\ref{cor:penconn}, Proposition~\ref{prop:penlayout} and Lemma~\ref{lem:geod}, $E=e^{i\alpha}M_b(H_s)$, by Lemma~\ref{lem:window} its areas lie in the window, and by Proposition~\ref{prop:penH} and Lemma~\ref{lem:penbasic}, $\Lstar\ge F(E)\ge\Lstar$ forces $E=H_{\sstar}$ up to rotation and reflection. Now let $E$ be a least-perimeter partition into four regions of area $\pi/4$. Then $F(E)=L(E)\le L(H_{\sstar})=\Lstar=\min F$, so $E$ minimizes $F$ and is $H_{\sstar}$.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:D} contains Theorem~\ref{thm:A} and makes the stray-area bound of Theorem~\ref{thm:C} unnecessary for the final result; we keep Sections~\ref{sec:A}--\ref{sec:C} because they are simpler and because the penalized argument reuses their pieces. The choice of constants is not delicate: numerically, $\lambda\in[0.3,0.5]$, $\mu\in[2,2.7]$ and $\nu\in[-1.8,-1.2]$ all give a stray bound below $0.055$ for minimizers of $F$, while the merge needs $\mu<I(t_0)/(4t_0)$ and degenerate competitors (one region taking the whole disk) need $\mu>1.6746$.
+\end{remark}
 
 \section{Code and how to rerun it}\label{sec:code}
 
@@ -430,10 +540,15 @@ Command (in \texttt{code/disk4}) & Log & Expected output\\
 \texttt{python3 budget.py} & \texttt{budget.log} & all lines \texttt{True}\\
 \texttt{python3 budget2.py} & \texttt{budget2.log} & \texttt{True}, one intended \texttt{False}\\
 \texttt{cd stray}, then \texttt{python3 stray\_thm.py 0.06} & \texttt{stray/}\allowbreak\texttt{stray\_thm\_006.log} & \texttt{RESULT True}, about 100 s\\
+\texttt{python3 step3.py} & \texttt{step3.log} & \texttt{RESULT True}, under a second\\
+\texttt{cd stray}, then \texttt{python3 pen\_stray.py 2.2 -1.4 0.06} & \texttt{stray/}\allowbreak\texttt{pen\_stray.log} & \texttt{RESULT True}, about 5 min; writes \texttt{pen\_table.json}\\
+\texttt{python3 window.py} (after \texttt{pen\_stray.py}) & \texttt{window.log} & window $[0.635068,0.938796]$\\
+\texttt{python3 layouts\_pen.py 2.2 0.635 0.939} & \texttt{layouts\_pen.log} & \texttt{RESULT True}\\
+\texttt{python3 hpen.py 2.2 0.635 0.939} & \texttt{hpen.log} & \texttt{RESULT True}, under a minute\\
 \bottomrule
 \end{tabular}
 \end{center}
-The helper modules \texttt{hgeom.py} (areas and arc angles in ball arithmetic), \texttt{hgeom\_ad.py} (the same with derivatives), \texttt{arcs.py} (arc angles of $e^{i\alpha}M_b(H_s)$) and \texttt{stray/rkx.py} (the bound $K$ in ball arithmetic) are imported by these scripts; \texttt{numsearch.py} is the non-rigorous search. The intended \texttt{False} in \texttt{budget2.log} is the crude bound that the case split in Theorem~\ref{thm:B} replaces. The other scripts in \texttt{stray/} are floating-point explorations and prove nothing.
+The helper modules \texttt{hgeom.py} (areas and arc angles in ball arithmetic), \texttt{hgeom\_ad.py} (the same with derivatives, and the wall length with derivatives), \texttt{arcs.py} (arc angles of $e^{i\alpha}M_b(H_s)$) and \texttt{stray/rkx.py} (the bound $K$ in ball arithmetic) are imported by these scripts; \texttt{numsearch.py} is the non-rigorous search. The intended \texttt{False} in \texttt{budget2.log} is the crude bound that the case split in Theorem~\ref{thm:B} replaces. The other scripts in \texttt{stray/} are floating-point explorations and prove nothing.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; every computer-assisted step ships with its code and logs so that it can be checked independently. This note is licensed under CC BY 4.0.

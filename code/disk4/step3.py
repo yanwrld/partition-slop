@@ -48,7 +48,8 @@ def nonneg_lo(x):
     return arb(0) if lo < 0 else lo
 
 
-def poisson_excluded(s0, s1, r0, r1, p0, p1):
+def poisson_excluded(s0, s1, r0, r1, p0, p1, ends_only=False, thr=None):
+    thr = THMIN if thr is None else thr
     g = gamma(ball(s0, s1))
     R0, R1, P0, P1 = arb(r0), arb(r1), arb(p0), arb(p1)
     num = 1 - R0 * R0
@@ -58,6 +59,7 @@ def poisson_excluded(s0, s1, r0, r1, p0, p1):
             (2 * g, P0 - g),               # B
             (PI - 2 * g, g - P1),          # C
             (PI - 2 * g, P0 + g)]          # D
+    if ends_only: arcs = arcs[:2]
     for w, d in arcs:
         dl = nonneg_lo(d)
         if dl > PI: dl = PI
@@ -65,33 +67,37 @@ def poisson_excluded(s0, s1, r0, r1, p0, p1):
         if not den > 0:
             continue
         ub = w.upper() * num / den
-        if ub < THMIN:
+        if ub < thr:
             return True
     return False
 
 
-def exact_excluded(s0, s1, r0, r1, p0, p1):
+def exact_excluded(s0, s1, r0, r1, p0, p1, ends_only=False, thr=None):
+    thr = THMIN if thr is None else thr
     S, R, P = ball(s0, s1), ball(r0, r1), ball(p0, p1)
     X, Y = R * P.cos(), R * P.sin()
-    for a in image_arcs(S, X, Y):
+    arcs = image_arcs(S, X, Y)
+    if ends_only:
+        return arcs[0] < thr or arcs[1] < thr
+    for a in arcs:
         if a < THMIN or a > THMAX:
             return True
     return False
 
 
-def part_b(k=16, minw=1e-7):
+def part_b(k=16, minw=1e-7, ends_only=False, thr=None, r_lo=0.95, s_hi=0.99):
     t = time.time()
-    s_max = math.nextafter(0.99, math.inf)
+    s_max = math.nextafter(s_hi, math.inf)
     p_max = math.nextafter(math.pi / 2, math.inf)
-    stack = [((s_max * i / k, s_max * (i + 1) / k), (0.95, 1.0), (p_max * j / k, p_max * (j + 1) / k))
+    stack = [((s_max * i / k, s_max * (i + 1) / k), (r_lo, 1.0), (p_max * j / k, p_max * (j + 1) / k))
              for i in range(k) for j in range(k)]
     n = 0; why = {'poisson': 0, 'exact': 0}; fails = []
     while stack:
         b = stack.pop(); n += 1
         (s0, s1), (r0, r1), (p0, p1) = b
-        if poisson_excluded(s0, s1, r0, r1, p0, p1):
+        if poisson_excluded(s0, s1, r0, r1, p0, p1, ends_only, thr):
             why['poisson'] += 1; continue
-        if r1 < 1 and exact_excluded(s0, s1, r0, r1, p0, p1):
+        if r1 < 1 and exact_excluded(s0, s1, r0, r1, p0, p1, ends_only, thr):
             why['exact'] += 1; continue
         widths = [s1 - s0, (r1 - r0) * 4, p1 - p0]
         j = max(range(3), key=lambda i: widths[i])
@@ -100,7 +106,7 @@ def part_b(k=16, minw=1e-7):
         lo, hi = b[j]; m = (lo + hi) / 2
         b1 = list(b); b2 = list(b); b1[j] = (lo, m); b2[j] = (m, hi)
         stack.append(tuple(b1)); stack.append(tuple(b2))
-    print(f'part (b): boxes={n} why={why} fails={len(fails)} time={time.time()-t:.1f}s')
+    print(f'part (b){" (end arcs only)" if ends_only else ""}, r >= {r_lo}, s <= {s_hi}, threshold {(THMIN if thr is None else thr).str(6)}: boxes={n} why={why} fails={len(fails)} time={time.time()-t:.1f}s')
     for f in fails[:10]: print('FAIL', f)
     return not fails
 
@@ -109,4 +115,5 @@ if __name__ == '__main__':
     print('THMIN =', THMIN.str(10), ' THMAX =', THMAX.str(10))
     a = part_a()
     b = part_b()
-    print('RESULT', a and b)
+    c = part_b(ends_only=True)    # used by hpen.py: an end arc is below THMIN
+    print('RESULT', a and b and c)
