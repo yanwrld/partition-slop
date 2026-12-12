@@ -1,0 +1,6 @@
+m = M(pi/4) >= 2.45396682;  H = 2L* + 2 pi lam - 4m <= 0.588813
+theta-boxes that can hold a minimizer for t in J: 522/4000;  Lip(M on J) <= 1.91697
+rho(t0) >= 12.16940  (t<= 0.02: sqrt(pi/t) >= 12.533)
+(a) rho - Lip = 10.25243 >= H/t0 = 9.81355: True
+(b) min over T in [t0,0.25] of phi - m - H >= 0.03974: True
+RESULT True   stray area < 0.06  time 96s

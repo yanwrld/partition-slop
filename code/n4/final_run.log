@@ -1,0 +1,8 @@
+140000 11 58 minwidth 0.00390625
+200000 13 81 minwidth 0.00390625
+280000 19 115 minwidth 0.00390625
+300000 21 124 minwidth 0.00390625
+380000 23 162 minwidth 0.00390625
+boxes 393175 boxes inside N 1241 smallest certified margin 1.390127116454605e-08 smallest width 0.00390625 time 170
+EXIT 0
+RESULT True (run() returned after certifying every box; rerun on 2026-12-12 with exact-endpoint boxes)

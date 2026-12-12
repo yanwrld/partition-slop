@@ -1,0 +1,309 @@
+\documentclass[11pt]{amsart}
+
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Lstar}{L^{*}}
+\newcommand{\sstar}{s^{*}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Kx}{K}
+\newcommand{\status}[1]{\textup{[\emph{#1}]}}
+
+\title[Four equal areas in a disk]{Partitioning the disk into four equal areas:\\ a conditional proof and partial results}
+\author{Ryan Liu}
+\author{Claude}
+\date{December 12, 2026}
+\subjclass[2020]{49Q10 (primary); 52A40, 65G30}
+\keywords{isoperimetric partitions, minimal clusters, partitions of the disk, hyperbolic Steiner trees, interval arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+We report progress on a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment. We prove that the H is the unique minimizer \emph{among partitions whose four regions are connected}, with relative perimeter $\Lstar=3.94570296726718571384\ldots$; one uniqueness step is checked by computer in rigorous ball arithmetic. Without the connectedness assumption we prove that every region of a minimizer reaches the circle, that each region has one component of area greater than $\pi/4-0.25$, and, using a new trace-constrained isoperimetric bound, that the total area outside the largest components is less than $0.06$. The conjecture itself remains open: what is missing is a proof that this small stray area is zero. We describe precisely where each approach we tried stops. This is a report of work in progress, not a complete proof.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\D$ be the open unit disk. A \emph{partition} of $\D$ into four regions is a quadruple $E=(E_1,\dots,E_4)$ of disjoint sets of finite perimeter whose union is $\D$ up to a null set. With $P(F;\D)$ the perimeter of $F$ inside $\D$, the \emph{wall length} is
+\[
+L(E)=\tfrac12\sum_{i=1}^4 P(E_i;\D);
+\]
+the boundary circle is free and not counted. We consider areas $|E_i|=\pi/4$.
+
+\begin{problem}[Ca\~nete--Ritor\'e {\cite[Conj.~5.2]{CR}}]\label{prob}
+Show that the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition of Figure~\ref{fig:H}, unique up to rotation and reflection.
+\end{problem}
+
+For three regions of arbitrary areas the minimizer is known: it is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is listed as open in \cite{CR}, which also conjectures (Conj.~5.1) that minimizers have connected regions. Numerical candidates for $N$ equal areas confined in a disk are given by Cox and Flikkema \cite{CoxFlikkema}. For four equal areas in the whole plane the connectedness step alone took a full paper of explicit estimates \cite{PaoliniTamagnini}. We found no later paper that proves Problem~\ref{prob}, even under a connectedness assumption, though our search of the literature after 2024 was not exhaustive.
+
+\subsection*{Summary}
+Table~\ref{tab:status} lists the results and their status. Here \emph{proven} means a complete argument given here or cited; \emph{computer-checked} means a finite computation in rigorous ball arithmetic (python-flint/Arb \cite{Arb}) whose code and logs accompany this note; \emph{open} means not proved.
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.6\textwidth}>{\raggedright\arraybackslash}p{0.32\textwidth}}
+\toprule
+Statement & Status\\
+\midrule
+Walls of a stationary partition with connected regions are hyperbolic geodesics (Lemma~\ref{lem:geod}) & proven\\
+With connected regions, only the H layout can beat $\Lstar$ & proven; constants computer-checked\\
+Exactly one equal-area stationary H exists (up to symmetry) & computer-checked\\
+\textbf{Theorem~\ref{thm:A}}: connected regions $\Rightarrow$ the H is the minimizer & proven, with the check above\\
+\textbf{Theorem~\ref{thm:B}}: regions reach the circle; largest pieces exceed $\pi/4-0.25$ & proven; inequalities computer-checked\\
+Trace-constrained isoperimetric bound (Lemma~\ref{lem:K}) & proven, using circular symmetrization (cited)\\
+\textbf{Theorem~\ref{thm:C}}: total stray area $<0.06$ & proven; inequalities computer-checked\\
+Every region of a minimizer is connected & \textbf{open}\\
+\bottomrule
+\end{tabular}
+\caption{What is proven, computer-checked and open.}\label{tab:status}
+\end{table}
+
+\section{Cited facts}\label{sec:cited}
+
+We use the following from the literature and do not reprove them.
+
+\begin{enumerate}
+\item[(C1)] \emph{Existence and regularity} (Morgan \cite{Morgan94}; see \cite[\S1]{CR}). A minimizer exists. Its walls are finitely many circular arcs or segments; inside $\D$ they meet only in threes, at $120^\circ$; a wall meets the circle only at an endpoint, at $90^\circ$. Each region has finitely many components.
+\item[(C2)] \emph{Stationarity} \cite[Prop.~1.2]{CR}. There are pressures $p_1,\dots,p_4$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
+\item[(C3)] \emph{Relative isoperimetric profile of the disk} (classical). The least relative perimeter of a set of area $a$ in $\D$ is $I(a)$, attained by an arc meeting the circle orthogonally. $I$ is explicit, concave on $[0,\pi]$, and $I(0)=0$; hence $I$ is subadditive and $I(a)/a$ is decreasing.
+\item[(C4)] \emph{Circular symmetrization} (P\'olya--Szeg\H{o} \cite{PolyaSzego}). Replacing $F\cap\{|z|=r\}$ by an arc of the same length centred on the positive real axis, for every $r$, preserves area and does not increase perimeter in $\mathbb{R}^2$.
+\end{enumerate}
+
+Two consequences of (C1) are used throughout. A minimizer has no wall with the same region on both sides, so distinct components of one region have disjoint closures and the perimeter of a region is the sum over its components. And $2L=\sum_i P(E_i;\D)$.
+
+\section{The H partition}\label{sec:H}
+
+Identify $\D$ with the Poincar\'e model of the hyperbolic plane. A circular arc in $\D$ meeting the circle at $90^\circ$ is a hyperbolic geodesic. A two-junction $120^\circ$ hyperbolic Steiner tree is determined by the distance between its junctions; we write $H_s$ for the one with junctions at $\pm s$ on the real axis. Every such tree is $e^{ia}M_p(H_s)$ with $M_p(w)=(w-p)/(1-\bar p w)$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.6]
+\fill[blue!6] (0,0) circle (1);
+\draw[thick] (0,0) circle (1);
+\draw[very thick,blue!60!black] (-0.1220,0) -- (0.1220,0);
+\foreach \sx in {1,-1}{
+\foreach \sy in {1,-1}{
+\draw[very thick,blue!60!black] plot[smooth] coordinates {(\sx*0.1220,0) (\sx*0.1598,\sy*0.0643) (\sx*0.1986,\sy*0.1280) (\sx*0.2385,\sy*0.1910) (\sx*0.2793,\sy*0.2534) (\sx*0.3212,\sy*0.3152) (\sx*0.3640,\sy*0.3762) (\sx*0.4078,\sy*0.4366) (\sx*0.4526,\sy*0.4963) (\sx*0.4983,\sy*0.5552) (\sx*0.5449,\sy*0.6134) (\sx*0.5925,\sy*0.6708) (\sx*0.6410,\sy*0.7275) (\sx*0.6610,\sy*0.7504)};
+}}
+\fill (0.1220,0) circle (0.02);
+\fill (-0.1220,0) circle (0.02);
+\node at (0,0.55) {$E_1$};
+\node at (0,-0.55) {$E_3$};
+\node at (0.62,0) {$E_2$};
+\node at (-0.62,0) {$E_4$};
+\end{tikzpicture}
+\caption{The H partition $H_{\sstar}$, $\sstar=0.122010\ldots$, to scale. The two junctions lie on a diameter and are joined by a segment; the four other walls are arcs of circles orthogonal to the unit circle (they are nearly straight). All four regions have area $\pi/4$.}\label{fig:H}
+\end{figure}
+
+\begin{proposition}[computer-checked]\label{prop:const}
+There is a unique $\sstar\in(0,1)$ for which $H_{\sstar}$ has four regions of area $\pi/4$. It satisfies
+\[
+\sstar=0.12201015667671759164\ldots,
+\]
+and the wall length of $H_{\sstar}$ is
+\[
+\Lstar=3.94570296726718571384\ldots
+\]
+(enclosures of radius $<10^{-39}$ in \texttt{constants.log}).
+\end{proposition}
+
+Areas and arc angles of $e^{ia}M_p(H_s)$ are exact closed forms obtained from Green's theorem along circular arcs; they are coded in \texttt{hgeom.py} (and with forward-mode derivatives in \texttt{hgeom\_ad.py}).
+
+\section{Theorem A: connected regions}\label{sec:A}
+
+\begin{theorem}\label{thm:A}
+Let $E$ be a least-perimeter partition of $\D$ into four regions of area $\pi/4$. If every region of $E$ is connected, then $E$ is $H_{\sstar}$ up to rotation and reflection, and $L(E)=\Lstar$.
+\end{theorem}
+
+\begin{lemma}\label{lem:geod}
+If two of the three walls at a $120^\circ$ junction of a stationary partition are hyperbolic geodesics, so is the third. Consequently, if the walls of a stationary partition form a forest whose leaves lie on the circle, every wall is a hyperbolic geodesic.
+\end{lemma}
+
+\begin{proof}
+The Euclidean curvature of the geodesic through $x$ with unit normal $n$ is $k(x,n)=2\,x\cdot n/(1-|x|^2)$, which is linear in $n$. At a $120^\circ$ junction the three normals sum to $0$, and by (C2) the three signed curvatures sum to $0$. If two walls have the geodesic curvature, so does the third. Induct from the leaves, which meet the circle at $90^\circ$ by (C1) and are therefore geodesics.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:A} (outline)]
+\emph{Step 1 (layout).} Let $k$ be the number of regions that touch the circle. A region missing the circle has perimeter at least $2\sqrt{\pi\cdot\pi/4}=\pi$, and each region touching it has perimeter at least $I(\pi/4)>1.75$ by (C3). Rigorous bounds (\texttt{budget.log}) give, against $\Lstar<3.94571$:
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+Layout & Lower bound on $L$ & Excess over $\Lstar$\\
+\midrule
+$k\le2$ & $\pi+I(\pi/4)\ge4.89175$ & $0.946$\\
+$k=3$ & $(\pi+3I(\pi/4))/2\ge4.19604$ & $0.250$\\
+$k=4$, Y plus a chord & $2I(\pi/4)+1\ge4.50032$ & $0.555$\\
+$k=4$, three chords (star) & $3I(\pi/4)\ge5.25048$ & $1.305$\\
+$k=4$, three chords (path) & $2I(\pi/4)+2\ge5.50032$ & $1.555$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With $k=4$ and connected regions the walls contain no cycle (a cycle would enclose a region missing the circle), so they form a forest. Euler's formula leaves exactly the four layouts in the last four rows, and only the H survives.
+
+\emph{Step 2 (geodesics).} By Lemma~\ref{lem:geod} the H is a hyperbolic Steiner tree, hence $E=e^{ia}M_p(H_s)$ for some $s\in(0,1)$, $p\in\D$.
+
+\emph{Step 3 (compactness).} Each region contains the circular cap cut off by its own boundary arc, so each boundary arc has angle in $[\theta_{\min},\theta_{\max}]=[2\pi-3\theta_{\max},\,2\arctan 1.4474]\approx[0.4859,1.9324]$. A harmonic-measure argument then gives $|p|\le0.95$, and the end-arc angle forces $s\le0.99$. Reflections let us take $\operatorname{Re}p,\operatorname{Im}p\ge0$; the rotation $a$ does not change areas.
+
+\emph{Step 4 (uniqueness, computer-checked).} On $s\in[0,0.99]$, $p$ in the quarter disk $|p|\le0.95$, the three equations ``area $=\pi/4$'' have exactly one solution, $s=\sstar$, $p=0$. A Krawczyk test \cite{Krawczyk} shows that the box $X=[\sstar\pm0.0101]\times[\pm0.0101]^2$ contains exactly one zero (\texttt{krawczyk.log}). A branch and bound over the rest of the search region (3154 boxes, none unresolved, \texttt{bb\_final.log}) excludes every box by arc-angle or area enclosures. The degenerate case $s=0$ is inside the search region and is excluded there.
+\end{proof}
+
+One numerical point was essential: near $s=0$ the junctions nearly coincide and the central wall's area term has a square-root singularity in its derivative. Writing that term as $\tfrac12\operatorname{Im}(\bar PQ)+\tfrac{k}{8}d^{3/2}G(k^2d/4)$, where $d=|Q-P|^2$ and $G$ is a power series with positive coefficients, made it smooth, and the branch and bound then runs in about a second. A non-rigorous search from 1500 random starts (\texttt{numsearch.py}) found no other equal-area stationary H.
+
+\section{Theorem B: no connectedness assumed}\label{sec:B}
+
+\begin{theorem}\label{thm:B}
+Let $E$ be any least-perimeter partition of $\D$ into four regions of area $\pi/4$. Then
+\begin{enumerate}
+\item every region meets the circle in a set of positive length;
+\item each region has a component of area greater than $\pi/4-0.25\approx0.5354$;
+\item if $T_i$ is the area of $E_i$ outside its largest component and $h(T)=I(T)+I(\pi/4-T)-I(\pi/4)$, then $\sum_i h(T_i)<0.8908$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) A region missing the circle has perimeter at least $\pi$, so $2L\ge\pi+3I(\pi/4)>2\Lstar$. (3) Splitting $E_i$ into its largest component and the rest and using subadditivity of $I$ gives $P(E_i;\D)\ge I(\pi/4)+h(T_i)$; sum and compare with $2\Lstar$. (2) If the largest piece is at least $\pi/8$, then $T_i\le\pi/8$, $h$ is increasing there, and $h(0.25)\ge0.9101>0.8908$, so $T_i<0.25$. If every piece is below $\pi/8$, then since $I(a)/a$ decreases, $P(E_i;\D)\ge(\pi/4)I(\pi/8)/(\pi/8)=2I(\pi/8)$, and $2I(\pi/8)-I(\pi/4)\ge0.9706>0.8908$. The numerical inequalities are in \texttt{budget.log} and \texttt{budget2.log}.
+\end{proof}
+
+\section{A trace-constrained bound and the stray area}\label{sec:C}
+
+The plain profile $I$ ignores that the four regions share one circle. The following bound uses how much of the circle each set touches.
+
+\begin{definition}
+For $\theta\in[0,2\pi]$ and $t\in(0,\pi)$ let $c=2\sin(\theta/2)$ and $\operatorname{seg}(\theta)=(\theta-\sin\theta)/2$ (the area between a chord of $\D$ subtending angle $\theta$ and its minor arc). Let $\Kx(\theta,t)$ be the length of the circular arc $\sigma$ on that chord which, together with the chord, bounds signed area $t-\operatorname{seg}(\theta)$. In closed form, with $\psi\in(-2\pi,2\pi)$ the central angle of $\sigma$,
+\[
+t-\operatorname{seg}(\theta)=\frac{c^2}{8}\,\frac{\psi-\sin\psi}{\sin^2(\psi/2)},\qquad \Kx(\theta,t)=\frac{c\,\psi}{2\sin(\psi/2)}.
+\]
+For $\theta=0$ this is a full circle, $\Kx(0,t)=2\sqrt{\pi t}$.
+\end{definition}
+
+\begin{lemma}\label{lem:K}
+Let $F\subset\D$ have finite perimeter, area $t$, and trace on $\partial\D$ of measure $\theta$. Then $P(F;\D)\ge\Kx(\theta,t)$.
+\end{lemma}
+
+\begin{proof}
+For $F\subset\overline{\D}$ the perimeter in the plane is $P(F;\D)+\theta$. Circular symmetrization (C4) keeps the area and the trace measure (the trace becomes one arc $A$ of length $\theta$) and does not increase the plane perimeter, so it does not increase $P(\,\cdot\,;\D)$. For the symmetrized set, its relative boundary $\gamma$ (a cycle, possibly with several components) together with $A$ bounds area $t$, so $\gamma$ together with the chord of $A$ bounds signed area $t-\operatorname{seg}(\theta)$. Let $\sigma$ be the comparison arc, on a circle of radius $\rho$, and $\sigma'$ the rest of that circle. Then $\gamma\cup\sigma'$ is a cycle of signed area $\pi\rho^2$, and the isoperimetric inequality for cycles (applied component by component, with concavity of the square root) gives $|\gamma|+|\sigma'|\ge2\pi\rho=|\sigma|+|\sigma'|$.
+\end{proof}
+
+\begin{remark}
+We rely on (C4) for sets of finite perimeter as stated in the standard references; we did not check a reference that states the relative-perimeter version, which is why we derive it from the plane version above.
+\end{remark}
+
+For four equal areas, $\tfrac12\min\{\sum_i\Kx(\theta_i,\pi/4):\sum\theta_i=2\pi\}=3.65136\ldots$ (at $\theta_i=\pi/2$), compared with $\tfrac12\cdot4I(\pi/4)=3.5003$ from the plain profile; the slack below $\Lstar$ drops from $0.89$ to $0.59$.
+
+\subsection*{Decoupling by a multiplier}
+The traces of all components of all regions partition the circle, so their measures sum to $2\pi$. For any $\lambda\ge0$, adding $\lambda\theta$ to each component and subtracting $2\pi\lambda$ gives
+\begin{equation}\label{eq:dual}
+2L\ \ge\ \sum_{\text{components }C} M(|C|)\;-\;2\pi\lambda,\qquad M(t)=\min_{\theta\in[0,2\pi]}\bigl(\Kx(\theta,t)+\lambda\theta\bigr).
+\end{equation}
+With $\lambda=0.4$ this loses nothing for equal areas: numerically $4M(\pi/4)-2\pi\lambda=7.3026$, against $\min\sum\Kx=7.3027$.
+
+\begin{theorem}\label{thm:C}
+Let $E$ be a least-perimeter partition of $\D$ into four regions of area $\pi/4$, and let $T=\sum_iT_i$ be the total area of all components that are not the largest component of their region. Then $T<0.06$.
+\end{theorem}
+
+\begin{proof}
+Take $\lambda=0.4$ in \eqref{eq:dual}. Let $\rho(\tau)=\inf_{0<t\le\tau}M(t)/t$. For region $i$ with largest component of area $\pi/4-T_i$, every other component has area at most $T_i$, so those components contribute at least $T_i\,\rho(T_i)$, and
+\[
+2\Lstar\ \ge\ 2L\ \ge\ \sum_{i=1}^4\phi(T_i)-2\pi\lambda,\qquad \phi(T)=M(\pi/4-T)+T\rho(T).
+\]
+By Theorem~\ref{thm:B}, $T_i<0.25$. Put $m\le M(\pi/4)$ and $H=2\Lstar+2\pi\lambda-4m$. It suffices to show, with $t_0=0.06$,
+\[
+\text{(a)}\ \ \phi(T)\ge m+(H/t_0)\,T\ \text{ on }[0,t_0],\qquad \text{(b)}\ \ \phi(T)> m+H\ \text{ on }[t_0,0.25],
+\]
+because then $\sum_i\phi(T_i)>4m+H$ whenever $\sum T_i\ge t_0$. For (a), $\phi(T)\ge m+T(\rho(t_0)-\mathrm{Lip})$, where $\mathrm{Lip}$ bounds the one-sided slope of $M$ on $[\pi/4-t_0,\pi/4]$; it is the largest curvature $\partial_t\Kx$ over the angles $\theta$ that can minimize $M(t)$ for some $t$ in that interval. For small $t$ we use $M(t)\ge\sqrt{\pi t}$ ($t\le0.1$), which follows from Lemma~\ref{lem:K} by comparing the chord and the arc. The certificate (\texttt{stray/stray\_thm\_006.log}, ball arithmetic, branch and bound in $\theta$) gives
+\[
+m\ge2.45396682,\quad H\le0.588813,\quad \mathrm{Lip}\le1.91697,\quad \rho(t_0)\ge12.1694,
+\]
+so $\rho(t_0)-\mathrm{Lip}\ge10.2524\ge H/t_0=9.8136$, and in (b) the smallest margin over 95 subintervals is $0.0397>0$.
+\end{proof}
+
+The same certificate with $t_0=0.05$ fails narrowly (\texttt{stray\_thm\_005.log}), and numerically the true threshold of this method is about $0.046$. For comparison, Theorem~\ref{thm:B} gives only $T\lesssim0.245$.
+
+\section{The connectedness gap}\label{sec:gap}
+
+Theorems~\ref{thm:A} and~\ref{thm:C} reduce Problem~\ref{prob} to one statement.
+
+\begin{problem}\label{prob:conn}
+Show that a least-perimeter partition of $\D$ into four regions of area $\pi/4$ has total stray area $T=0$.
+\end{problem}
+
+\subsection*{The merge argument}
+Keep the largest component of each region, group the other components into clusters of adjacent pieces, and merge each cluster into a kept neighbour across the longest shared wall. The result $Q$ has connected regions, and at least a quarter of each cluster's outer wall disappears, so $L(Q)\le L(E)-I(T)/4$ \status{proven}. By Theorem~\ref{thm:C}, the saving per unit of moved area is at least $I(0.06)/0.24\approx2.44$ (it was $1.14$ using Theorem~\ref{thm:B} alone). But $Q$ has areas off by up to $T$, and restoring them costs, to first order, at most $(p_{\max}-p_{\min})\,T$ in terms of the pressures of (C2). So $T=0$ would follow from:
+
+\begin{quote}
+\emph{Missing lemma.} The pressures of a minimizer satisfy $p_{\max}-p_{\min}<2.44$, with the second-order cost of restoring the areas controlled.
+\end{quote}
+For the H the pressure gap is about $0.215$, so the margin is large, but we have no a priori bound on the curvatures of an unknown, possibly disconnected minimizer \status{open}.
+
+\subsection*{Approaches that stop}
+\begin{enumerate}
+\item \emph{Gauss--Bonnet on the highest-pressure region} bounds only an average of pressure differences weighted by wall length, not $p_{\max}-p_{\min}$, since nothing forces the extreme regions to share a long wall.
+\item \emph{Local wall moves} cost at most (curvature)$\times$(moved area), but need a wall of known length and curvature between the right regions: again a priori control.
+\item \emph{A penalized problem.} Minimize $L+\mu D$ over all partitions, where $D=\tfrac12\sum|a_i-\pi/4|$. A minimizer is a least-perimeter partition for its own areas, merging changes $D$ by at most $T$, and the merge wins if $I(T)/(4T)>\mu$. With the plain profile this needs $\mu<1.14$, while beating degenerate competitors (one region taking the whole disk, two half-disks, a Y with a vanishing region) needs $\mu>1.6746$, so it fails. With the trace bound the window opens: Theorem~\ref{thm:C}-type bounds allow $\mu$ up to about $2.4$. A multiplier $\nu$ for the area constraint decouples \eqref{eq:dual} region by region; numerically, with $\lambda=0.4$, $\nu=-1.6$, $\mu=2.5$, the stray bound for penalized minimizers comes out near $0.05$ and the area window is $D\lesssim0.3$ \status{numerical only}. To finish this route one needs (i) a rigorous stray bound for penalized minimizers, where Theorem~\ref{thm:B} is not available, (ii) a rigorous area window, (iii) the layout bounds of Step~1 for unequal areas, and (iv) an extension of the H computation to unequal areas in that window, showing $L+\mu D\ge\Lstar$ with equality only at $H_{\sstar}$. Item (iv) is a three-parameter branch and bound like Step~4, plus a mean-value argument near $H_{\sstar}$ that needs $\mu$ larger than about twice the pressure gap ($\approx0.43$). We have not done (i)--(iv).
+\end{enumerate}
+
+We regard route 3 as the most promising: every ingredient is of a kind already carried out here, and the numerics leave room.
+
+\section{Code and how to rerun it}
+
+All code and logs are in \texttt{square/disk4/} of the accompanying repository; they need Python~3 with python-flint, mpmath and scipy.
+
+\begin{center}\small
+\begin{tabular}{ll}
+\toprule
+Command (from \texttt{square/disk4}) & Expected output\\
+\midrule
+\texttt{python3 constants.py} & all lines \texttt{True}\\
+\texttt{python3 krawczyk.py} & \texttt{RESULT True}\\
+\texttt{python3 bb.py 0.01} & \texttt{RESULT True}, 0 fails\\
+\texttt{python3 budget.py} & all lines \texttt{True}\\
+\texttt{python3 budget2.py} & \texttt{True}, one intended \texttt{False}\\
+\texttt{cd stray; python3 stray\_thm.py 0.06} & \texttt{RESULT True}, about 100 s\\
+\bottomrule
+\end{tabular}
+\end{center}
+The intended \texttt{False} in \texttt{budget2.log} is the crude bound that the case split in Theorem~\ref{thm:B} replaces. The scripts in \texttt{stray/} other than \texttt{rkx.py} and \texttt{stray\_thm.py} are floating-point explorations and prove nothing.
+
+\begin{thebibliography}{9}
+
+\bibitem{CR}
+A.~Ca\~nete and M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904.
+
+\bibitem{CoxFlikkema}
+S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45.
+
+\bibitem{Arb}
+F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292.
+
+\bibitem{Krawczyk}
+R.~Krawczyk, \emph{Newton-Algorithmen zur Bestimmung von Nullstellen mit Fehlerschranken}, Computing \textbf{4} (1969), 187--201.
+
+\bibitem{Morgan94}
+F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361.
+
+\bibitem{PaoliniTamagnini}
+E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1303--1331.
+
+\bibitem{PolyaSzego}
+G.~P\'olya and G.~Szeg\H{o}, \emph{Isoperimetric inequalities in mathematical physics}, Annals of Mathematics Studies, no.~27, Princeton University Press, 1951.
+
+\end{thebibliography}
+
+\end{document}

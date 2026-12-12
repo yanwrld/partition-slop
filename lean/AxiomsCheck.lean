@@ -1,0 +1,44 @@
+import SqProof
+
+/-! Run `lake env lean AxiomsCheck.lean`: each line should report only propext, Classical.choice, Quot.sound. -/
+#print axioms SqProof.K_eq
+#print axioms SqProof.K_mul_u_sq
+#print axioms SqProof.P0_closed
+#print axioms SqProof.P0_bounds
+#print axioms SqProof.P0_lt'
+#print axioms SqProof.island_one
+#print axioms SqProof.island_two
+#print axioms SqProof.island_three
+#print axioms SqProof.crosswalls_star
+#print axioms SqProof.crosswalls_path
+#print axioms SqProof.y_and_crosswall
+#print axioms SqProof.h_pattern_a
+#print axioms SqProof.h_pattern_b
+#print axioms SqProof.stray_budget
+#print axioms SqProof.merge_gain
+#print axioms SqProof.hS_ge
+#print axioms SqProof.region_bound
+#print axioms SqProof.stray_area_small
+#print axioms SqProof.merging_contradiction
+#print axioms SqProof.delta_bounds
+#print axioms SqProof.dual_core
+#print axioms SqProof.dual_form
+#print axioms SqProof.four_layouts
+#print axioms SqProof.cap_split
+#print axioms SqProof.Br_center
+#print axioms SqProof.Phi_center
+#print axioms SqProof.P0_transcendental
+#print axioms SqProof.P0_eq_note
+#print axioms SqProof.note_cos_eq
+#print axioms SqProof.note_area
+#print axioms SqProof.note_fit
+#print axioms SqProof.note_target
+#print axioms SqProof.note_small_piece
+#print axioms SqProof.note_separating
+#print axioms SqProof.note_opposite
+#print axioms SqProof.note_six
+#print axioms SqProof.note_bracket
+#print axioms SqProof.note_opposite_all
+#print axioms SqProof.note_ratio
+#print axioms SqProof.hybrid_equal
+#print axioms SqProof.hybrid_loss

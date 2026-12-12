@@ -1,0 +1,5 @@
+{'K': 1.4, 'D': 0.092, 'boxes': 93573, 'direct': 16989, 'mv': 24006, 'anchor': 5719, 'skipped': 73, 'fail': 0, 'minmargin': 4.1420841646877156e-07, 'secs': 53.5}
+
+real	0m53.535s
+user	0m53.154s
+sys	0m0.004s

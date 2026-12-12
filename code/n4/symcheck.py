@@ -1,0 +1,15 @@
+import sympy as sp
+t,c,lam,r,x=sp.symbols('theta c lambda r x',positive=True)
+g=t/sp.sin(t); h=(2*t-sp.sin(2*t))/(8*sp.sin(t)**2)
+psi=c*g-lam*c**2*h
+claim=c*sp.diff(h,t)*(2*sp.sin(t)-lam*c)
+print('dpsi - claim =',sp.simplify(sp.diff(psi,t)-claim))
+print('h_prime =',sp.simplify(sp.diff(h,t)))
+print('g_prime - 2 sin h_prime =',sp.simplify(sp.diff(g,t)-2*sp.sin(t)*sp.diff(h,t)))
+m=r*sp.asin(x/r)+x*sp.sqrt(1-x**2/r**2)
+print('m_x =',sp.simplify(sp.diff(m,x)))
+th=sp.asin(x/r)
+print('m_r - (th - sin cos) =',sp.simplify(sp.diff(m,r)-(th-sp.sin(th)*sp.cos(th))))
+# psi at theta*: sin theta* = lam c/2, r=1/lam -> should equal m(c/2)
+ts=sp.asin(c/(2*r))
+print('psi(theta*) - m(c/2) =',sp.simplify(psi.subs({lam:1/r}).subs(t,ts)-m.subs(x,c/2)))

@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Lean / Lake build output
+lean/.lake/
+lean/build/
+.lake/
+
+# LaTeX build output (keep .tex and .pdf)
+papers/*.aux
+*.log.tex
+papers/*.fdb_latexmk
+papers/*.fls
+papers/*.out
+*.synctex.gz
+*.toc
+*.bbl
+*.blg
+papers/*.log
+
+# Search run data (large)
+code/n5to10/runs/*.pkl
+code/disk4/stray/kx_grid.pkl
+
+# OS / editor
+.DS_Store
+*.swp
