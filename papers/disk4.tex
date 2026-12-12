@@ -331,7 +331,7 @@ By Theorem~\ref{thm:B}, $T_i<0.25$. Let $m$ be a rigorous lower bound for $\Phi(
 &\text{(a)}\quad \varphi(T)>m+(B/t_0)\,T &\qquad&\text{for }T\in(0,t_0],\\
 &\text{(b)}\quad \varphi(T)>m+B &&\text{for }T\in[t_0,0.25],
 \end{alignat*}
-because then $\sum_i\varphi(T_i)>4m+B$ whenever $T=\sum_iT_i\ge t_0$. For (a), $\varphi(T)\ge m+T(\eta(t_0)-\mathrm{Lip})$, where $\mathrm{Lip}$ bounds $\Phi'$ on $[\pi/4-t_0,\pi/4]$; by the envelope theorem it suffices to bound $\partial_tK(\theta,t)$, the curvature of the comparison arc, over the angles $\theta$ that minimize in $\Phi(t)$ for some $t$ in that interval. For small $t$ we use $\Phi(t)\ge\sqrt{\pi t}$ ($t\le0.1$), which follows from Lemma~\ref{lem:K} by comparing the chord with the arc. The certificate (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_006.log}, ball arithmetic, branch and bound in $\theta$) gives
+because then $\sum_i\varphi(T_i)>4m+B$ whenever $T=\sum_iT_i\ge t_0$. For (a), $\varphi(T)\ge m+T(\eta(t_0)-\mathrm{Lip})$, where $\mathrm{Lip}$ bounds $\Phi'$ on $[\pi/4-t_0,\pi/4]$; by the envelope theorem it suffices to bound $\partial_tK(\theta,t)$, the curvature of the comparison arc, over the angles $\theta$ that minimize in $\Phi(t)$ for some $t$ in that interval. For small $t$ we use $\Phi(t)\ge\sqrt{\pi t}$, which follows from Lemma~\ref{lem:K} by comparing the chord with the arc and holds for $t\le0.1$; the certificate uses it only for $t\le0.02$ and bounds $\Phi(t)/t$ in ball arithmetic on $[0.02,t_0]$. The certificate (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_006.log}, ball arithmetic, branch and bound in $\theta$) gives
 \[
 m\ge2.45396682,\quad B\le0.588813,\quad \mathrm{Lip}\le1.91697,\quad \eta(t_0)\ge12.1694,
 \]
