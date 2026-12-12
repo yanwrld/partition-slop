@@ -102,7 +102,7 @@ We use the following from the literature and do not reprove them.
 \begin{enumerate}[label=(C\arabic*),ref=C\arabic*]
 \item\label{C1} \emph{Existence and regularity} (Morgan \cite{Morgan94}; see \cite[\S1]{CR}). A minimizer exists. Its walls are finitely many circular arcs or segments; inside $\D$ they meet only in threes, at $120^\circ$; a wall meets the circle only at an endpoint, at $90^\circ$. Each region has finitely many components.
 \item\label{C2} \emph{Stationarity} \cite[Prop.~1.2]{CR}. There are pressures $p_1,\dots,p_4$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
-\item\label{C3} \emph{Relative isoperimetric profile of the disk} (classical). The least relative perimeter of a set of area $a$ in $\D$ is $I(a)$, attained by an arc meeting the circle orthogonally. $I$ is explicit, concave on $[0,\pi]$, and $I(0)=0$; hence $I$ is subadditive and $I(a)/a$ is decreasing. Also $I(\pi/2)=2$ (a diameter).
+\item\label{C3} \emph{Relative isoperimetric profile of the disk} (classical). The least relative perimeter of a set of area $a$ in $\D$ is $I(a)$, attained by an arc meeting the circle orthogonally. Explicitly, the arc of the circle orthogonal to $\partial\D$ whose endpoints subtend angle $\theta$ has radius $r=\tan(\theta/2)$ and length $(\pi-\theta)r$, and cuts off area $\operatorname{cap}(r)=\arctan r+(\pi/2-\arctan r)r^2-r$, increasing in $r$; so $I(\operatorname{cap}(r))=(\pi-2\arctan r)\,r$ for $0<r\le1$, and $I(a)=I(\pi-a)$. $I$ is concave on $[0,\pi]$, and $I(0)=0$; hence $I$ is subadditive and $I(a)/a$ is decreasing. Also $I(\pi/2)=2$ (a diameter).
 \item\label{C4} \emph{Circular symmetrization} (P\'olya \cite{PolyaSzego}; for sets of finite perimeter, \cite[Theorem~1.1 with $n=2$]{CPS}, see also \cite[Theorem~1.3 with $k=2$]{Perugini}). Let $F\subset\mathbb{R}^2$ have finite perimeter and finite area. Replacing $F\cap\{|z|=r\}$ by an open arc of the same length centered on the positive real axis, for every $r$, preserves area, and the resulting set $F^\circ$ has finite perimeter with $P(F^\circ;\{r_1<|z|<r_2\})\le P(F;\{r_1<|z|<r_2\})$ for all $0\le r_1<r_2\le\infty$. Since the perimeter measure does not charge the origin, $P(F^\circ)\le P(F)$.
 \end{enumerate}
 
@@ -110,7 +110,11 @@ We call a partition \emph{stationary} if it has the regularity of (\ref{C1}) and
 
 \section{The H partition}\label{sec:H}
 
-Identify $\D$ with the Poincar\'e model of the hyperbolic plane. A circular arc in $\D$ meeting the circle at $90^\circ$ is a hyperbolic geodesic. A two-junction $120^\circ$ hyperbolic Steiner tree is determined by the distance between its junctions; we write $H_s$ for the one with junctions at $\pm s$ on the real axis, and also for the partition it induces. Every such tree is $e^{i\alpha}M_b(H_s)$ with $\alpha\in\mathbb{R}$, $b\in\D$ and the M\"obius map $M_b(w)=(w-b)/(1-\bar b w)$.
+Identify $\D$ with the Poincar\'e model of the hyperbolic plane. A circular arc in $\D$ meeting the circle at $90^\circ$ is a hyperbolic geodesic. A two-junction $120^\circ$ hyperbolic Steiner tree is determined, up to an isometry, by the distance between its junctions: an isometry can move the central geodesic segment to any other of the same length, and then each of the four legs is the geodesic ray leaving a junction at $120^\circ$ to the central wall. We write $H_s$ for the one with junctions at $\pm s$ on the real axis, and also for the partition it induces. Every such tree is $e^{i\alpha}M_b(H_s)$ with $\alpha\in\mathbb{R}$, $b\in\D$ and the M\"obius map $M_b(w)=(w-b)/(1-\bar b w)$ (orientation-preserving isometries are $e^{i\alpha}M_b$, and $H_s$ is symmetric under reflection). The leg of $H_s$ leaving $s$ into the upper half plane ends at $e^{i\gamma(s)}$, where
+\[
+\gamma(s)=\arctan\frac{\sin(\pi/3)}{\cos(\pi/3)+s}-\arctan\frac{s\sin(\pi/3)}{1+s\cos(\pi/3)},
+\]
+so the four arcs of the circle cut off by $H_s$ are $[-g,g]$, $[g,\pi-g]$, $[\pi-g,\pi+g]$ and $[\pi+g,2\pi-g]$ with $g=\gamma(s)$. Every wall of $e^{i\alpha}M_b(H_s)$ is an arc of a circle (or a segment) orthogonal to $\partial\D$ through the images of its endpoints. An arc of radius $R$ and center $c$, traversed as $c+Re^{i\tau}$ for $\tau$ from $\tau_1$ to $\tau_2$, has length $R|\tau_2-\tau_1|$ and contributes $\tfrac12\bigl[R^2(\tau_2-\tau_1)+R\operatorname{Im}\bigl(\bar c\,(e^{i\tau_2}-e^{i\tau_1})\bigr)\bigr]$ to $\tfrac12\oint(x\,dy-y\,dx)$; an arc of $\partial\D$ from angle $\phi_1$ to $\phi_2$ contributes $(\phi_2-\phi_1)/2$. Summing over the boundary of each region (Green's theorem) gives the areas, and summing lengths gives $L$.
 
 \begin{figure}[ht]
 \centering
@@ -143,7 +147,7 @@ and the wall length of $H_{\sstar}$ is
 \]
 \end{proposition}
 
-The enclosures have radius below $10^{-39}$ (\texttt{constants.log}). Areas and arc angles of $e^{i\alpha}M_b(H_s)$ are exact closed forms obtained from Green's theorem along circular arcs; they are coded in \texttt{hgeom.py} (and with forward-mode derivatives in \texttt{hgeom\_ad.py}).
+The enclosures have radius below $10^{-39}$ (\texttt{constants.log}). Uniqueness of $\sstar$ is the case $b=0$ of Step~4 of the proof of Theorem~\ref{thm:A}. Areas and arc angles of $e^{i\alpha}M_b(H_s)$ are exact closed forms obtained from Green's theorem along circular arcs; they are coded in \texttt{hgeom.py} (and with forward-mode derivatives in \texttt{hgeom\_ad.py}).
 
 \section{Connected regions}\label{sec:A}
 
@@ -212,7 +216,7 @@ The Euclidean curvature of the geodesic through $x$ with unit normal $n$ is $\ka
 \end{figure}
 
 \begin{proof}[Proof of Theorem~\ref{thm:A}]
-\emph{Step 1 (layout).} Let $n_\partial$ be the number of regions that touch the circle (Figure~\ref{fig:layouts}). A region missing the circle has perimeter at least $2\sqrt{\pi\cdot\pi/4}=\pi$, and each region touching it has perimeter at least $I(\pi/4)>1.75$ by (\ref{C3}). With $n_\partial=4$ and connected regions the walls contain no cycle (a cycle would enclose a region missing the circle), so they form a forest, and Euler's formula leaves exactly four layouts: the H and the three in the last three rows below. Rigorous bounds (\texttt{budget.log}) give, against $\Lstar<3.94571$:
+\emph{Step 1 (layout).} Let $n_\partial$ be the number of regions that touch the circle (Figure~\ref{fig:layouts}). A region missing the circle has perimeter at least $2\sqrt{\pi\cdot\pi/4}=\pi$, and each region touching it has perimeter at least $I(\pi/4)>1.75$ by (\ref{C3}). With $n_\partial=4$ and connected regions the walls contain no cycle (a cycle would enclose a region missing the circle), so they form a forest. All interior vertices have degree $3$, and a tree component with $\ell$ endpoints on the circle adds $\ell-1$ regions, so $\sum_k(\ell_k-1)=3$: one tree with four endpoints (two junctions: the H), a tree with three endpoints and a chord (Y and a chord), or three chords (whose dual graph is a path or a star). This leaves exactly four layouts: the H and the three in the last three rows below. Rigorous bounds (\texttt{budget.log}) give, against $\Lstar<3.94571$:
 \begin{center}\small
 \begin{tabular}{lll}
 \toprule
@@ -239,10 +243,10 @@ Reflections let us take $\operatorname{Re}b,\operatorname{Im}b\ge0$; the rotatio
 \[
 \theta_i=\int_{J_i}\frac{1-|b|^2}{|e^{it}-b|^2}\,dt,\qquad |e^{it}-b|^2=(1-|b|)^2+4|b|\sin^2(\Delta/2),
 \]
-with $\Delta$ the angular distance from $t$ to $\arg b$. The four arcs of $H_s$ are $[\pi-g,\pi+g]$, $[-g,g]$, $[g,\pi-g]$ and $[\pi+g,2\pi-g]$, where $g=\gamma(s)$ is given in closed form in \texttt{arcs.py}. We show that the window $[\theta_{\min},\theta_{\max}]$ forces $s\le0.99$ and $|b|\le0.95$.
+with $\Delta$ the angular distance from $t$ to $\arg b$. The four arcs of $H_s$ are $[\pi-g,\pi+g]$, $[-g,g]$, $[g,\pi-g]$ and $[\pi+g,2\pi-g]$, where $g=\gamma(s)$ (Section~\ref{sec:H}). We show that the window $[\theta_{\min},\theta_{\max}]$ forces $s\le0.99$ and $|b|\le0.95$.
 \begin{itemize}
-\item If $s\ge0.99$: for the arc $[\pi-g,\pi+g]$ and $\operatorname{Re}b,\operatorname{Im}b\ge0$ we have $|e^{it}-b|^2\ge1+|b|^2-2|b|\sin g$, and $(1-|b|^2)(1-\sin^2g)\le1+|b|^2-2|b|\sin g$ because the difference is $(\sin g-|b|)^2+|b|^2\cos^2g\ge0$. So this arc has angle at most $2g/\cos^2g$ for every $b$, and $g\le0.0073$ on $[0.99,1]$ gives at most $0.0145<\theta_{\min}$.
-\item If $s\le0.99$ and $|b|\ge0.95$: bounding the integrand by its largest value on each arc gives an upper bound for every $\theta_i$; on a cover of $[0,0.99]\times[0.95,1)\times[0,\pi/2]$ in $(s,|b|,\arg b)$ by 256 boxes, one of the four bounds is below $\theta_{\min}$ on every box.
+\item If $s\ge0.99$: for the arc $[\pi-g,\pi+g]$ and $\operatorname{Re}b,\operatorname{Im}b\ge0$ we have $|e^{it}-b|^2\ge1+|b|^2-2|b|\sin g$, and $(1-|b|^2)(1-\sin^2g)\le1+|b|^2-2|b|\sin g$ because the difference is $(\sin g-|b|)^2+|b|^2\cos^2g\ge0$. So this arc has angle at most $2g/\cos^2g$ for every $b$, and $g\le0.0073$ on $[0.99,1]$ gives at most $0.0147<\theta_{\min}$.
+\item If $s\le0.99$ and $|b|\ge0.95$: bounding the integrand by its largest value on each arc gives an upper bound for every $\theta_i$; on a cover of $[0,0.99]\times[0.95,1)\times[0,\pi/2]$ in $(s,|b|,\arg b)$ by 256 boxes, one of the four bounds is below $\theta_{\min}$ on every box. These bounds stay finite up to $|b|=1$: on a box the factor $1-|b|^2$ is at most $1-r_{\rm lo}^2$, and an arc at positive angular distance from every $\arg b$ in the box has $|e^{it}-b|$ bounded below; on every box of the cover at least one of the four arcs is of this kind.
 \end{itemize}
 Both are checked in ball arithmetic (\texttt{step3.py}, log \texttt{step3.log}, under a second).
 
@@ -272,8 +276,6 @@ Let $E$ be any least-perimeter partition of $\D$ into four regions of area $\pi/
 (1) A region missing the circle has perimeter at least $\pi$, so $2L\ge\pi+3I(\pi/4)>2\Lstar$. (2) Splitting $E_i$ into its main component and the rest and using subadditivity of $I$ gives $P(E_i;\D)\ge I(\pi/4)+h(T_i)$; sum and compare with $2\Lstar$. (3) If the main component has area at least $\pi/8$, then $T_i\le\pi/8$, $h$ is increasing there, and $h(0.25)\ge0.9101>0.8908$, so $T_i<0.25$ by (2). If every component is below $\pi/8$, then since $I(a)/a$ decreases, $P(E_i;\D)\ge(\pi/4)I(\pi/8)/(\pi/8)=2I(\pi/8)$, and $2I(\pi/8)-I(\pi/4)\ge0.9706>0.8908$. The numerical inequalities are in \texttt{budget.log} and \texttt{budget2.log}.
 \end{proof}
 
-Since $h$ is concave with $h(0)=h(\pi/4)=0$, minimizing $\sum_ih(T_i)$ over $0\le T_i\le0.25$ with $\sum_iT_i=T$ puts all but one $T_i$ at $0$ or $0.25$; with (2) and (3) this gives $h(T)<0.8908$, so $T\lesssim0.23$ (numerically). Theorem~\ref{thm:C} improves this to $T<0.06$.
-
 \section{A trace-constrained bound and the stray area}\label{sec:C}
 
 The plain profile $I$ ignores that the four regions share one circle. The following bound uses how much of the circle each set touches.
@@ -283,7 +285,7 @@ For $\theta\in[0,2\pi]$ and $t\in(0,\pi)$ let $c=2\sin(\theta/2)$ and $\operator
 \[
 t-\operatorname{seg}(\theta)=\frac{c^2}{8}\,\frac{\psi-\sin\psi}{\sin^2(\psi/2)},\qquad K(\theta,t)=\frac{c\,\psi}{2\sin(\psi/2)}.
 \]
-In the limit $\theta\to0$ the arc closes up into a full circle, $K(0,t)=2\sqrt{\pi t}$.
+Here $\psi$ is well defined: $f(\psi)=(\psi-\sin\psi)/\sin^2(\psi/2)$ is $8/c^2$ times the signed area between the chord and the arc of central angle $\psi$ on it, and as $\psi$ increases these arcs sweep monotonically across the plane (two distinct circles through the chord's endpoints meet only there), so $f$ increases strictly from $-\infty$ to $\infty$ on $(-2\pi,2\pi)$. In the limit $\theta\to0$ the arc closes up into a full circle, $K(0,t)=2\sqrt{\pi t}$; at $t=0$, $\psi=-\theta$ and $K(\theta,0)=\theta$. Since $\operatorname{seg}(2\pi-\theta)=\pi-\operatorname{seg}(\theta)$ and $c$ is unchanged, replacing $(\theta,t)$ by $(2\pi-\theta,\pi-t)$ changes $\psi$ to $-\psi$, so $K(\theta,t)=K(2\pi-\theta,\pi-t)$.
 \end{definition}
 
 \begin{figure}[ht]
@@ -314,7 +316,7 @@ Let $F\subset\D$ have finite perimeter, area $t$, and trace on $\partial\D$ of m
 \end{lemma}
 
 \begin{proof}
-For $F\subset\overline{\D}$ the perimeter in the plane is $P(F;\D)+\theta$. Circular symmetrization (\ref{C4}) keeps the area and does not increase the plane perimeter. It also keeps the trace measure: with $\ell(r)$ the length of $F\cap\{|z|=r\}$, the trace $u$ of $\mathbf 1_F$ on $\partial\D$ satisfies $\int_{\partial\D}|\mathbf 1_F(r\zeta)-u(\zeta)|\,|d\zeta|\to0$ as $r\to1$ (traces of BV functions), so $\theta=\lim_{r\to1}\ell(r)/r$, and symmetrization keeps every $\ell(r)$; the trace of the symmetrized set is one arc $A$ of length $\theta$. Hence symmetrization does not increase $P(\,\cdot\,;\D)$. For the symmetrized set, its relative boundary $\gamma$ (a cycle, possibly with several components) together with $A$ bounds area $t$, so $\gamma$ together with the chord of $A$ bounds signed area $t-\operatorname{seg}(\theta)$ (Figure~\ref{fig:K}). Let $\sigma$ be the comparison arc, on a circle of radius $\rho$, and $\sigma'$ the rest of that circle. Then $\gamma\cup\sigma'$ is a cycle of signed area $\pi\rho^2$, and the isoperimetric inequality for cycles (applied component by component, with concavity of the square root) gives $|\gamma|+|\sigma'|\ge2\pi\rho=|\sigma|+|\sigma'|$.
+For $F\subset\overline{\D}$ the perimeter in the plane is $P(F;\D)+\theta$. Circular symmetrization (\ref{C4}) keeps the area and does not increase the plane perimeter. It also keeps the trace measure: with $\ell(r)$ the length of $F\cap\{|z|=r\}$, the trace $u$ of $\mathbf 1_F$ on $\partial\D$ satisfies $\int_{\partial\D}|\mathbf 1_F(r\zeta)-u(\zeta)|\,|d\zeta|\to0$ as $r\to1$ (traces of BV functions, \cite[Thm.~3.87]{AFP}; convergence along a.e.\ $r$ suffices), so $\theta=\lim_{r\to1}\ell(r)/r$, and symmetrization keeps every $\ell(r)$; the trace of the symmetrized set is one arc $A$ of length $\theta$. Hence symmetrization does not increase $P(\,\cdot\,;\D)$. For the symmetrized set, its relative boundary $\gamma$ (a cycle, possibly with several components) together with $A$ bounds area $t$, so $\gamma$ together with the chord of $A$ bounds signed area $t-\operatorname{seg}(\theta)$ (Figure~\ref{fig:K}). Let $\sigma$ be the comparison arc, on a circle of radius $\rho$, and $\sigma'$ the rest of that circle. Then $\gamma\cup\sigma'$ is a cycle of signed area $\pi\rho^2$, and the isoperimetric inequality for closed curves with signed area (\cite{BanchoffPohl}: $\mathrm{length}^2\ge4\pi\int w^2\ge4\pi\int w$ for the integer winding number $w$; applied component by component, with concavity of the square root; when $\psi<0$ the same holds with orientations reversed) gives $|\gamma|+|\sigma'|\ge2\pi\rho=|\sigma|+|\sigma'|$.
 \end{proof}
 
 \begin{remark}
@@ -344,7 +346,7 @@ By Theorem~\ref{thm:B}, $T_i<0.25$. Let $m$ be a rigorous lower bound for $\Phi(
 &\text{(a)}\quad \varphi(T)>m+(B/t_0)\,T &\qquad&\text{for }T\in(0,t_0],\\
 &\text{(b)}\quad \varphi(T)>m+B &&\text{for }T\in[t_0,0.25],
 \end{alignat*}
-because then $\sum_i\varphi(T_i)>4m+B$ whenever $T=\sum_iT_i\ge t_0$. For (a), $\varphi(T)\ge m+T(\eta(t_0)-\mathrm{Lip})$, where $\mathrm{Lip}$ bounds $\Phi'$ on $[\pi/4-t_0,\pi/4]$; by the envelope theorem it suffices to bound $\partial_tK(\theta,t)$, the curvature of the comparison arc, over the angles $\theta$ that minimize in $\Phi(t)$ for some $t$ in that interval. For small $t$ we use $\Phi(t)\ge\sqrt{\pi t}$, which follows from Lemma~\ref{lem:K} by comparing the chord with the arc and holds for $t\le0.1$; the certificate uses it only for $t\le0.02$ and bounds $\Phi(t)/t$ in ball arithmetic on $[0.02,t_0]$. The certificate (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_006.log}, ball arithmetic, branch and bound in $\theta$) gives
+because then $\sum_i\varphi(T_i)>4m+B$ whenever $T=\sum_iT_i\ge t_0$. For (a), $\varphi(T)\ge m+T(\eta(t_0)-\mathrm{Lip})$, where $\mathrm{Lip}$ bounds $\Phi'$ on $[\pi/4-t_0,\pi/4]$; by the envelope theorem it suffices to bound $\partial_tK(\theta,t)$, the curvature of the comparison arc, over the angles $\theta$ that minimize in $\Phi(t)$ for some $t$ in that interval. Every component $C$ also satisfies $P(C;\D)\ge I(|C|)$ by (\ref{C3}), so \eqref{eq:dual} also holds with $\Phi_\lambda$ replaced by the larger $\min_\theta(\max\{K(\theta,t),I(t)\}+\lambda\theta)$; we use this only for small $t$, where it gives $\Phi(t)/t\ge I(t)/t\ge I(0.02)/0.02\ge17.27$ for $t\le0.02$ (as $I(t)/t$ decreases). The certificate uses the weaker bound $\sqrt{\pi/0.02}\le12.54$ there and bounds $\Phi_\lambda(t)/t$ in ball arithmetic on $[0.02,t_0]$; all other bounds use $\Phi_\lambda$, which is smaller. The certificate (log \texttt{stray/}\allowbreak\texttt{stray\_thm\_006.log}, ball arithmetic, branch and bound in $\theta$) gives
 \[
 m\ge2.45396682,\quad B\le0.588813,\quad \mathrm{Lip}\le1.91697,\quad \eta(t_0)\ge12.1694,
 \]
@@ -355,7 +357,7 @@ The same certificate with $t_0=0.05$ fails (log \texttt{stray/}\allowbreak\textt
 
 \section{Connectedness via a penalized problem}\label{sec:gap}
 
-By Theorem~\ref{thm:A}, Problem~\ref{prob} reduces to showing that a minimizer has connected regions (Conjecture~5.1 of \cite{CR} in this case), and by Theorem~\ref{thm:C} only stray area below $0.06$ has to be ruled out. Merging stray pieces into main components saves wall length (Lemma~\ref{lem:merge}) but unbalances the areas, and we have no a priori control of the pressures that would price the rebalancing. We avoid this by dropping the area constraint and charging for the imbalance instead.
+By Theorem~\ref{thm:A}, Problem~\ref{prob} reduces to showing that a minimizer has connected regions (Conjecture~5.1 of \cite{CR} in this case), and Theorem~\ref{thm:C} shows that only stray area below $0.06$ is left. The proof below does not use Theorems~\ref{thm:A}--\ref{thm:C} themselves: it reuses Lemma~\ref{lem:K}, Lemma~\ref{lem:geod}, the layout count of Step~1 and the two bounds of Step~3, and redoes the rest at unequal areas. Merging stray pieces into main components saves wall length (Lemma~\ref{lem:merge}) but unbalances the areas, and we have no a priori control of the pressures that would price the rebalancing. We avoid this by dropping the area constraint and charging for the imbalance instead.
 
 \begin{definition}\label{def:pen}
 For a partition $E$ of $\D$ into four regions of any areas $a_1,\dots,a_4$ (so $\sum_ia_i=\pi$), let
@@ -522,7 +524,7 @@ Let $E$ minimize $F$. By Corollary~\ref{cor:penconn}, Proposition~\ref{prop:penl
 \end{proof}
 
 \begin{remark}
-Theorem~\ref{thm:D} contains Theorem~\ref{thm:A} and makes the stray-area bound of Theorem~\ref{thm:C} unnecessary for the final result; we keep Sections~\ref{sec:A}--\ref{sec:C} because they are simpler and because the penalized argument reuses their pieces. The constants have to satisfy $\mu<I(t_0)/(4t_0)$ for the merge, while degenerate competitors (one region taking the whole disk) need $\mu\cdot3\pi/4>\Lstar$, that is $\mu>1.67461$; in floating-point exploration (not part of the proof) nearby choices of $\lambda,\mu,\nu$ also work.
+Theorem~\ref{thm:D} contains Theorem~\ref{thm:A} and makes the stray-area bound of Theorem~\ref{thm:C} unnecessary for the final result; we keep Sections~\ref{sec:A}--\ref{sec:C} because they are simpler and because the penalized argument reuses their pieces. The constants have to satisfy $\mu<I(t_0)/(4t_0)$ for the merge, while degenerate competitors (one region taking the whole disk) need $\mu\cdot3\pi/4>\Lstar$, that is $\mu>1.67461$.
 \end{remark}
 
 \section{Code and how to rerun it}\label{sec:code}
@@ -581,6 +583,12 @@ F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. M
 
 \bibitem{PaoliniTamagnini}
 E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1303--1331. \href{https://doi.org/10.1051/cocv/2017066}{doi:10.1051/cocv/2017066}.
+
+\bibitem{AFP}
+L.~Ambrosio, N.~Fusco and D.~Pallara, \emph{Functions of bounded variation and free discontinuity problems}, Oxford University Press, 2000.
+
+\bibitem{BanchoffPohl}
+T.~Banchoff and W.~Pohl, A generalization of the isoperimetric inequality, \emph{J. Differential Geom.} \textbf{6} (1971), 175--192.
 
 \bibitem{PolyaSzego}
 G.~P\'olya and G.~Szeg\H{o}, \emph{Isoperimetric inequalities in mathematical physics}, Annals of Mathematics Studies, no.~27, Princeton University Press, 1951.
