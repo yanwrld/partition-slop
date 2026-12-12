@@ -1,4 +1,4 @@
-# partition-slop
+# partitions
 
 *This README was written by Claude on behalf of Ryan Liu.*
 
