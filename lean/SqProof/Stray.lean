@@ -1,6 +1,6 @@
 /-
-  Section 8, Step 1 and Step 3: the algebra behind the stray-area budget and the merging argument.
-  The geometric inputs (cell perimeters from the torus isoperimetric inequality, Theorem 1α)
+  Section 9, Stage A and Stage C: the algebra behind the stray-area budget and the merging argument.
+  The geometric inputs (cell perimeters from the torus isoperimetric inequality, Theorem 9.1)
   appear as explicit hypotheses of the theorems below, never as axioms.
 -/
 import SqProof.Bounds
@@ -64,7 +64,7 @@ lemma branch_two (s : ℝ) (h0 : 1 / 8 ≤ s) (h1 : s < 1 / 4) :
     nlinarith
   nlinarith [mul_nonneg f1 f2]
 
-/-- The function `h` of Section 8, Step 1. -/
+/-- The function `h` of Section 9, Stage A. -/
 noncomputable def hS (s : ℝ) : ℝ :=
   √π * max (if s ≤ 1 / 8 then √(1 / 4 - s) + √s else 0) (1 / (4 * √(1 / 4 - s))) - √π / 2
 
@@ -102,7 +102,7 @@ lemma sum_div_sqrt_le {ι : Type*} (S : Finset ι) (b : ι → ℝ) (M : ℝ) (h
   have h1 : √(b i) ≤ √M := Real.sqrt_le_sqrt (hbM i hi)
   nlinarith [Real.sqrt_nonneg (b i)]
 
-/-- Section 8, Step 1, for one region: if its main cell has area `1/4 - s` and its stray cells
+/-- Section 9, Stage A, for one region: if its main cell has area `1/4 - s` and its stray cells
   (areas `b i`, each at most the main cell) add up to `s`, then the sum of the cell bounds
   `√π √(area)` is at least `√π/2 + h(s)`. -/
 theorem region_bound {ι : Type*} (S : Finset ι) (b : ι → ℝ) (s : ℝ) (hs1 : s < 1 / 4)
@@ -129,7 +129,7 @@ theorem region_bound {ι : Type*} (S : Finset ι) (b : ι → ℝ) (s : ℝ) (hs
     · have := sum_nonneg (s := S) fun i _ => Real.sqrt_nonneg (b i); linarith
   nlinarith [mul_le_mul_of_nonneg_left Bmax pi0.le]
 
-/-- Section 8, Step 1, summed: if `2L ≥ ∑ (√π/2 + h(s_i))` over the four regions and `L ≤ P0`,
+/-- Section 9, Stage A, summed: if `2L ≥ ∑ (√π/2 + h(s_i))` over the four regions and `L ≤ P0`,
   then the total stray area is below `0.13835`. -/
 theorem stray_area_small (L : ℝ) (s : Fin 4 → ℝ) (hs0 : ∀ i, 0 ≤ s i) (hs1 : ∀ i, s i < 1 / 4)
     (hL : ∑ i, (√π / 2 + hS (s i)) ≤ 2 * L) (hLP : L ≤ P0) : ∑ i, s i < 0.13835 := by
@@ -143,7 +143,7 @@ theorem stray_area_small (L : ℝ) (s : Fin 4 → ℝ) (hs0 : ∀ i, 0 ≤ s i) 
   rw [div_lt_iff₀ hc] at h4
   nlinarith
 
-/-- Section 8, Step 3: if the merged split satisfies Theorem 1α, merging saves at least
+/-- Section 9, Stage C: if the merged split satisfies Theorem 9.1, merging saves at least
   `√(π b_k)/3` per move, every moved area is in `(0, 0.13835]`, and at least one move happened,
   then the original length exceeds `P0`. -/
 theorem merging_contradiction {m : ℕ} (hm : 0 < m) (L Lf D : ℝ) (b ℓ : Fin m → ℝ)
@@ -158,7 +158,7 @@ theorem merging_contradiction {m : ℕ} (hm : 0 < m) (L Lf D : ℝ) (b ℓ : Fin
   rw [← mul_sum] at hsum
   linarith
 
-/-- Section 8, Step 2: the area changes after merging. Region `i` loses stray area `s i ≥ 0` and
+/-- Section 9, Stage B: the area changes after merging. Region `i` loses stray area `s i ≥ 0` and
   gains `g i ≥ 0`, and the stray cells that change hands add up to the same total on both sides.
   Then every `|δ_i| = |g_i - s_i|` is at most the total stray area `A_S`, and `∑ |δ_i| ≤ 2 A_S`. -/
 theorem delta_bounds (g s : Fin 4 → ℝ) (hg : ∀ i, 0 ≤ g i) (hs : ∀ i, 0 ≤ s i)

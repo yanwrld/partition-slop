@@ -1,6 +1,6 @@
 # Lean 4 formalization: shortest four-way equal-area split of the square
 
-Section, lemma and theorem numbers below are those of `papers/square4.pdf` (revision 3). Comments inside the `.lean` files still use the first version's numbering (Lemma 8 is Lemma 7.1, Lemma 9 is Lemma 7.2, Theorem 1α is Theorem 9.1, Section 8 is Section 9). Lean's `P0` is the paper's L*, and Lean's `h(s)` is the paper's g(s).
+Section, lemma and theorem numbers below are those of `papers/square4.pdf` (revision 3). The comments in the `.lean` files use the same numbering. Lean's `P0` is the paper's L*, and Lean's `h(s)` is the paper's g(s).
 
 Build: Lean toolchain `leanprover/lean4:v4.37.0-rc2` (see `lean-toolchain`), Mathlib from git `master`
 (pinned in `lake-manifest.json`). Run `lake build`, then `lake env lean AxiomsCheck.lean`.

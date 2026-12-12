@@ -88,7 +88,7 @@ lemma K_mul_u_sq : K * u ^ 2 = 1 / 4 := by
 
 lemma u_pos : 0 < u := by unfold u; have := Real.sqrt_pos.mpr K_pos; positivity
 
-/-- The identity used for the area of the corner region (Section 1). -/
+/-- The identity used for the area of the corner region (Section 3.1). -/
 lemma area_identity (θ : ℝ) (h : sin θ ≠ 0) :
     (θ - sin θ * cos θ) / sin θ ^ 2 = (1 - cos θ) / sin θ + (θ - sin θ) / sin θ ^ 2 := by
   field_simp; ring
