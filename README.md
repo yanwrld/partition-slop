@@ -15,18 +15,24 @@ Everything below was worked out over one long session: numerical searches, proof
 Each result is marked as **proven**, **computer-assisted** (a proof whose inequalities are checked with rigorous interval arithmetic) or **numerical** (careful search, no proof). "To our knowledge" means the literature review found no earlier proof; see Credits.
 
 1. **Square into 3 equal areas** (computer-assisted proof, to our knowledge new). The shortest split is a Y, with interior wall length
-   $$L_3 = \tfrac23 + \tfrac{\pi}{6} + \tfrac{\sqrt3}{4} \approx 1.6232781.$$
-   Paper: `papers/square3.pdf`.
+   ```math
+   L_3 = \tfrac23 + \tfrac{\pi}{6} + \tfrac{\sqrt3}{4} \approx 1.6232781.
+   ```
+   Paper: [`papers/square3.pdf`](papers/square3.pdf).
 
 2. **Square into 4 equal areas** (independent second proof). The shortest interior walls have length
-   $$P = \sqrt2 + \sqrt{1 + \tfrac{\pi}{3} - \sqrt3} \approx 1.9755929,$$
-   about 1.2% less than the cross. This was first proved in the note by aishvar (see Credits); ours is a separate, computer-assisted argument. We also show $P$ is **transcendental**, by reducing it to the transcendence of $\pi$ (Lindemann). Paper: `papers/square4.pdf`.
+   ```math
+   P = \sqrt2 + \sqrt{1 + \tfrac{\pi}{3} - \sqrt3} \approx 1.9755929,
+   ```
+   about 1.2% less than the cross. This was first proved in the note by aishvar (see Credits); ours is a separate, computer-assisted argument. We also show $P$ is **transcendental**, by reducing it to the transcendence of $\pi$ (Lindemann). Paper: [`papers/square4.pdf`](papers/square4.pdf).
 
 3. **Square into 5 equal areas: an exact formula** (numerical optimality, closed form to our knowledge new). The best layout found has
-   $$L_5 = 2 + \frac{1}{\sqrt{5K}}\left(\frac{4\theta}{\sin\theta} - 2\sqrt2\right) \approx 2.5021129, \qquad \theta = \tfrac{\pi}{12},$$
-   with $K = 1 + \tan\tfrac{\pi}{24} + \sec^2\tfrac{5\pi}{12}\,(\theta - \sin\theta)$, the same constant that appears for four regions.
+   ```math
+   L_5 = 2 + \frac{1}{\sqrt{5K}}\left(\frac{4\theta}{\sin\theta} - 2\sqrt2\right) \approx 2.5021129, \qquad \theta = \tfrac{\pi}{12},
+   ```
+   with $K = 1 + \tan\tfrac{\pi}{24} + \sec^2\tfrac{5\pi}{12}(\theta - \sin\theta)$, the same constant that appears for four regions.
 
-4. **Square into 5 to 10 equal areas** (numerical). Best layouts found, shown above; all agree with the published values of Cox and Flikkema to 5 digits. Data: `code/n5to10/`.
+4. **Square into 5 to 10 equal areas** (numerical). Best layouts found, shown above; all agree with the published values of Cox and Flikkema to 5 digits. Data: [`code/n5to10/`](code/n5to10/).
 
    | n | interior wall length |
    |---|---|
@@ -41,15 +47,15 @@ Each result is marked as **proven**, **computer-assisted** (a proof whose inequa
    - **Proven:** the H is the shortest split whenever all four regions are connected.
    - **Proven:** without that assumption, every region still reaches the circle and keeps more than 68% of its area in one piece.
    - **Computer-assisted:** any stray pieces total less than 0.06 in area.
-   - **Open:** ruling out stray pieces entirely. Note: `papers/disk4.pdf`.
+   - **Open:** ruling out stray pieces entirely. Note: [`papers/disk4.pdf`](papers/disk4.pdf).
 
 ## Repository layout
 
-- `papers/`: LaTeX sources and PDFs
-- `code/`: searches and interval-arithmetic certificates, with logs and rerun steps
-- `lean/`: Lean 4 formalization work
-- `reviews/`: independent referee reports on the square papers, with their rerun logs
-- `images/`: figures
+- [`papers/`](papers/): LaTeX sources and PDFs
+- [`code/`](code/): searches and interval-arithmetic certificates, with logs and rerun steps
+- [`lean/`](lean/): Lean 4 formalization work
+- [`reviews/`](reviews/): independent referee reports on the square papers, with their rerun logs
+- [`images/`](images/): figures
 
 ## Credits
 
@@ -64,4 +70,4 @@ Ryan Liu, with Claude.
 
 ## License
 
-Code and Lean files: MIT (`LICENSE`). Papers: CC BY 4.0 (`LICENSE-papers.md`).
+Code and Lean files: MIT ([`LICENSE`](LICENSE)). Papers: CC BY 4.0 ([`LICENSE-papers.md`](LICENSE-papers.md)).
