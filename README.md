@@ -16,25 +16,19 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
 
 1. **Square into 3 equal areas** (computer-assisted proof, to our knowledge new). The winner is a Y, with interior wall length
 
-   $$
-   L_3 = \frac{2}{3} + \frac{\pi}{6} + \frac{\sqrt{3}}{4} \approx 1.6232781
-   $$
+   $\displaystyle L_3 = \frac{2}{3} + \frac{\pi}{6} + \frac{\sqrt{3}}{4} \approx 1.6232781$
 
    Paper: [`papers/square3.pdf`](papers/square3.pdf).
 
 2. **Square into 4 equal areas** (computer-assisted; an independent second proof). The curvy layout from the post really does win. Its interior walls have length
 
-   $$
-   L_4 = \sqrt{2} + \sqrt{1 + \frac{\pi}{3} - \sqrt{3}} \approx 1.9755929
-   $$
+   $\displaystyle L_4 = \sqrt{2} + \sqrt{1 + \frac{\pi}{3} - \sqrt{3}} \approx 1.9755929$
 
    which is about 1.2% less than the cross. aishvar proved this first (see Credits); ours is a separate argument. $L_4$ is also transcendental, a one-line consequence of the transcendence of $\pi$; the OEIS already lists this constant (A307235) among transcendental numbers. Paper: [`papers/square4.pdf`](papers/square4.pdf).
 
 3. **Square into 5 equal areas: an exact formula** (optimality numerical; the formula is, to our knowledge, new). The best layout found has a four-sided cell in the middle, bulging outward, with straight walls to the four side midpoints. Assuming that layout, every arc turns through $30^\circ$ and the area fixes the scale, which gives
 
-   $$
-   L_5 = 2 + \frac{1}{\sqrt{5K}} \left( \frac{4\theta}{\sin\theta} - 2\sqrt{2} \right) \approx 2.5021129, \qquad \theta = \frac{\pi}{12}, \quad K = 1 + (2+\sqrt{3})\left(\frac{\pi}{3} - 1\right)
-   $$
+   $\displaystyle L_5 = 2 + \frac{1}{\sqrt{5K}} \left( \frac{4\theta}{\sin\theta} - 2\sqrt{2} \right) \approx 2.5021129, \qquad \theta = \frac{\pi}{12}, \quad K = 1 + (2+\sqrt{3})\left(\frac{\pi}{3} - 1\right)$
 
    with the same $K$ as for four regions. It matches the numerical optimum to 30 digits.
 
