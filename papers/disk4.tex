@@ -404,9 +404,10 @@ Let $E$ be a minimizer, $x_i$ the area of the main component of $E_i$ and $T_i=a
 Let $\rho(T)=\inf_{0\le x\le\pi-T}\bigl[\tilde\Phi(x)+\operatorname{pen}(x+T)+T\tilde\eta(\min(T,x))\bigr]-m_0$; $\rho(0)\ge0$ because $m_0\le\min\psi$. Then $\sum_i\rho(T_i)\le B$, and as in the proof of Theorem~\ref{thm:C} it suffices to show (a) $\rho(T)>(B/t_0)T$ for $0<T\le t_0$ and (b) $\rho(T)>B$ for $T\ge t_0$.
 
 For (a) let $\delta=0.08$ and let $\Lambda$ bound $(\tilde\Phi(q)-\tilde\Phi(x))/(q-x)$ on $[q-\delta,q)$; by the envelope argument of Theorem~\ref{thm:C}, $\Lambda$ is the larger of a bound for $\partial_tK$ (the curvature of the comparison arc) over the angles that can minimize in $\tilde\Phi(t)$ for some $t\in[q-\delta,q]$, and of a bound for $I'$ on that interval. Fix $T\le t_0$. If $x\ge q$, then $\operatorname{pen}(x+T)\ge\operatorname{pen}(x)$ (as $\mu+\nu>0$), so $\tilde\Phi(x)+\operatorname{pen}(x+T)\ge m_0$. If $x=q-d$ with $0<d\le\delta$, then $\tilde\Phi(x)\ge\tilde\Phi(q)-\Lambda d\ge m_0-\Lambda d$, and $\operatorname{pen}(x+T)$ equals $(\mu+\nu)(T-d)\ge0$ if $T\ge d$ and $(\mu-\nu)(d-T)$ if $T<d$; in both cases $\tilde\Phi(x)+\operatorname{pen}(x+T)\ge m_0-\Lambda T$ provided $\Lambda\le\mu-\nu$. In these two cases $x\ge T$, so the bracket in $\rho$, minus $m_0$, is at least $T(\tilde\eta(T)-\Lambda)$ at this $x$. If $x<q-\delta$, then $\operatorname{pen}(x+T)\ge\operatorname{pen}(x)-(\mu-\nu)T$ and $\tilde\eta(\min(T,x))\ge\tilde\eta(T)$, so the same holds provided $\psi(x)-m_0\ge(\mu-\nu-\Lambda)T$. Taking the infimum over $x$, $\rho(T)\ge T(\tilde\eta(T)-\Lambda)$, and (a) follows from
-\[
-\text{(a1)}\ \tilde\eta(t_0)-\Lambda>B/t_0,\qquad \text{(a2)}\ \min_{x\le q-\delta}\psi(x)-m_0\ge(\mu-\nu-\Lambda)t_0,\qquad \text{(a3)}\ \Lambda\le\mu-\nu .
-\]
+\begin{gather*}
+\text{(a1)}\ \tilde\eta(t_0)-\Lambda>B/t_0,\qquad \text{(a3)}\ \Lambda\le\mu-\nu,\\
+\text{(a2)}\ \min_{x\le q-\delta}\psi(x)-m_0\ge(\mu-\nu-\Lambda)t_0 .
+\end{gather*}
 For (b) we cover $\{(x,T):T\ge t_0,\ 0\le x\le\pi-T\}$ by cells and bound $\rho$ from below on each, using that $\tilde\eta$ is nonincreasing and $\operatorname{pen}$ is convex.
 
 All of this is checked in ball arithmetic (\texttt{stray/pen\_stray.py}, log \texttt{stray/pen\_stray.log}). The lower bounds for $\tilde\Phi$ come from a table over 1224 cells of $[0,\pi]$; below $t=0.02$ we use $\tilde\Phi(t)/t\ge I(t)/t\ge I(0.02)/0.02$, and above $t=2.6$ the complement form $\tilde\Phi(t)\ge2\pi\lambda+\min_\theta\bigl(K(\theta,\pi-t)-\lambda\theta\bigr)$, which follows from $K(\theta,t)=K(2\pi-\theta,\pi-t)$. The certificate gives
@@ -482,8 +483,10 @@ A minimizer of $F$ has all four regions on the circle and the H layout.
 \begin{proof}
 The topological part of Step~1 of the proof of Theorem~\ref{thm:A} uses only connectedness and (\ref{C1}), so it applies. The bounds of the table in Step~1 become, at areas $a_i$ (with $P\ge2\sqrt{\pi a}$ for an island and the relabelings of each layout),
 \begin{align*}
-n_\partial\le2&:\ 2L\ge2\sqrt{\pi a_i}+2\sqrt{\pi a_j}+I(a_k)+I(a_l), & n_\partial=3&:\ 2L\ge2\sqrt{\pi a_i}+\textstyle\sum_{j\ne i}I(a_j),\\
-\text{star}&:\ L\ge\textstyle\sum_{j\ne c}I(a_j), & \text{path}&:\ L\ge I(a_1)+I(a_1+a_2)+I(a_4),\\
+n_\partial\le2&:\ 2L\ge2\sqrt{\pi a_i}+2\sqrt{\pi a_j}+I(a_k)+I(a_l),\\
+n_\partial=3&:\ 2L\ge2\sqrt{\pi a_i}+\textstyle\sum_{j\ne i}I(a_j),\\
+\text{star}&:\ L\ge\textstyle\sum_{j\ne c}I(a_j),\\
+\text{path}&:\ L\ge I(a_1)+I(a_1+a_2)+I(a_4),\\
 \text{Y plus a chord}&:\ L\ge I(a_A)+\tfrac12\bigl(I(a_A+a_B)+I(a_C)+I(a_D)\bigr),
 \end{align*}
 by the same arguments. A branch and bound over the areas in the window of Lemma~\ref{lem:window} shows that each bound plus $\mu\Delta$ exceeds $\Lstar$ (\texttt{layouts\_pen.py}, log \texttt{layouts\_pen.log}, 49 boxes). So $F>\Lstar$ for every other layout, contradicting Lemma~\ref{lem:penbasic}.
@@ -511,9 +514,10 @@ Let $H=e^{i\alpha}M_b(H_s)$ with all four areas in $[0.635,0.939]$. Then $F(H)\g
 \emph{Outer part.} If $s\ge0.5$, the first bullet of Step~3 bounds the end arc by $2g/\cos^2g\le0.8839$ for every $b$ ($g=\gamma(s)$, enclosed on 100 subintervals), and $\operatorname{hcap}\le0.3820$ on $[0,0.8839]$. If $s\le0.5$ and $|b|\ge0.7$, the branch and bound of the second bullet of Step~3, run with the two end arcs only and the threshold $1.262$ in place of $\theta_{\min}$ (348 boxes), shows that one end arc has angle below $1.262$, and $\operatorname{hcap}\le0.63485$ on $[0,1.262]$. In both cases Lemma~\ref{lem:hcap} puts an end region below the window.
 
 \emph{Near $H_{\sstar}$.} Let $N=[\sstar-0.01,\sstar+0.01]\times[0,0.01]^2$ in the variables $x=(s,\operatorname{Re}b,\operatorname{Im}b)$, and $x^*=(\sstar,0,0)$. Take approximate pressures $\tilde p=(0.21452126,0.21452126,0,0)$ for the regions $A,B$ (ends) and $C,D$ (middle), and $G=L-\sum_i\tilde p_ia_i$. Since $\sum_i(a_i-q)=0$,
-\[
-F-\Lstar=\bigl(G(x)-G(x^*)\bigr)+\sum_i\tilde p_i(a_i-q)+\mu\Delta\ \ge\ (\mu-\varpi)\Delta-|G(x)-G(x^*)|,\qquad \varpi=\max\tilde p-\min\tilde p .
-\]
+\begin{align*}
+F-\Lstar&=\bigl(G(x)-G(x^*)\bigr)+\sum_i\tilde p_i(a_i-q)+\mu\Delta\\
+&\ge(\mu-\varpi)\Delta-|G(x)-G(x^*)|,\qquad \varpi=\max\tilde p-\min\tilde p .
+\end{align*}
 By the mean-value theorem $|G(x)-G(x^*)|\le\kappa\,|x-x^*|_\infty$ with $\kappa=\sum_j\sup_N|\partial_jG|$, and $a(x)-a(x^*)=M(x-x^*)$ for a matrix $M$ in the interval hull over $N$ of the Jacobian of the three areas $(a_A,a_B,a_C)$ (the two end regions and the upper middle region). With $R_0$ an approximate inverse of the midpoint and $\|I-R_0M\|_\infty\le\delta<1$ for all such $M$, $|x-x^*|_\infty\le\|R_0\|_\infty\max_i|a_i-q|/(1-\delta)\le\|R_0\|_\infty\Delta/(1-\delta)$. On $8^3$ sub-boxes of $N$ we get $\kappa\le0.6774$, $\|R_0\|_\infty\le1.1096$, $\delta\le0.4280$, where $\kappa$, $\|R_0\|_\infty$ and $\delta$ are enclosed over the hull of all sub-boxes, and the ball enclosure of $\kappa\|R_0\|_\infty/(1-\delta)$ gives $|G(x)-G(x^*)|\le1.3138\,\Delta<1.9854\,\Delta\le(\mu-\varpi)\Delta$. Hence $F>\Lstar$ on $N$ unless $\Delta=0$, which forces $x=x^*$.
 
 \emph{Inner part.} On the rest, $s\in[0,0.5]$ and $|b|\le0.7$, a branch and bound like Step~4 discards every box on which an area enclosure leaves the window or the lower bound of $F$ exceeds $\Lstar$; lengths and areas are enclosed both directly and by mean-value forms (with derivatives from \texttt{hgeom\_ad.py}), and where the two junctions can coincide the central wall is dropped from the lower bound of $L$. All three parts are in \texttt{hpen.py} (log \texttt{hpen.log}); the inner branch and bound uses 60{,}946 boxes, none unresolved.
@@ -576,7 +580,7 @@ R.~Liu and Claude, \emph{The least-perimeter partition of the square into three 
 R.~Liu and Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, revision 3, December 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
 
 \bibitem{Repo}
-R.~Liu and Claude, \emph{partition-slop}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partition-slop}.
+R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
 
 \bibitem{Morgan94}
 F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361. \href{https://doi.org/10.2140/pjm.1994.165.347}{doi:10.2140/pjm.1994.165.347}.
