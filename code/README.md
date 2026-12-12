@@ -9,7 +9,7 @@ cross-checks or explorations.
 | `n3/` | square into 3 equal areas | `papers/square3.pdf` | computer-assisted proof |
 | `n4/` | square into 4 equal areas | `papers/square4.pdf` | computer-assisted proof (second proof) |
 | `n5to10/` | square into 5 to 10 equal areas | none (see `n5to10/README.md`) | numerical |
-| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | computer-assisted proof (uses circular symmetrization for finite-perimeter sets; not yet independently refereed) |
+| `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | computer-assisted proof (not yet independently refereed) |
 
 ## Setup
 
@@ -73,8 +73,8 @@ layouts are in `results.json` and `nN_layouts.pkl`.
 
 Statuses follow `papers/disk4.pdf`: Theorem 4.1 (the H is optimal if regions are connected),
 Theorem 5.2 and Theorem 6.4 are computer-assisted, and Theorem 7.2 (the H is the unique least-perimeter
-partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted and uses Lemma K, which assumes
-Pólya–Szegő circular symmetrization for sets of finite perimeter. It has not been independently
+partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted (Lemma K uses circular symmetrization for sets of finite perimeter,
+Cagnetti–Perugini–Stöger, Calc. Var. 2020, Theorem 1.1 with n = 2). It has not been independently
 refereed. Theorem 7.2 reuses most of the checks below.
 
 | Check | Command | Expected | Time |

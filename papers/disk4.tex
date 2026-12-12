@@ -38,7 +38,7 @@
 \begin{document}
 
 \begin{abstract}
-We prove, with computer assistance, a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. The proof has two parts. First, if a minimizer has connected regions, it is the H; here the walls are hyperbolic geodesics, so the candidates form a three-parameter family that we search in rigorous ball arithmetic. Second, to rule out disconnected regions we drop the area constraint and minimize $L+\mu\Delta$, where $\Delta$ is the area that has to move to equalize the areas. A trace-constrained isoperimetric bound, which uses how much of the boundary circle each piece touches, shows that stray pieces of a penalized minimizer have total area below $0.06$; merging them into main components then saves more wall than the penalty it incurs, so penalized minimizers have connected regions, and a branch and bound over the H family at unequal areas shows that the only penalized minimizer is the equal-area H. The isoperimetric bound assumes that circular symmetrization does not increase the perimeter of sets of finite perimeter, a form of the P\'olya--Szeg\H{o} theorem for which we have not checked a reference; all numerical inequalities are checked in ball arithmetic and the code and logs are public. The result has not yet been independently refereed.
+We prove, with computer assistance, a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. The proof has two parts. First, if a minimizer has connected regions, it is the H; here the walls are hyperbolic geodesics, so the candidates form a three-parameter family that we search in rigorous ball arithmetic. Second, to rule out disconnected regions we drop the area constraint and minimize $L+\mu\Delta$, where $\Delta$ is the area that has to move to equalize the areas. A trace-constrained isoperimetric bound, which uses how much of the boundary circle each piece touches, shows that stray pieces of a penalized minimizer have total area below $0.06$; merging them into main components then saves more wall than the penalty it incurs, so penalized minimizers have connected regions, and a branch and bound over the H family at unequal areas shows that the only penalized minimizer is the equal-area H. The isoperimetric bound uses circular symmetrization of sets of finite perimeter, in the form proved by Cagnetti, Perugini and St\"oger; all numerical inequalities are checked in ball arithmetic and the code and logs are public. The result has not yet been independently refereed.
 \end{abstract}
 
 \maketitle
@@ -63,7 +63,7 @@ We call the total area of all components that are not the largest component of t
 \item \textbf{Theorem~\ref{thm:A}} (computer-assisted). If a least-perimeter partition has connected regions, it is the H partition $H_{\sstar}$.
 \item \textbf{Theorem~\ref{thm:B}} (computer-assisted). Every region of a least-perimeter partition meets the circle and has a component of area greater than $\pi/4-0.25$.
 \item \textbf{Theorem~\ref{thm:C}} (computer-assisted; uses Lemma~\ref{lem:K}). The stray area of a least-perimeter partition is less than $0.06$.
-\item \textbf{Theorem~\ref{thm:D}} (computer-assisted; assumes (\ref{C4}) for sets of finite perimeter, through Lemma~\ref{lem:K}). The H partition $H_{\sstar}$ is the unique least-perimeter partition, up to rotation and reflection. This proves Problem~\ref{prob}, given (\ref{C4}) in that form.
+\item \textbf{Theorem~\ref{thm:D}} (computer-assisted). The H partition $H_{\sstar}$ is the unique least-perimeter partition, up to rotation and reflection. This proves Problem~\ref{prob}.
 \end{itemize}
 Theorems~\ref{thm:A}--\ref{thm:C} are steps toward Theorem~\ref{thm:D}, which is proved in Section~\ref{sec:gap} by a penalized version of the same arguments; they are kept because they are simpler and because Theorem~\ref{thm:D} reuses their pieces. What is new here, besides the result, is the trace-constrained bound of Lemma~\ref{lem:K}, which uses how much of the circle each set touches (we have not found it in the literature), and the penalized merge argument of Section~\ref{sec:gap}, which proves connectedness without any a priori bound on the pressures. Section~\ref{sec:cited} lists the cited facts, Section~\ref{sec:H} the H partition, Sections~\ref{sec:A}--\ref{sec:C} prove Theorems~\ref{thm:A}--\ref{thm:C}, Section~\ref{sec:gap} proves Theorem~\ref{thm:D}, and Section~\ref{sec:code} lists the code.
 
@@ -83,13 +83,13 @@ With connected regions, every layout other than the H has $L>\Lstar$ (Step~1 of 
 Exactly one equal-area stationary H exists, up to symmetry (Proposition~\ref{prop:const}, Steps 3--4) & computer-assisted\\\addlinespace[3pt]
 \textbf{Theorem~\ref{thm:A}}: if a minimizer has connected regions, it is the H & computer-assisted\\\addlinespace[3pt]
 \textbf{Theorem~\ref{thm:B}}: regions reach the circle; largest components exceed $\pi/4-0.25$ & computer-assisted\\\addlinespace[3pt]
-Trace-constrained isoperimetric bound (Lemma~\ref{lem:K}) & proven, assuming (C4) for sets of finite perimeter\\\addlinespace[3pt]
+Trace-constrained isoperimetric bound (Lemma~\ref{lem:K}) & proven\\\addlinespace[3pt]
 \textbf{Theorem~\ref{thm:C}}: stray area $T<0.06$ & computer-assisted; uses Lemma~\ref{lem:K}\\\addlinespace[3pt]
 Merging stray components saves wall length $I(T)/4$ (Lemma~\ref{lem:merge}) & proven\\\addlinespace[3pt]
 Minimizers of $L+\mu\Delta$ have stray area below $0.06$, hence connected regions (Proposition~\ref{prop:penstray}, Corollary~\ref{cor:penconn}) & computer-assisted; uses Lemma~\ref{lem:K}\\\addlinespace[3pt]
 Area window, layouts and the H family at unequal areas (Lemma~\ref{lem:window}, Propositions~\ref{prop:penlayout} and \ref{prop:penH}) & computer-assisted\\\addlinespace[3pt]
 End regions of an H lie in a hypercycle lens (Lemma~\ref{lem:hcap}) & proven\\\addlinespace[3pt]
-\textbf{Theorem~\ref{thm:D}}: the H is the unique minimizer (Problem~\ref{prob}) & computer-assisted; assumes (C4) for sets of finite perimeter\\
+\textbf{Theorem~\ref{thm:D}}: the H is the unique minimizer (Problem~\ref{prob}) & computer-assisted\\
 \bottomrule
 \end{tabular}
 \caption{Status of each result.}\label{tab:status}
@@ -103,7 +103,7 @@ We use the following from the literature and do not reprove them.
 \item\label{C1} \emph{Existence and regularity} (Morgan \cite{Morgan94}; see \cite[\S1]{CR}). A minimizer exists. Its walls are finitely many circular arcs or segments; inside $\D$ they meet only in threes, at $120^\circ$; a wall meets the circle only at an endpoint, at $90^\circ$. Each region has finitely many components.
 \item\label{C2} \emph{Stationarity} \cite[Prop.~1.2]{CR}. There are pressures $p_1,\dots,p_4$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
 \item\label{C3} \emph{Relative isoperimetric profile of the disk} (classical). The least relative perimeter of a set of area $a$ in $\D$ is $I(a)$, attained by an arc meeting the circle orthogonally. $I$ is explicit, concave on $[0,\pi]$, and $I(0)=0$; hence $I$ is subadditive and $I(a)/a$ is decreasing. Also $I(\pi/2)=2$ (a diameter).
-\item\label{C4} \emph{Circular symmetrization} (P\'olya--Szeg\H{o} \cite{PolyaSzego}). Replacing $F\cap\{|z|=r\}$ by an arc of the same length centered on the positive real axis, for every $r$, preserves area and does not increase perimeter in $\mathbb{R}^2$.
+\item\label{C4} \emph{Circular symmetrization} (P\'olya \cite{PolyaSzego}; for sets of finite perimeter, \cite[Theorem~1.1 with $n=2$]{CPS}, see also \cite[Theorem~1.3 with $k=2$]{Perugini}). Let $F\subset\mathbb{R}^2$ have finite perimeter and finite area. Replacing $F\cap\{|z|=r\}$ by an open arc of the same length centered on the positive real axis, for every $r$, preserves area, and the resulting set $F^\circ$ has finite perimeter with $P(F^\circ;\{r_1<|z|<r_2\})\le P(F;\{r_1<|z|<r_2\})$ for all $0\le r_1<r_2\le\infty$. Since the perimeter measure does not charge the origin, $P(F^\circ)\le P(F)$.
 \end{enumerate}
 
 We call a partition \emph{stationary} if it has the regularity of (\ref{C1}) and satisfies (\ref{C2}). Two consequences of (\ref{C1}) are used throughout: a minimizer has no wall with the same region on both sides, so distinct components of one region have disjoint closures, and the perimeter of a region is the sum over its components.
@@ -318,7 +318,7 @@ For $F\subset\overline{\D}$ the perimeter in the plane is $P(F;\D)+\theta$. Circ
 \end{proof}
 
 \begin{remark}
-We use (\ref{C4}) for sets of finite perimeter in the plane, as stated in the standard references. We have not checked a reference that states the relative-perimeter version, which is why we derive the bound from the plane version above. Lemma~\ref{lem:K} is proven assuming (\ref{C4}) in that form.
+The form of (\ref{C4}) used here is \cite[Theorem~1.1]{CPS} for $n=2$, where spherical symmetrisation of a set in $\mathbb{R}^2$ is circular symmetrization; that theorem bounds the perimeter in $\Phi(B\times S^1)=\{z:|z|\in B\}$ for every Borel $B\subset(0,\infty)$, and \cite[Theorem~1.3]{Perugini} gives a second proof. With $B=(0,1)$ it gives directly $P(F^\circ;\D)\le P(F;\D)$; the argument above via the plane perimeter gives the same.
 \end{remark}
 
 For four equal areas, $\tfrac12\min\{\sum_iK(\theta_i,\pi/4):\sum\theta_i=2\pi\}=3.65136\ldots$ (at $\theta_i=\pi/2$), compared with $\tfrac12\cdot4I(\pi/4)=3.5003$ from the plain profile; the slack below $2\Lstar$ in $2L$ drops from $0.89$ to $0.59$.
@@ -365,8 +365,8 @@ For a partition $E$ of $\D$ into four regions of any areas $a_1,\dots,a_4$ (so $
 $\Delta$ is the total area that has to move to make the areas equal; $|a_i-\pi/4|\le\Delta$ for every $i$.
 \end{definition}
 
-\begin{theorem}[computer-assisted; assumes (\ref{C4}) for sets of finite perimeter, through Lemma~\ref{lem:K}]\label{thm:D}
-Every minimizer of $F$ is $H_{\sstar}$ up to rotation and reflection. Consequently the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition $H_{\sstar}$, unique up to rotation and reflection, with wall length $\Lstar$. This settles Problem~\ref{prob}, given (\ref{C4}) for sets of finite perimeter.
+\begin{theorem}[computer-assisted]\label{thm:D}
+Every minimizer of $F$ is $H_{\sstar}$ up to rotation and reflection. Consequently the least-perimeter partition of $\D$ into four regions of area $\pi/4$ is the H partition $H_{\sstar}$, unique up to rotation and reflection, with wall length $\Lstar$. This settles Problem~\ref{prob}.
 \end{theorem}
 
 The proof occupies the rest of this section. Its steps mirror Sections~\ref{sec:A}--\ref{sec:C}, now at unequal areas: a stray bound (Proposition~\ref{prop:penstray}), a merge (Lemma~\ref{lem:merge}), an area window (Lemma~\ref{lem:window}), the layouts (Proposition~\ref{prop:penlayout}) and the H family (Proposition~\ref{prop:penH}).
@@ -584,6 +584,12 @@ E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with 
 
 \bibitem{PolyaSzego}
 G.~P\'olya and G.~Szeg\H{o}, \emph{Isoperimetric inequalities in mathematical physics}, Annals of Mathematics Studies, no.~27, Princeton University Press, 1951.
+
+\bibitem{CPS}
+F.~Cagnetti, M.~Perugini and D.~St\"oger, Rigidity for perimeter inequality under spherical symmetrisation, \emph{Calc. Var. Partial Differential Equations} \textbf{59} (2020), no.~4, Paper No.~139. arXiv:1908.04865.
+
+\bibitem{Perugini}
+M.~Perugini, Perimeter inequality under circular and Steiner symmetrisation: geometric characterisation of extremals, preprint (2023), arXiv:2311.17818.
 
 \end{thebibliography}
 
