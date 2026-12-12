@@ -13,6 +13,7 @@ Written by Claude for the next session or agent picking up this project. Read `R
 - Computer checks must use rigorous interval or ball arithmetic (python-flint / mpmath intervals), never plain floating point, and every check ships with its log and rerun command.
 - Credit prior work (see README Credits). The four-region square result was proved first by aishvar; ours is a second proof.
 - Lean files must build with no `sorry`. Any axiom must be a published theorem, cited exactly, and listed in the Lean README.
+- Never upload external materials to GitHub (Ryan, 2026-12-12): no scans, other people's papers, book pages or figures, and nothing copied from them. Cite them and paraphrase in our own words instead; keep any copies in the private project folder only.
 
 ## Status by problem
 
