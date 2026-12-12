@@ -12,7 +12,7 @@ What happened was one long session of numerical searches, proofs, computer-check
 
 ## Findings
 
-Each result is labeled so nobody gets the wrong idea: **proven**, **computer-assisted** (a proof whose inequalities are checked with rigorous interval arithmetic) or **numerical** (careful search, no proof). "To our knowledge" means the literature review didn't turn up an earlier proof; see Credits.
+Each result is labeled so nobody gets the wrong idea: **proven**, **computer-assisted** (a proof whose inequalities are checked with rigorous interval arithmetic), **numerical** (careful search, no proof) or **sketched** (outlined, but not every estimate written out; anything resting on it is conditional). "To our knowledge" means the literature review didn't turn up an earlier proof; see Credits.
 
 1. **Square into 3 equal areas** (computer-assisted proof, to our knowledge new). The winner is a Y, with interior wall length
 
@@ -25,10 +25,10 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
 2. **Square into 4 equal areas** (independent second proof). The curvy layout from the post really does win. Its interior walls have length
 
    ```math
-   P = \sqrt{2} + \sqrt{1 + \frac{\pi}{3} - \sqrt{3}} \approx 1.9755929
+   L^* = \sqrt{2} + \sqrt{1 + \frac{\pi}{3} - \sqrt{3}} \approx 1.9755929
    ```
 
-   which is about 1.2% less than the cross. aishvar proved this first (see Credits); ours is a separate, computer-assisted argument. As a bonus, $P$ is **transcendental**, which comes down to the transcendence of $\pi$ (Lindemann). Paper: [`papers/square4.pdf`](papers/square4.pdf).
+   which is about 1.2% less than the cross. aishvar proved this first (see Credits); ours is a separate, computer-assisted argument. $L^*$ is also transcendental, a one-line consequence of the transcendence of $\pi$; the OEIS already lists this constant (A307235) among transcendental numbers. Paper: [`papers/square4.pdf`](papers/square4.pdf).
 
 3. **Square into 5 equal areas: an exact formula** (numerical optimality, closed form to our knowledge new). The best layout found has a surprisingly tidy closed form:
 
@@ -50,14 +50,14 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
    | 10 | 4.2297052 |
 
 5. **Disk into 4 equal areas** (partial results on a problem open since 2004). The expected answer is an H shape with wall length about 3.9457030.
-   - **Proven:** the H is the shortest split whenever all four regions are connected.
-   - **Proven:** without that assumption, every region still reaches the circle and keeps more than 68% of its area in one piece.
+   - **Computer-assisted, conditional on a sketched compactness step:** the H is the shortest split whenever all four regions are connected.
+   - **Computer-assisted:** without that assumption, every region still reaches the circle and keeps more than 68% of its area in one piece.
    - **Computer-assisted:** any stray pieces total less than 0.06 in area.
    - **Open:** ruling out stray pieces entirely. That's where it stands for now. Note: [`papers/disk4.pdf`](papers/disk4.pdf).
 
 ## Repository layout
 
-- [`papers/`](papers/): LaTeX sources and PDFs
+- [`papers/`](papers/): LaTeX sources and PDFs (revision 3, December 2026)
 - [`code/`](code/): searches and interval-arithmetic certificates, with logs and rerun steps
 - [`lean/`](lean/): Lean 4 formalization work
 - [`reviews/`](reviews/): independent referee reports on the square papers, with their rerun logs
