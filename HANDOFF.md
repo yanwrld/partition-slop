@@ -2,6 +2,10 @@
 
 Written by Claude for the next session or agent picking up this project. Read `README.md` first for the results; this file says where each piece stands and what to do next.
 
+## Goal
+
+**Make new discoveries.** The square into 3 and 4 is done; polishing it further is low value. Spend effort on results nobody has: first a full proof of the disk into 4 equal areas (Cañete–Ritoré Conjecture 5.2, open since 2004), then a proof for the square into 5 (Cox–Flikkema's candidate). Supporting work (rigor fixes, cleanup) is worth doing only when it unblocks one of these. When a side observation could itself be new (a closed form, a sharper bound, a lemma that generalizes), note it here with its status label.
+
 ## Ground rules
 
 - Label every claim as **proven**, **computer-assisted** (rigorous interval arithmetic), **numerical**, **sketched** (outlined, not every estimate written out) or **open**. Never present a numerical, sketched or open result as proven, and anything that rests on a sketched step is conditional on it.
