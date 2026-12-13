@@ -160,3 +160,9 @@ import Sq3Proof
 #print axioms Sq3Proof.step3_K1
 #print axioms Sq3Proof.step3_K1_pi16
 #print axioms Sq3Proof.pi16_gt
+#print axioms Sq3Proof.crossing_measure
+#print axioms Sq3Proof.crossing_measure_real
+#print axioms Sq3Proof.length_ge_two_projections
+#print axioms Sq3Proof.two_direction_crossing
+#print axioms Sq3Proof.sigma_sum_le
+#print axioms Sq3Proof.two_direction_length_ge_one

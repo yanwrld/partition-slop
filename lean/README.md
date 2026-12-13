@@ -67,7 +67,7 @@ Figalli–Maggi–Pratelli equality case) are not formalized here.
 
 Numbers refer to `papers/disk4.pdf` (revision 4). Build with `lake build DiskProof`, then
 `lake env lean DiskAxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 159 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
+each of the 165 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
 
 ## What is proved
 
@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 159 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 165 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -148,6 +148,8 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 
 | LemmaHArith | `full_lines_bound`, `two_direction_bound`, `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 10.2 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
 | LemmaHArith | `eArc_lipschitz2`, `alpha_Y_one_side_K1`, `alpha_Y_all_one_side_K1`, `step3_K1` | Theorem 9.1's easy cases and Section 10 Step 3 with penalty K = 1 |
+
+| GeomProj | `crossing_measure`, `length_ge_two_projections`, `two_direction_crossing`, `two_direction_length_ge_one` | the geometric core of the elementary Lemma 10.2 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 |
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
 

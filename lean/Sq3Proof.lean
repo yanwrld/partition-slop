@@ -12,3 +12,4 @@ import Sq3Proof.Final
 import Sq3Proof.LemmaGEq
 import Sq3Proof.GeomPilot
 import Sq3Proof.LemmaHArith
+import Sq3Proof.GeomProj
