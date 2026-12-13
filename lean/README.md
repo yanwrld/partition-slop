@@ -47,7 +47,6 @@ Result of `lake build`: success, no `sorry`, no `axiom` declarations, no `native
 - Existence and regularity (Section 7: Maggi; Cicalese–Leonardi–Maggi) and the flat-torus
   isoperimetric profile (Howards–Hutchings–Morgan) behind Lemma 8.2.
 - The ball-arithmetic checks: Theorem 8.1, cases (1)-(5) (23,549 boxes, `alpha_cases.py`), is the only one the proof needs; the alternative Dido-route checks (Lemma 6.4: 393,175 boxes plus 35,544 Hessian sub-squares; case (6): 713,621 boxes) are not needed. None is formalized: they use arcsin and square roots, and `native_decide` would add trust in the compiler, so it is not used.
-  plus 35,544 Hessian sub-squares, with arcsin and square roots. `native_decide` would add trust in the compiler, so it is not used.
 
 So these files do not prove Theorems 2.1 or 1.1 by themselves.
 
