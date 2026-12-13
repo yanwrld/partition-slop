@@ -116,11 +116,11 @@ This covers the arithmetic layers only: the geometry and the two computer checks
 | EasyCases | `one_arc_table`, `island_gt`, `cross_walls_gt`, `Y_one_side`, `Y_all_one_side` | Lemmas E, F and Proposition 6.1: every non-main layout has L > L₃ (L ≥ 1.7236 for a Y with two ends on one side) |
 | EasyCases | `count_layouts` | Proposition 5.1 with the Euler-formula relations as hypotheses: (n_J, t, n_×) = (0,0,2) or (1,1,0) |
 | EasyCases | `large_b` | Lemma G, large b: |b| > 1.1 ⇒ 2√(π|b|/2) − y > 1.6289 > L₃ |
-| EasyCases | `area_range`, `island_alpha`, `eArc_bound`, `cross_walls_alpha`, `sqrt2pi_lipschitz`, `eArc_lipschitz`, `alpha_Y_one_side`, `alpha_Y_all_one_side` | Theorem 10.1 outside the main case: L > L₃ − 1.4 Σ|δᵢ| |
-| Stray | `Iw_sum_ge`, `Iw_ratio`, `Gam_ge`, `region_perimeter_bound` | Section 11 Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1) |
+| EasyCases | `area_range`, `island_alpha`, `eArc_bound`, `cross_walls_alpha`, `sqrt2pi_lipschitz`, `eArc_lipschitz`, `alpha_Y_one_side`, `alpha_Y_all_one_side` | Theorem 9.1 outside the main case: L > L₃ − 1.4 Σ|δᵢ| |
+| Stray | `Iw_sum_ge`, `Iw_ratio`, `Gam_ge`, `region_perimeter_bound` | Section 10 Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1) |
 | Stray | `stray_budget_conn`, `stray_area_small_conn`, `stray_area_small_regions` | (2L₃ − 3)/c < 0.0919, so the stray area is below 0.0919 |
 | Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
-| Stray | `budget_lt_threshold`, `sqrt_gain_pos`, `merging_contradiction_conn`, `prop_conn_arith` | Step 3: ½√(πb) > 2.8b for 0 < b ≤ 0.0919, and the contradiction proving Proposition 11.1 |
+| Stray | `budget_lt_threshold`, `sqrt_gain_pos`, `merging_contradiction_conn`, `prop_conn_arith` | Step 3: ½√(πb) > 2.8b for 0 < b ≤ 0.0919, and the contradiction proving Proposition 10.1 |
 | Identity | `Fmin_closed_form`, `Fmin_half`, `two_Fmin_half_add` | F_min(c) = ½(arcsin c + c√(1−c²)), and 2F_min(1/2) + 2/3 = L₃ |
 | Identity | `sideF_arcsin`, `sideF_strict_min` | Proposition 12.1(1): the side bracket has its strict minimum F_min(c) at sin θ = c, on all of (0, π/2] |
 | Identity | `identity_algebra`, `Fmin_strictConcaveOn`, `Theta_pos`, `Theta_eq_zero_iff` | Proposition 12.1(2): the identity, and Θ(x) ≥ 0 with equality only at x = 1/2 |
@@ -130,12 +130,12 @@ This covers the arithmetic layers only: the geometry and the two computer checks
 - `count_layouts`: the counting relations from Euler's formula and the Jordan curve theorem. It also takes "with no junction every wall is a cross-wall" (n_× = 2 + t when n_J = 0), which the paper uses implicitly.
 - `dido_alg`, `dido_arc`: the isoperimetric inequality (Lemma 4.1).
 - EasyCases layout theorems: the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ).
-- Stray: Lemma H (the torus isoperimetric profile of Howards–Hutchings–Morgan), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 10.1 (computer-assisted) in its main case.
+- Stray: Lemma H (the torus isoperimetric profile of Howards–Hutchings–Morgan), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 9.1 (computer-assisted) in its main case.
 
 ## Not formalized
 
-- Lemma G (Φ ≥ L₃): the branch and bound away from v* and the Hessian bound on N. `Phi` is not proved smooth or convex; the critical-point statements are the paper's derivative arithmetic.
-- The main case of Theorem 10.1 (five-variable branch and bound).
+- Lemma 7.1 (Lemma G, Φ ≥ L₃): the branch and bound away from v* and the Hessian bound on N. `Phi` is not proved smooth or convex; the critical-point statements are the paper's derivative arithmetic.
+- The main case of Theorem 9.1 (five-variable branch and bound).
 - The isoperimetric and Dido inequalities for curves, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the torus profile behind Lemma H.
 - The remark F(0.98, 1.5) < F_min(0.98) after Proposition 12.1 (true numerically, margin ≈ 0.018).
 
