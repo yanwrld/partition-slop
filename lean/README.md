@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 193 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 201 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -156,6 +156,7 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 | Dido | `isoperimetric_energy_eq`, `isoperimetric_const_speed_eq`, `isoperimetric_pw`, `concat_isoperimetric`, `chord_le_length`, `dido` | **Equality case** of the isoperimetric inequality (a constant-speed C¹ closed curve with 4πA = ℓ² is a circle traversed once: Lemma 4.1 with equality), the inequality for piecewise-C¹ curves with an explicit defect term, and **Dido's inequality** (Lemma 4.2) ℓ ≥ φ(c, \|A\|) for C¹ constant-speed arcs, A the area enclosed with the chord; equality clause in `DidoEq` |
 | Reflect | `reflect_half`, `reflect_half_signed`, `reflect_half_chord`, `reflect_corner` | Reflection (Lemma 4.3) for one C¹ constant-speed arc: ends on a line ⇒ 2π\|A\| ≤ ℓ²; arc from one axis to the other, meeting the second at a right angle ⇒ π\|A\| ≤ ℓ². Weaker than the paper: one arc, not a union of regions; the corner case needs the right angle |
 | DidoEq | `dido_eq`, `reflect_half_eq`, `concat_defect`, `const_dist` | **Equality clause of Dido's inequality** (Lemma 4.2): a C¹ constant-speed arc with positive chord and area attaining ℓ = φ is a circular arc; likewise for equality in the half-plane reflection bound |
+| MainGeom | `unfold_dido`, `wall_left`, `wall_bottom`, `wall_right`, `main_geom_Phi`, `main_geom_Lstar`, `main_geom_alpha`, `layout_of_geom` | **Section 7 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides, unfolding by reflection and `dido` give length ≥ Φ(x,y,b), hence ≥ L₃ (Lemma 7.1). So the `hL` field of the main-case layout is derived, not assumed. Remaining hypotheses: the area link (eq:areas) between the regions' areas and the signed areas, the right angle at each end, and the wall/region incidence of the layout |
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
 

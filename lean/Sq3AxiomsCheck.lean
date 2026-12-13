@@ -194,3 +194,11 @@ import Sq3Proof
 #print axioms Sq3Proof.dido_eq
 #print axioms Sq3Proof.reflect_half_eq_signed
 #print axioms Sq3Proof.reflect_half_eq
+#print axioms Sq3Proof.signedArea_unfoldC
+#print axioms Sq3Proof.unfold_dido
+#print axioms Sq3Proof.wall_left
+#print axioms Sq3Proof.wall_bottom
+#print axioms Sq3Proof.wall_right
+#print axioms Sq3Proof.main_geom_alpha
+#print axioms Sq3Proof.main_geom_Phi
+#print axioms Sq3Proof.main_geom_Lstar

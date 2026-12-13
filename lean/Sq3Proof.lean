@@ -18,3 +18,4 @@ import Sq3Proof.IsoperimetricGeneral
 import Sq3Proof.Dido
 import Sq3Proof.Reflect
 import Sq3Proof.DidoEq
+import Sq3Proof.MainGeom
