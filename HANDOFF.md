@@ -84,3 +84,8 @@ Everything below is committed on branch `claude/sharp-ritchie-tvz24r`.
 - **Added to the paper:** H geometry (gamma(s), why every tree is e^{ia}M_b(H_s), Green's-theorem area and length formulas), explicit I, Lemma K details (psi well defined, K(theta,0)=theta, complement symmetry, AFP and Banchoff–Pohl citations), Euler count in Step 1, Step 3 bound up to |b|=1, Thm C small-t bound now via I (17.27 > 12.53 used), Section 7 dependencies stated correctly; removed the unused T≲0.23 remark and uncited numerical asides.
 - Remaining small items are listed under next step 1.
 
+
+## Session log, 2026-12-13 (wrap-up)
+- **Square into 3:** computer-free proof (pressure duality); papers condensed (`square3` 11 pp). Lean `theorem_1_1_walls`: all length bounds derived from chains of C¹ arcs; remaining hypotheses are existence/regularity, the layout classification with the area equations, and connectedness bookkeeping (Jordan, Euler, GMT not in Mathlib). Literature: Cox–Flikkema (2010) call the square cases conjectures; OEIS A307234 a claim; Tomonaga (1974, Zbl 0277.50002) unseen.
+- **Disk into 4:** second independent referee with full code rerun (no fatal error; fixes in). Literature: no earlier proof; OEIS A307238 a claim; Cañete thesis §7.6 (pp. 159–160) read: connected, symmetric competitor, case check asserted. Lean now proves s*, L* and S1–S6, M, L1–L8 (`lean/DiskProof/Explicit.lean`, `Const.lean`); (W) and (H1)–(H3) still Python only. Hand proof of the 702-box H-family search: partial (`code/disk4/tricks/HFAMILY_HAND.md`; moment constants numerical, localisation open).
+- **Next:** (W) and (H1)–(H3) in Lean; the H-family localisation; a human referee; Tomonaga's booklet.
