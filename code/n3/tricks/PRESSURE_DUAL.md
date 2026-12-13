@@ -1,8 +1,9 @@
 # A computer-free route to Lemma 7.1 and Theorem 9.1 (square into 3): pressure duality
 
-Status: the reduction below is **sketched** (argued here, not refereed). The two one-variable
-inequalities it ends with are **numerical** (`pressure_dual.py`, log `pressure_dual.log`).
-If both are made rigorous, the three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes) are no longer needed.
+Status: **sketched hand proof** (argued here, not refereed; Lean formalization in progress as
+`lean/Sq3Proof/Bracket.lean` and `Pressure.lean`). Section 5 proves the two one-variable inequalities by hand;
+`pressure_dual.py` (log `pressure_dual.log`) is a numerical cross-check only.
+If it holds up, the three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes) are no longer needed.
 
 Notation as in `papers/square3.tex`, Section 7: a_l = 1/3 − xy − b, a_r = 1/3 − (1−x)y + b,
 Φ(x,y,b) = φ(x,|a_l|/2) + φ(1−x,|a_r|/2) + φ(y,|b|/2), and F_min(t) = ∫₀ᵗ √(1−s²) ds = ½(arcsin t + t√(1−t²)).
@@ -52,8 +53,23 @@ the cut y ≤ Y₀ and the failure case still give L > L₃). Since pᵢ ≤ 2,
 (check the four sign cases). So the main case of Theorem 9.1 holds with K = 1.4 and in fact with any K ≥ 1, for all δ,
 with no five-variable search. The easy cases of Theorem 9.1 are unchanged.
 
+## 5. Hand proof of (I₀) and (I₁), and of the bound for every y at once
+Two facts about F_min suffice: (a) concavity with F_min(0) = 0 gives the chord bound F_min(t) ≥ 2t·F_min(1/2) for
+0 ≤ t ≤ 1/2; (b) √(1−r²) ≥ 1 − r² gives F_min(s) ≥ s − s³/3 for 0 ≤ s ≤ 1. Put u = 1 − x ∈ [1/2, 1), so
+p₁x = 2u(1−u) ≤ 1/2, p₂u = 1/2, q = (2u−1)(2u+1)/(2u) ≤ 3/2 and qy ≤ 0.94. Then F_min(p₁x)/p₁ ≥ 2(1−u)F_min(1/2) by (a),
+F_min(p₂u)/p₂ = 2u·F_min(1/2), and F_min(qy)/q ≥ y − q²y³/3 by (b). With 2F_min(1/2) + 2/3 = L₃,
+1/2 − 2u(1−u) = (2u−1)²/2 and 2u + 1/(2u) − 2 = (2u−1)²/u, everything collapses to
+
+  G(x,y) − L₃ ≥ (1−2x)² · [ 1/(6u) + y/2 − (2u+1)²y³/(12u²) ].
+
+The bracket times 12u² is 2u + 6u²y − (2u+1)²y³, increasing in u for y ≤ 0.79 (its coefficients 6y − 4y³ and
+2 − 4y³ are positive), and at u = 1/2 it is 1 + 1.5y − 4y³ > 0 for y ≤ 0.82. So **G ≥ L₃ for all y ≤ L₃ − 1, with
+equality only at x = 1/2**: no concavity-in-y step and no computer. Long-wall cases: arcsin(p₁x) ≤ π/6 gives
+L ≥ 5π/12 + 1/2 = 1.809; the right wall gives ≥ 5π/6; the stem gives L ≥ 1 + π/3. All exceed L₃.
+
 ## What is left to make this a proof
-1. Rigorous proofs of (I₀), (I₁): one-variable, elementary (arcsin and square roots), double root at x = 1/2.
-   A derivative-sign argument should do; this is also the route to Lean.
-2. The failure-case bound: one-variable, large margin (2.289 vs 1.623).
-3. The bracket lemma on [π/2, π − arcsin c'] and the edge x → 0 (chord 0: φ(0,A) = 2√(πA)).
+1. ~~(I₀), (I₁)~~: done by hand in Section 5.
+2. ~~Long-wall bounds~~: done in Section 5.
+3. The bracket lemma on [π/2, π − arcsin c'] (Lean in progress). The junction is interior, so 0 < x, y < 1 and no chord is 0.
+4. The equality case at x = 1/2 needs the bracket minimum to be strict (Prop. 12.1(1) already gives this on (0, π/2]).
+5. An independent check of this note, then a revision of `papers/square3.tex` (Lemma 7.1, Theorem 9.1, Appendix).
