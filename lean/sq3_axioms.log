@@ -168,3 +168,7 @@
 'Sq3Proof.isoperimetric_const_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.isoperimetric_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.isoperimetric_const_speed_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_general_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.eVariationOn_eq_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_general_eVariationOn' depends on axioms: [propext, Classical.choice, Quot.sound]

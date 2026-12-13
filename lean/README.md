@@ -67,7 +67,7 @@ Figalli–Maggi–Pratelli equality case) are not formalized here.
 
 Numbers refer to `papers/disk4.pdf` (revision 4). Build with `lake build DiskProof`, then
 `lake env lean DiskAxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 170 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
+each of the 45 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
 
 ## What is proved
 
@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 170 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 174 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -152,6 +152,7 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 | GeomProj | `crossing_measure`, `length_ge_two_projections`, `two_direction_crossing`, `two_direction_length_ge_one` | the geometric core of the elementary Lemma 10.2 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 |
 
 | Isoperimetric | `wirtinger`, `isoperimetric_energy`, `isoperimetric_const_speed`, `isoperimetric_const_speed_abs` | Wirtinger's inequality, and **the isoperimetric inequality** 4π\|A\| ≤ ℓ² for C¹ closed curves of constant speed (Hurwitz's Fourier proof); Lemma 4.1 for C¹ curves, without the equality case |
+| IsoperimetricGeneral | `isoperimetric_general`, `isoperimetric_general_abs`, `eVariationOn_eq_integral`, `isoperimetric_general_eVariationOn` | The isoperimetric inequality 4π\|A\| ≤ ℓ² for C¹ closed curves with nonvanishing speed (reparametrised by arc length), and length = `eVariationOn` for C¹ curves, so ℓ is the curve's variation; Lemma 4.1 for C¹ regular curves, without the equality case |
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
 

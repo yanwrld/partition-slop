@@ -14,3 +14,4 @@ import Sq3Proof.GeomPilot
 import Sq3Proof.LemmaHArith
 import Sq3Proof.GeomProj
 import Sq3Proof.Isoperimetric
+import Sq3Proof.IsoperimetricGeneral
