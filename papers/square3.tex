@@ -29,43 +29,37 @@
 \title[Three equal areas in a square]{The least-perimeter partition of the square\\ into three equal areas}
 \author{Ryan Liu}
 \author{Claude}
-\date{December 13, 2026 (revision 4)}
+\date{December 13, 2026 (short version of revision 4)}
 \subjclass[2020]{49Q10 (primary); 52A40, 65G30}
-\keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, pressure duality}
 
 \begin{document}
 
 \begin{abstract}
-We prove that among all partitions of the unit square into three sets of finite perimeter, each of area $1/3$, the least total length of the interfaces inside the square is
-\[
-\Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814415718486\ldots,
-\]
-and that it is attained only by a ``Y'' configuration (a vertical segment from the bottom side to a triple junction, and two unit-radius circular arcs to the left and right sides) and its images under the rotations of the square. This configuration was previously known as the best candidate; to our knowledge this is the first complete proof that it is optimal. The argument uses only the isoperimetric inequality, reflections, projection arguments, Euler's formula, and standard existence and regularity theory for minimal clusters, together with a short pressure-duality estimate in three real variables that is proved by hand and needs no computer. Connectedness of the regions of a minimizer is proved, not assumed. The pressure-duality estimate and its arithmetic are also checked in the Lean proof assistant; the paper has not yet been refereed independently. We also explain why the Y wins: an exact identity shows that a single common pressure for the two bottom regions cannot work, and that two different pressures do.
+Among all partitions of the unit square into three sets of finite perimeter of area $1/3$ each, the least total length of the interfaces inside the square is $\Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814\ldots$, attained only by a ``Y'' (a vertical segment from the bottom side to a triple junction and two unit-radius arcs to the left and right sides) and its rotations. This was the known best candidate; to our knowledge this is the first complete proof. We use the isoperimetric inequality, reflections, Euler's formula, regularity theory for minimal clusters, and a short pressure-duality estimate in three real variables proved by hand and checked in Lean; the paper has not been refereed by a human.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Let $Q=[0,1]^2$ and $\intQ=(0,1)^2$. A \emph{split} of $Q$ is a triple $E=(E_1,E_2,E_3)$ of disjoint sets of finite perimeter with $|E_i|=1/3$ and $E_1\cup E_2\cup E_3=Q$ up to a null set. Its \emph{wall length} is
-\[
-L(E)=\tfrac12\sum_{i=1}^3 P(E_i;\intQ),
-\]
-the length of the interfaces inside the open square; the boundary of $Q$ is free.
+Let $Q=[0,1]^2$, $\intQ=(0,1)^2$. A \emph{split} of $Q$ is a triple $E=(E_1,E_2,E_3)$ of disjoint sets of finite perimeter with $|E_i|=1/3$ and $\bigcup E_i=Q$ up to a null set. Its \emph{wall length} is $L(E)=\tfrac12\sum_iP(E_i;\intQ)$, the length of the interfaces inside the open square; $\partial Q$ is free.
 
 \begin{theorem}[Main theorem]\label{thm:main}
-For every split $E$ of $Q$ into three sets of finite perimeter of area $1/3$ each,
-\[
-L(E)\ \ge\ \Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814415718486\ldots,
-\]
-with equality if and only if $E$ is, up to null sets, the Y configuration of Figure~\ref{fig:Y} or its image under a rotation of $Q$ by $90^\circ$, $180^\circ$ or $270^\circ$.
+For every split $E$ of $Q$, $L(E)\ge\Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}$, with equality if and only if $E$ is, up to null sets, the Y of Section~\ref{sec:Y} or its image under a rotation of $Q$ by $90^\circ$, $180^\circ$ or $270^\circ$.
 \end{theorem}
 
-The proof needs no computer. The key estimates, Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha}, are proved by hand by splitting the lower bound with two different pressures (Section~\ref{sec:main}); their arithmetic is also checked in Lean (Section~\ref{sec:status}). Everything else is proved by hand or cited.
+\subsection*{Prior work}
+Cox and Flikkema \cite{CoxFlikkema} studied equal-area partitions of the square numerically and, to our knowledge, present the square cases as conjectures. The configuration is attributed to Tomonaga \cite{Tomonaga} there (we could not consult it), and we understand that OEIS A307234 \cite{OEIS} lists the constant, citing Morgan \cite{Morgan94} (we could not check this). For three regions in a \emph{disk}, Ca\~nete and Ritor\'e \cite{CR} proved, as we understand it, that the minimizer is a standard graph; to our knowledge their argument is specific to the disk. In the plane the triple bubble was proved optimal by Wichiramala \cite{Wich}. We found no complete proof for the square with three regions, but cannot rule out one in print that we missed. Companion papers treat four equal areas in the square \cite{Four} and the disk \cite{Disk}; the four-region square was also treated in an AI-assisted note \cite{FourRegion}, from which we borrow the plan for connectedness and the idea of reflecting at the corners.
+
+\subsection*{Outline}
+For tidy splits Euler's formula leaves two layouts (Sections~\ref{sec:count}--\ref{sec:ruleout}); reflection excludes all but the Y with ends on three sides, for which unfolding and Dido's inequality give a three-variable bound proved by pressure duality (Lemma~\ref{lem:G}). Regularity, with corner reflection (Section~\ref{sec:existence}), reduces to tidy splits up to connectedness, handled by absorbing small stray pieces (Sections~\ref{sec:unequal}--\ref{sec:conn}).
+
+\section{The Y configuration}\label{sec:Y}
+Let $J=(\tfrac12,\ystar)$, $\ystar=\frac23-\frac\pi6+\frac{\sqrt3}4=0.57608059\ldots$. The Y consists of the segment from $J$ to $(\tfrac12,0)$, the arc of radius $1$ centered at $(0,\ystar-\tfrac{\sqrt3}2)$ from $J$ to the left side, and its mirror image in $x=\tfrac12$. The walls meet at $J$ at angles of $120^\circ$ and $\partial Q$ at right angles. Each arc turns through $30^\circ$, so has length $\pi/6$, and $L=\ystar+\pi/3=\Lstar$. The bottom-left region has area $\int_0^{1/2}(\ystar-\tfrac{\sqrt3}2+\sqrt{1-x^2})\,dx=\frac{\ystar}2-\frac{\sqrt3}8+\frac\pi{12}$; setting it equal to $1/3$ gives $\ystar$, and by symmetry all areas are $1/3$.
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=5]
+\begin{tikzpicture}[scale=2.6]
   \def\ys{0.5760806}
   \draw[thick] (0,0) rectangle (1,1);
   \draw[very thick] (0.5,0) -- (0.5,\ys);
@@ -76,270 +70,94 @@ The proof needs no computer. The key estimates, Lemma~\ref{lem:G} and Theorem~\r
   \node at (0.24,0.3) {$R_1$};
   \node at (0.76,0.3) {$R_2$};
   \node at (0.5,0.84) {$R_3$};
-  \draw[dashed,gray] (0,0.7100552) -- (-0.04,0.7100552) node[left,black] {$\ystar-\tfrac{\sqrt3}{2}+1\approx0.7101$};
-  \draw[dashed,gray] (0,\ys) -- (-0.04,\ys) node[left,black] {$\ystar$};
-  \node[below] at (0.5,0) {$\tfrac12$};
+      \node[below] at (0.5,0) {$\tfrac12$};
   \node[below left] at (0,0) {$0$};
   \node[below] at (1,0) {$1$};
 \end{tikzpicture}
-\caption{The optimal Y. The stem is the segment from $(1/2,0)$ to $J=(1/2,\ystar)$; the two other walls are arcs of radius $1$. The walls meet at $120^\circ$ at $J$ and meet $\partial Q$ at right angles.}
+\caption{The optimal Y: a stem from $(\frac12,0)$ to $J=(\frac12,\ystar)$ and two unit arcs.}
 \label{fig:Y}
 \end{figure}
 
-\subsection*{Prior work}
-Partitions of the square into $N$ regions of equal area with least perimeter were studied numerically by Cox and Flikkema \cite{CoxFlikkema}, who list candidate minimizers; to our knowledge they present the square cases as conjectures. Their value for $N=3$ is $9.740$; it counts the boundary of the square and takes each region to have area $1$, so in our units it is $\sqrt3\,(4+\Lstar)=9.7398\ldots$, which agrees. The configuration is attributed to Tomonaga \cite{Tomonaga} in that literature; we were not able to consult Tomonaga's notes and do not know what they prove. We understand that the OEIS entry A307234 \cite{OEIS} lists the constant, citing Morgan \cite{Morgan94}; we have not been able to check this entry ourselves. For three regions of arbitrary prescribed areas in a \emph{disk}, Ca\~nete and Ritor\'e \cite{CR} proved that, as we understand their result, the least-perimeter partition is a standard graph: arcs of constant curvature (possibly segments) that meet at $120^\circ$ and meet the boundary orthogonally. This is the same local structure as the Y found here; to our knowledge their argument is specific to the disk and does not treat polygons. For three regions in the whole plane, the standard triple bubble was proved optimal by Wichiramala \cite{Wich}. We searched the arXiv and the literature available to us and found no complete proof for the square with three regions, so Theorem~\ref{thm:main} appears to be the first, but we cannot rule out an earlier proof in print that we did not find. Companion papers treat four equal areas in the square \cite{Four} and four equal areas in the disk \cite{Disk}.
-
-The case of four regions was recently treated in an AI-assisted research note by aishvar \cite{FourRegion}, by a calibration with constant vector fields. That calibration does not transfer directly to three regions (Section~\ref{sec:other}). Our argument is different, a reflection and Dido-inequality argument, but we borrow from \cite{FourRegion} the plan for proving connectedness and the idea of reflecting at the corners for regularity; we write the reflection and corner steps out in full (Sections~\ref{sec:refl} and following).
-
-\subsection*{Status of each claim}
-We use these four labels throughout the three companion papers (the disk note adds a fifth, \emph{sketched}, for an argument whose outline is given but not every estimate). \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted} means a proof in which finitely many inequalities are checked in rigorous ball arithmetic (Arb \cite{Arb} through python-flint, part of FLINT \cite{FLINT}). \emph{Numerical only} means floating-point evidence, not a proof. \emph{Open} means not proved. In this paper everything is proven, conditional on the cited results listed in Section~\ref{sec:status} (in particular \cite[Thm.~5.2]{CLM}, applied as explained in the Remark after Theorem~\ref{thm:CLM}); nothing is computer-assisted. Earlier revisions proved Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} by ball arithmetic; those checks are kept as numerical confirmation (Appendix~\ref{app:computer}). The new hand proof is checked in Lean, but has not yet been independently refereed by a human. Section~\ref{sec:other} is not needed for the proof; Proposition~\ref{prop:identity} there is proven, and the rest of that section is numerical only.
-
-\section{Overview of the proof}\label{sec:overview}
-
-The proof has two halves.
-
-\emph{First half: splits with tidy walls.} Suppose the three regions are connected and their walls form a finite graph of curves (class $\cA$, defined in Section~\ref{sec:tools}). Then:
-\begin{enumerate}
-\item \emph{Counting} (Section~\ref{sec:count}). Euler's formula leaves only two shapes: two walls that each cross the square, or a single triple junction with three walls running to $\partial Q$.
-\item \emph{Easy cases} (Section~\ref{sec:ruleout}). Reflecting a region across a side of the square and applying the isoperimetric inequality shows that two cross-walls cost at least $2$, and that a Y in which two ends lie on a common side costs at least $1.72$. Both exceed $\Lstar\approx1.623$.
-\item \emph{Main case} (Section~\ref{sec:main}). A Y in which no two ends lie on a common closed side, so that, after a rotation, the ends lie on the left, bottom and right sides. Reflect each wall across its own side. Each wall together with its mirror image is a curve with a known chord and a known enclosed area, so Dido's inequality bounds its length from below. The three areas are tied together by the two area constraints, and the result is a lower bound $L\ge\Phi(x,y,b)$ by an explicit function of three numbers: the junction $(x,y)$ and one area $b$. The inequality $\Phi\ge\Lstar$, with equality only at the Y, is proved by hand (Lemma~\ref{lem:G}). Subtract from each wall a pressure times its signed area. The area constraints make the sum of these terms linear in $y$; the two side pressures can be chosen freely (the stem pressure is then forced to be their difference, to cancel $b$), so each wall is then bounded below on its own, without regard to $b$. The right choice of the two bottom pressures, different from each other when the junction is off center, gives the bound.
-\end{enumerate}
-
-\emph{Second half: every split.} 
-\begin{enumerate}\setcounter{enumi}{3}
-\item \emph{Existence and regularity} (Section~\ref{sec:existence}). A minimizer exists by compactness. To apply the regularity theory of minimal clusters we need almost-minimality, which needs a way to correct areas by small local deformations inside the square (Lemma~\ref{lem:V}). Regularity then shows that a minimizer has finitely many smooth walls meeting at $120^\circ$, away from the corners.
-\item \emph{Connectedness} (Sections~\ref{sec:unequal} and~\ref{sec:conn}). If a split with $L\le\Lstar$ had a stray piece, the stray pieces would be small (an isoperimetric count), and absorbing each piece into a neighbor saves wall length of order $\sqrt{\text{area}}$, while the resulting slightly unequal areas cost at most linearly in the area (the same pressure estimate, Theorem~\ref{thm:alpha}). For small pieces the square root wins.
-\end{enumerate}
-Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} records which shortcuts we tried and why they fail, including an exact identity (Proposition~\ref{prop:identity}) that explains the shape of the Y. Section~\ref{sec:status} lists what is cited and what is checked in Lean, and Appendix~\ref{app:computer} remarks on the earlier ball-arithmetic checks. Figure~\ref{fig:roadmap} shows how the parts depend on each other.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[x=1cm,y=1cm,font=\small,
-  bx/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.8cm},
-  ca/.style={bx,fill=orange!15},
-  ar/.style={->,thick,>=stealth},
-  hp/.style={bx,dashed}]
-\node[bx] (tools) at (0,2.4) {Lemmas \ref{lem:A}--\ref{lem:bracket}\\ tools};
-\node[bx] (count) at (3,2.4) {Prop.~\ref{prop:count}\\ counting};
-\node[bx] (easy) at (6,3.1) {Prop.~\ref{prop:ruleout}\\ easy cases};
-\node[ca] (G) at (6,1.7) {Lemma~\ref{lem:G}$^\star$\\ main case};
-\node[bx] (classA) at (9.3,2.4) {Thm.~\ref{thm:classA}\\ tidy splits};
-\node[bx] (exist) at (3,-1.4) {Prop.~\ref{prop:regularity}\\ regularity};
-\node[ca] (alpha) at (3,0) {Thm.~\ref{thm:alpha}$^\star$\\ unequal areas};
-\node[bx] (conn) at (6,0) {Prop.~\ref{prop:conn}\\ connected};
-\node[hp] (H) at (6,-1.4) {Lemma~\ref{lem:H}\\ one cell};
-\node[bx,very thick] (main) at (9.3,0) {Thm.~\ref{thm:main}};
-\draw[ar] (tools) -- (count);
-\draw[ar] (count) -- (easy); \draw[ar] (count) -- (G);
-\draw[ar] (easy) -- (classA); \draw[ar] (G) -- (classA);
-\draw[ar] (classA) -- (main);
-\draw[ar] (count.south) -- (alpha.north);
-\draw[ar] (G) -- (alpha); \draw[ar] (easy.west) .. controls (4.4,3.1) and (4.4,1.0) .. (alpha.north east);
-\draw[ar] (alpha) -- (conn); \draw[ar] (H) -- (conn);
-\draw[ar] (conn) -- (main);
-\draw[ar] (exist.east) -- (main.south west);
-\end{tikzpicture}
-\caption{How the proof fits together. Shaded boxes marked $\star$ use pressure duality (checked in Lean); all boxes are proved by hand or cited, and none needs a computer. The dashed box (Lemma~\ref{lem:H}, which uses projection) is proved by hand and is not checked in Lean, apart from its arithmetic and projection core.}
-\label{fig:roadmap}
-\end{figure}
-
-\section{The Y configuration}\label{sec:Y}
-
-The Y has one junction $J=(1/2,\ystar)$ with
-\[
-\ystar=\frac23-\frac{\pi}{6}+\frac{\sqrt3}{4}=0.5760805929605871\ldots,
-\]
-a straight stem from $J$ to $(1/2,0)$, a left arc of radius $1$ centered at $(0,\ystar-\sqrt3/2)$ from $J$ to $(0,\ystar-\sqrt3/2+1)=(0,0.7100551891\ldots)$, and its mirror image in the line $x=1/2$. Each arc turns through $30^\circ$, so it has length $\pi/6$. The region $R_1$ is bottom left, $R_2$ bottom right and $R_3$ the top region, which contains both top corners.
-
-\emph{Angles.} At $J$ the radius to the left center is $(-1/2,-\sqrt3/2)$, so the left arc leaves $J$ in direction $150^\circ$; the right arc leaves at $30^\circ$ and the stem at $270^\circ$. At $x=0$ the radius of the left arc is vertical, so the arc meets the side at a right angle, and the stem meets the bottom at a right angle.
-
-\emph{Area.} $R_1$ is the set below the left arc for $0\le x\le1/2$:
-\[
-|R_1|=\int_0^{1/2}\Bigl(\ystar-\tfrac{\sqrt3}{2}+\sqrt{1-x^2}\Bigr)\,dx=\frac{\ystar}{2}-\frac{\sqrt3}{4}+\frac{\pi}{12}+\frac{\sqrt3}{8}.
-\]
-Setting this equal to $1/3$ gives the value of $\ystar$; the equation is linear in $\ystar$. By symmetry $|R_2|=1/3$, hence $|R_3|=1/3$.
-
-\emph{Length.} $L=\ystar+2\cdot\pi/6=\Lstar$. The curvatures $1,1,0$ correspond to pressures $p_1=p_2=p_3+1$: the two bottom regions push into the top one, and push equally on each other.
-
 \section{Tools}\label{sec:tools}
 
-\subsection{\texorpdfstring{Class $\cA$}{Class A}}
-A split in the elementary sense is three disjoint open regions $R_1,R_2,R_3$ of area $1/3$ whose closures cover $Q$. \emph{Walls} are the points of $\intQ$ on the boundary of two different regions, and $L$ is their total length. \emph{Class $\cA$} consists of splits in which (i) every region is connected, (ii) the walls form a finite graph whose edges are rectifiable arcs that meet only at their endpoints, where an edge is a simple arc, or a Jordan curve whose two ends coincide at one point of $\partial Q$ (so that two wall ends may coincide on $\partial Q$; a point where one wall ends on another cuts the latter into two walls), and (iii) no region has a slit: every boundary point of a region inside $\intQ$ is a wall point. A wall touching $\partial Q$ between its ends is cut there, so walls meet $\partial Q$ only at their ends; ends may sit at corners. \emph{Class $\cA'$} is the same without (i). Every split in this elementary sense with rectifiable walls is a split in the sense of Section~1 (take $E_i=R_i$), and $L(E)$ is the total wall length. A region whose closure misses $\partial Q$ is an \emph{island}.
+\subsection{Class $\cA$}
+An \emph{elementary split} is three disjoint open regions $R_i$ with $|R_i|=1/3$ (in Section~\ref{sec:unequal}, $1/3+\delta_i$) whose closures cover $Q$. \emph{Walls} are the points of $\intQ$ on the boundary of two regions; $L$ is their total length. \emph{Class $\cA'$}: the walls form a finite graph whose edges are rectifiable simple arcs, or Jordan curves with both ends at one point of $\partial Q$, meeting only at endpoints (a wall touching $\partial Q$ between its ends is cut there; ends may be at corners), and no region has a slit (every boundary point of a region in $\intQ$ is a wall point). \emph{Class $\cA$}: class $\cA'$ with connected regions. A region whose closure misses $\partial Q$ is an \emph{island}.
 
-For a union $U$ of regions, $P(U)$ is the length of the walls that separate $U$ from the other regions, so $P(U)=P(Q\setminus U)$. The \emph{trace} of $U$ is the set of points of $\partial Q$ in the closure of $U$. In class $\cA'$ it is a finite union of closed arcs and points, and the traces of $U$ and of its complement cover $\partial Q$. A \emph{pinch point} of $U$ is an isolated point of its trace at which $U$ touches $\partial Q$ between two walls. Since each wall borders exactly two regions,
+For a union $U$ of regions, $P(U)$ is the length of the walls separating $U$ from the rest; the \emph{trace} of $U$ is the set of points of $\partial Q$ in its closure. Since each wall borders two regions,
 \begin{equation}\label{eq:2L}
 2L=P(R_1)+P(R_2)+P(R_3).
 \end{equation}
 
 \subsection{Isoperimetric tools}
 
-\begin{lemma}[Isoperimetric inequality]\label{lem:A}
-A closed rectifiable curve of length $\ell$ enclosing signed area $A$ satisfies $\ell^2\ge4\pi|A|$, with equality only for a circle traversed once. Here the signed area of a closed rectifiable curve $c$ is $\tfrac12\oint_c(x\,dy-y\,dx)$, which equals the integral over the plane of the winding number of $c$; it is additive under concatenation of closed chains, and it is meaningful for curves with self-intersections. A bounded open set of area $A$ whose boundary consists of finitely many rectifiable curves and finitely many points has boundary length at least $2\sqrt{\pi A}$.
+\begin{lemma}[Isoperimetric inequality, signed area; cited]\label{lem:A}
+A closed rectifiable curve of length $\ell$ and signed area $A=\tfrac12\oint(x\,dy-y\,dx)$ satisfies $\ell^2\ge4\pi|A|$, with equality only for a circle traversed once. A bounded open set of area $A$ with boundary of finitely many rectifiable curves and points has boundary length $\ge2\sqrt{\pi A}$.
 \end{lemma}
-
-For simple curves this is the classical isoperimetric inequality. For curves with self-intersections, which occur below, it follows from Hurwitz's Fourier-series proof, which is stated for signed area; it is also a consequence of the Banchoff--Pohl inequality $\ell^2\ge4\pi\int w^2\,dx\,dy$ (with $w$ the winding number), since $w^2\ge|w|$ for integer $w$ and $\int|w|\ge|\int w|=|A|$. (A circle traversed twice has $\ell^2=16\pi^2r^2>8\pi^2r^2=4\pi|A|$, so it does not give equality.) The Lean library checks this for $C^1$ curves (Section~\ref{sec:status}).
-
-Dido's problem asks for the shortest curve with given endpoints that cuts off a given area against its chord. The answer is a circular arc.
+For simple curves this is classical; for curves with self-intersections it follows from Hurwitz's Fourier proof for signed area, or from the Banchoff--Pohl inequality $\ell^2\ge4\pi\int w^2$ ($w$ the winding number) since $w^2\ge|w|$. Signed area is additive under concatenation of closed chains.
 
 \begin{lemma}[Dido]\label{lem:B}
-Let $\gamma$ be a rectifiable curve from $z$ to $z'$, let $c=|z-z'|$, and let $s$ be the signed area enclosed by $\gamma$ followed by the chord back to $z$. Then $\operatorname{length}(\gamma)\ge\varphi(c,|s|)$, with equality only when $\gamma$ is the circular arc described below (the chord if $s=0$). Here $\varphi(c,A)$ is the length of the circular arc on a chord of length $c$ that cuts off area $A$:
-\[
-\varphi(c,A)=c\,\frac{\theta}{\sin\theta},\qquad h(\theta):=\frac{\theta-\sin\theta\cos\theta}{\sin^2\theta}=\frac{4A}{c^2},\quad0\le\theta<\pi,
-\]
-where $\theta$ is the half-angle of the arc, and $\varphi(0,A)=2\sqrt{\pi A}$.
+Let $\gamma$ be a rectifiable curve from $z$ to $z'$, $c=|z-z'|$, and $s$ the signed area enclosed by $\gamma$ followed by the chord back to $z$. Then $\operatorname{length}(\gamma)\ge\varphi(c,|s|)$, with equality only for the circular arc on the chord cutting off area $|s|$ (the chord if $s=0$). Here $\varphi(c,A)=c\,\theta/\sin\theta$ where $\theta\in[0,\pi)$ solves $h(\theta)=\frac{\theta-\sin\theta\cos\theta}{\sin^2\theta}=\frac{4A}{c^2}$, and $\varphi(0,A)=2\sqrt{\pi A}$.
 \end{lemma}
-
 \begin{proof}
-Reflecting the plane if necessary, we may assume $s\ge0$. If $s=0$, the claim is $\operatorname{length}(\gamma)\ge c=\varphi(c,0)$, which is trivial, with equality only for the chord. Let $s>0$ (and $c>0$; for $c=0$ the curve is closed and Lemma~\ref{lem:A} gives the claim). The function $h$ increases from $0$ to $\infty$ on $[0,\pi)$, so the arc $\alpha$ exists; let $\rho$ be its radius, and let $\beta$ be the rest of its circle, of length $2\pi\rho-\varphi$, traversed from $z'$ to $z$ so that $\alpha$ followed by $\beta$ is the circle traversed counterclockwise, of signed area $\pi\rho^2$. Let $\kappa$ denote the chord from $z'$ back to $z$ and $\kappa^{-1}$ the chord from $z$ to $z'$. By additivity, the closed curve $\gamma\beta=(\gamma\kappa)(\kappa^{-1}\beta)$ has signed area $s+(\pi\rho^2-s)=\pi\rho^2$, because $\alpha\kappa$ and $\gamma\kappa$ both have signed area $s$. Lemma~\ref{lem:A} gives $(\operatorname{length}(\gamma)+2\pi\rho-\varphi)^2\ge4\pi\cdot\pi\rho^2$, so $\operatorname{length}(\gamma)\ge\varphi$. In case of equality, $\gamma\beta$ is a circle traversed once, of length $2\pi\rho$; it contains $\beta$, so it is the circle of $\alpha$ and $\gamma=\alpha$.
+Reflect so $s\ge0$; the cases $s=0$, $c=0$ are trivial or Lemma~\ref{lem:A}. Let $s,c>0$; since $h$ increases from $0$ to $\infty$, the arc $\alpha$ exists. Let $\rho$ be its radius and $\beta$ the rest of its circle, from $z'$ to $z$, so $\alpha\beta$ is the counterclockwise circle, of signed area $\pi\rho^2$. By additivity $\gamma\beta$ has signed area $s+(\pi\rho^2-s)=\pi\rho^2$, so Lemma~\ref{lem:A} gives $(\operatorname{length}\gamma+2\pi\rho-\varphi)^2\ge4\pi^2\rho^2$, i.e.\ $\operatorname{length}\gamma\ge\varphi$. In case of equality $\gamma\beta$ is a circle traversed once containing $\beta$, so $\gamma=\alpha$.
 \end{proof}
-
-\noindent The equality clause is used only in the proof of Theorem~\ref{thm:classA}.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.6]
-  \draw[thick] (0,0) -- (2,0);
-  \fill (0,0) circle[radius=0.03] node[below left] {$z$};
-  \fill (2,0) circle[radius=0.03] node[below right] {$z'$};
-  \draw[very thick] (0,0) .. controls (0.2,0.9) and (0.8,0.15) .. (1.2,0.65) .. controls (1.5,1.0) and (1.85,0.6) .. (2,0);
-  \node at (0.55,0.75) {$\gamma$};
-  \draw[thick,dashed,blue!60!black] (2,0) arc[start angle=30,end angle=150,radius=1.1547];
-  \node[blue!60!black] at (1,0.82) {\small arc};
-  \draw[dotted,thick] (2,0) arc[start angle=30,end angle=-210,radius=1.1547];
-  \node at (1,-0.95) {\small rest of the circle};
-  \node at (1,0.22) {\small area $s$};
-\end{tikzpicture}
-\caption{Lemma~\ref{lem:B}. The curve $\gamma$ and the circular arc (dashed) on the same chord cut off the same area $s$. Closing $\gamma$ with the rest of the arc's circle (dotted) gives a closed curve enclosing the area of the whole disk, so by the isoperimetric inequality $\gamma$ is at least as long as the arc.}
-\label{fig:dido}
-\end{figure}
-
-We shall use the scaling $\varphi(\lambda c,\lambda^2A)=\lambda\varphi(c,A)$, the bounds $\varphi(c,A)\ge c$ and $\varphi(c,A)\ge2\sqrt{\pi A}-c$ (close $\gamma$ with the chord instead), and the derivatives
-\begin{equation}\label{eq:phider}
-\partial_c\varphi=\cos\theta,\qquad\partial_A\varphi=\frac{2\sin\theta}{c}.
-\end{equation}
-
-The next lemma turns a region that touches the boundary of the square into a region that does not, by unfolding.
+We use $\varphi(\lambda c,\lambda^2A)=\lambda\varphi(c,A)$, $\varphi(c,A)\ge c$, and $\partial_c\varphi=\cos\theta$, $\partial_A\varphi=2\sin\theta/c$.
 
 \begin{lemma}[Reflection]\label{lem:C}
-Let $U$ be a union of regions of total area $m$. If its trace lies in one closed side of $Q$ apart from finitely many points, then $P(U)\ge\sqrt{2\pi m}$. If its trace lies in the union of two adjacent closed sides apart from finitely many points, then $P(U)\ge\sqrt{\pi m}$. If its trace is finite, then $P(U)\ge2\sqrt{\pi m}$.
+Let $U$ be a union of regions of total area $m$. If its trace lies in one closed side of $Q$ apart from finitely many points, then $P(U)\ge\sqrt{2\pi m}$; if in two adjacent closed sides, $P(U)\ge\sqrt{\pi m}$; if finite, $P(U)\ge2\sqrt{\pi m}$.
 \end{lemma}
-
 \begin{proof}
-Reflect $U$ across the side (or across both sides at their common corner), and let $U^*$ be the interior of the union of the closures of $U$ and of its mirror copies. The copies $U$, $U'$ (and $U'',U'''$) have pairwise disjoint interiors, and the closed copies differ from the open ones by null sets (the boundary of $U$ in $\intQ$ consists of walls, which have finite length, and the trace lies on the axes), so $U^*$ has area $2m$ (or $4m$). Near a point of the trace that is not one of finitely many exceptional points, $Q$ coincides locally with $U$ (a half-disk, or a quarter-disk at a corner, lies in $U$); there the copies fill a full disk, so the point is interior to $U^*$. The exceptional points are the ends of walls on the side, the pinch points of $U$ on the side (where $U$ touches the side at a single point), and the points of the trace off the side(s) allowed by the hypothesis. Hence the boundary of $U^*$ in $\mathbb R^2$ is contained in the walls of $U$, their mirror images, and finitely many points. It has length at most $2P(U)$ (or $4P(U)$). Apply Lemma~\ref{lem:A} to $U^*$.
+Reflect $U$ across the side (or both sides at the corner); the copies have disjoint interiors, so their union $U^*$ has area $2m$ (or $4m$). Near a trace point other than finitely many exceptional ones (wall ends, pinch points) a half-disk (quarter-disk) lies in $U$, so the copies fill a disk. Hence $\partial U^*$ lies in the walls of $U$, their images and finitely many points, and has length $\le2P(U)$ (or $4P(U)$); apply Lemma~\ref{lem:A}.
 \end{proof}
-
-\begin{lemma}[Crossing]\label{lem:D}
-If the trace of $U$ contains a whole side and the trace of its complement contains the opposite side, then $P(U)\ge1$.
-\end{lemma}
-
-\begin{proof}
-The boundary of $U$ inside $\intQ$ consists of walls of $U$. For a perpendicular line through a point of the side that is not one of the finitely many wall ends, a neighborhood of its foot point in $Q$ meets only one region; so the line starts in $U$ (or in the complement, for the opposite side) and, by the hypothesis on the opposite side, ends in the other set. Being connected, it meets a wall of $U$. Projection onto the side is $1$-Lipschitz, and the projection of the walls of $U$ covers the side up to finitely many points.
-\end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2.6]
-  \begin{scope}
-    \draw[thick] (0,0) rectangle (1,1);
-    \fill[gray!35] (0.2,0) .. controls (0.25,0.45) and (0.7,0.5) .. (0.75,0) -- cycle;
-    \draw[very thick] (0.2,0) .. controls (0.25,0.45) and (0.7,0.5) .. (0.75,0);
-    \fill[gray!15] (0.2,0) .. controls (0.25,-0.45) and (0.7,-0.5) .. (0.75,0) -- cycle;
-    \draw[thick,dashed] (0.2,0) .. controls (0.25,-0.45) and (0.7,-0.5) .. (0.75,0);
-    \node at (0.47,0.15) {$U$};
-    \node at (0.47,-0.17) {\small mirror};
-    \node at (0.5,-0.5) {(a)};
-  \end{scope}
-  \begin{scope}[xshift=1.6cm]
-    \draw[thick] (0,0) rectangle (1,1);
-    \fill[gray!35] (0,0) -- (0.55,0) .. controls (0.35,0.35) and (0.7,0.65) .. (0.45,1) -- (0,1) -- cycle;
-    \draw[very thick] (0.55,0) .. controls (0.35,0.35) and (0.7,0.65) .. (0.45,1);
-    \foreach \t in {0.12,0.28,0.72,0.88} {\draw[dashed,blue!60!black] (0,\t) -- (1,\t);}
-    \node at (0.2,0.5) {$U$};
-    \node at (0.8,0.5) {$Q\setminus U$};
-    \node at (0.5,-0.5) {(b)};
-  \end{scope}
-\end{tikzpicture}
-\caption{(a) Lemma~\ref{lem:C}: a union of regions $U$ whose trace lies in one side, unfolded across that side; the two copies form a set of twice the area bounded only by walls. (b) Lemma~\ref{lem:D}: when $U$ holds the left side and its complement the right side, every horizontal line meets a wall of $U$, so the walls of $U$ project onto the whole side.}
-\label{fig:CD}
-\end{figure}
 
 \begin{lemma}[One-arc trace]\label{lem:E}
-Let $U$ be one region or the union of two regions, and suppose its trace is a single arc of $\partial Q$, possibly a point or empty. Then $P(U)\ge1$.
+Let $U$ be one region or the union of two, with trace a single arc of $\partial Q$ (possibly a point or empty). Then $P(U)\ge1$.
 \end{lemma}
-
-\idea{Count the corners of $Q$ in the arc. Few corners: unfold with Lemma~\ref{lem:C}. Two corners: Lemma~\ref{lem:D}. Many corners: apply the same to the complement.}
-
 \begin{proof}
-By the number of corners of $Q$ inside the arc:
+By the number $k$ of corners in the arc, the bounds below hold (Lemma~\ref{lem:C} unless starred; the entries are $\sqrt{2\pi m}$, $\sqrt{\pi m}$ or $2\sqrt{\pi m}$, with $m$ the area of $U$ or of its complement):
 \begin{center}\small
-\begin{tabular}{lll}
+\begin{tabular}{lcccccc}
 \toprule
-Corners in the arc & One region (area $1/3$) & Two regions (area $2/3$)\\
+$k$ & 0 & 1 & 2 & 3 & 4 & point/empty\\
 \midrule
-0 & $1.4472$ (\ref{lem:C}, one side) & $2.0466$ (\ref{lem:C}, one side)\\
-1 & $1.0233$ (\ref{lem:C}, two sides) & $1.4472$ (\ref{lem:C}, two sides)\\
-2 & $1$ (\ref{lem:D}) & $1$ (\ref{lem:D})\\
-3 & $1.4472$ (\ref{lem:C}, complement) & $1.0233$ (\ref{lem:C}, complement)\\
-4 & $2.0466$ (\ref{lem:C}, complement) & $1.4472$ (\ref{lem:C}, complement)\\
-point or empty & $2.0466$ (\ref{lem:C}, finite trace) & $2.8944$ (\ref{lem:C}, finite trace)\\
+one region ($m=\frac13$) & $1.4472$ & $1.0233$ & $1$ (*) & $1.4472$ & $2.0466$ & $2.0466$\\
+two regions ($m=\frac23$) & $2.0466$ & $1.4472$ & $1$ (*) & $1.0233$ & $1.4472$ & $2.8944$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The arc is closed, and corners at its ends count as corners of the arc. The numbers in brackets refer to Lemmas~\ref{lem:C} and~\ref{lem:D}, and the values are $\sqrt{2\pi/3}=1.44720$, $\sqrt{\pi/3}=1.02333$ and $2\sqrt{\pi/3}=2.04665$. With two corners inside the arc, the arc contains the side between them and the complementary arc contains the opposite side. With three or four corners, the complement has its trace in two adjacent sides, one side, or a point, apart from pinch points, and $P(U)=P(Q\setminus U)$. (If the arc ends at a corner, the complement's trace still lies in the stated sides, because it lies in the closure of the complementary arc, which is contained in those sides, apart from finitely many points of the arc. If the complement's trace is empty or finite, the finite-trace bound of Lemma~\ref{lem:C} applies, which is stronger than the one-side bound.) Here a pinch point of the complement is a point inside the arc where walls of the complement reach $\partial Q$; there are finitely many, since near any other point of the arc the square holds only $U$, and Lemma~\ref{lem:C} allows finitely many such points.
-\end{proof}
-
-\begin{lemma}[Islands]\label{lem:F}
-If the closure of some region misses $\partial Q$, then $L\ge2\sqrt{\pi/3}=2.0466\ldots$, which exceeds~$\Lstar$.
-\end{lemma}
-
-\begin{proof}
-Its whole boundary consists of walls, and every wall of this region is counted in $L$, so $L\ge P(R)\ge2\sqrt{\pi/3}$ by Lemma~\ref{lem:A} (this is not the identity \eqref{eq:2L}, which counts each wall twice).
+For $k\le1$ unfold $U$ (one side, two adjacent sides, or finite trace); for $k=2$ (*) the arc contains a side and the complementary arc the opposite side, so every perpendicular line to the side starts in $U$ and ends outside (away from finitely many wall ends), hence meets a wall of $U$; projecting the walls of $U$ onto the side ($1$-Lipschitz) covers it up to finitely many points, so $P(U)\ge1$; for $k\ge3$ apply the lemma to the complement, using $P(U)=P(Q\setminus U)$ (its trace lies in two adjacent sides, one side or is finite, up to finitely many pinch points).
 \end{proof}
 
 \subsection{Side-wall brackets}\label{sec:brackets}
-A wall that runs from the junction to a side of the square has, after unfolding, a Dido lower bound $\varphi(c,|a|/2)$ in terms of its chord $c$ and the signed area $a$ that it cuts off (Section~\ref{sec:main}). The bracket of a wall is this bound minus a \emph{pressure} $p$ times $a$. Brackets are the building blocks of the proof of Lemma~\ref{lem:G}.
+For $c>0$ and real $a$ put $\mathcal F(c,a)=\varphi(c,\tfrac12|a|)-a$, and $\mathcal F_{\min}(t)=\int_0^t\sqrt{1-s^2}\,ds=\frac12(\arcsin t+t\sqrt{1-t^2})$, $0\le t\le1$.
 
-\idea{Scale to pressure $1$. Then the bracket has one local minimum, at the arc of radius $\tfrac12$ in the unfolded picture, and it is the global minimum unless the wall is very long.}
-
-For $0\le t\le1$ put
-\[
-\mathcal F_{\min}(t)=\int_0^t\sqrt{1-s^2}\,ds=\tfrac12\bigl(\arcsin t+t\sqrt{1-t^2}\bigr),
-\]
-and for $c>0$ and real $a$ put $\mathcal F(c,a)=\varphi(c,\tfrac12|a|)-a$.
-
-\begin{lemma}[Facts about $\mathcal F_{\min}$]\label{lem:Fmin}
-\begin{enumerate}
-\item $\mathcal F_{\min}$ is increasing and strictly concave, with $\mathcal F_{\min}(0)=0$ and $\mathcal F_{\min}(t)<t$ for $t>0$. Also $\mathcal F_{\min}(\tfrac12)=\tfrac{\pi}{12}+\tfrac{\sqrt3}{8}$, so $\Lstar=\tfrac23+2\mathcal F_{\min}(\tfrac12)$.
-\item (Chord bound) $\mathcal F_{\min}(t)\ge2t\,\mathcal F_{\min}(\tfrac12)$ for $0\le t\le\tfrac12$.
-\item (Cubic bound) $\mathcal F_{\min}(s)\ge s-s^3/3$ for $0\le s\le1$.
-\end{enumerate}
+\begin{lemma}\label{lem:Fmin}
+$\mathcal F_{\min}$ is increasing and strictly concave with $\mathcal F_{\min}(0)=0$, $\mathcal F_{\min}(t)<t$ for $t>0$, $\mathcal F_{\min}(\frac12)=\frac\pi{12}+\frac{\sqrt3}8$, so $\Lstar=\frac23+2\mathcal F_{\min}(\frac12)$; moreover $\mathcal F_{\min}(t)\ge2t\mathcal F_{\min}(\frac12)$ for $0\le t\le\frac12$, and $\mathcal F_{\min}(s)\ge s-s^3/3$ for $0\le s\le1$.
 \end{lemma}
-
 \begin{proof}
-The derivative is $\mathcal F_{\min}'(t)=\sqrt{1-t^2}$, which is positive on $[0,1)$ and strictly decreasing, and is less than $1$ for $t>0$; this gives (1) except the closed form and the value at $\tfrac12$, which follow by differentiating $\tfrac12(\arcsin t+t\sqrt{1-t^2})$ and from $\arcsin\tfrac12=\tfrac\pi6$. For (2), a concave function that vanishes at $0$ lies above its chord to $(\tfrac12,\mathcal F_{\min}(\tfrac12))$. For (3), $\sqrt{1-r^2}\ge1-r^2$ on $[0,1]$; integrate.
+$\mathcal F_{\min}'=\sqrt{1-t^2}$ is positive, strictly decreasing and $<1$ for $t>0$ on $[0,1)$; concavity gives the chord bound, and $\sqrt{1-r^2}\ge1-r^2$ gives the cubic bound.
 \end{proof}
 
 \begin{lemma}[One wall, one pressure]\label{lem:bracket}
-Let $c>0$, $p>0$ with $pc\le1$, let $a$ be real, and let $\ell=\varphi(c,\tfrac12|a|)$. Then at least one of the following holds.
-\begin{enumerate}
-\item[(a)] $\ell-p\,a\ \ge\ \mathcal F_{\min}(pc)/p$. Equality holds only if $p^2a=2A^*(pc)$, where $A^*(t)=(2\vartheta-\sin2\vartheta)/8$ and $\vartheta=\arcsin t$; that is, only if $\ell$ is the arc of radius $\tfrac1{2p}$ on the chord $c$.
-\item[(b)] $\ell\ \ge\ \bigl(\pi-\arcsin(pc)\bigr)/p$ (the wall is long).
-\end{enumerate}
+Let $c>0$, $p>0$, $pc\le1$, $a$ real, $\ell=\varphi(c,\tfrac12|a|)$. Then (a) $\ell-pa\ge\mathcal F_{\min}(pc)/p$, with equality only if $\ell$ is the arc of radius $\frac1{2p}$ on the chord $c$ (i.e.\ $p^2a=2A^*(pc)$, $A^*(t)=(2\vartheta-\sin2\vartheta)/8$, $\vartheta=\arcsin t$); or (b) $\ell\ge(\pi-\arcsin(pc))/p$.
 \end{lemma}
-
 \begin{proof}
-\emph{Scale to $p=1$.} Put $c'=pc$ and $a'=p^2a$. By $\varphi(\lambda c,\lambda^2A)=\lambda\varphi(c,A)$ we get $\ell-pa=\tfrac1p\mathcal F(c',a')$ and $\ell=\tfrac1p\varphi(c',\tfrac12|a'|)$. So it suffices to take $p=1$, $c=c'\in(0,1]$.
-
-\emph{$a\le0$.} Then $\mathcal F(c,a)=\varphi(c,\tfrac12|a|)+|a|\ge c>\mathcal F_{\min}(c)$.
-
-\emph{$a>0$.} Let $\theta\in(0,\pi)$ be the half-angle of the arc, which increases with $a$, and let $\vartheta=\arcsin c\in(0,\tfrac\pi2]$. By \eqref{eq:phider}, $\partial_a\mathcal F=\sin\theta/c-1$. This is negative for $\theta<\vartheta$, positive for $\vartheta<\theta<\pi-\vartheta$, and negative for $\theta>\pi-\vartheta$. (If $c=1$ the middle range is empty.) So on the range $\theta\le\pi-\vartheta$ the function $\mathcal F$ decreases strictly from $\mathcal F(c,0)=c$ to its value at $\theta=\vartheta$ and then increases strictly; hence there $\mathcal F\ge\mathcal F(c,a_\vartheta)$, with equality only at $\theta=\vartheta$, where $a_\vartheta$ is the corresponding area. The arc with $\theta=\vartheta$ has radius $c/(2\sin\vartheta)=\tfrac12$, length $\vartheta$ and segment area $A^*=(2\vartheta-\sin2\vartheta)/8$; as $\varphi$ is evaluated at $\tfrac12a$, this is $a_\vartheta=2A^*$. Its value is $\mathcal F=\vartheta-2A^*=\tfrac12(\vartheta+\sin\vartheta\cos\vartheta)=\mathcal F_{\min}(c)$. This is (a). If instead $\theta>\pi-\vartheta$, then since $\theta/\sin\theta$ increases on $(0,\pi)$, $\ell=c\,\theta/\sin\theta\ge c\,(\pi-\vartheta)/\sin\vartheta=\pi-\vartheta$, which is (b).
+By scaling ($c'=pc$, $a'=p^2a$, $\ell-pa=\frac1p\mathcal F(c',a')$) take $p=1$, $c\le1$. If $a\le0$, $\mathcal F(c,a)=\varphi+|a|\ge c>\mathcal F_{\min}(c)$. Let $a>0$, $\theta$ the half-angle of the arc (increasing in $a$), $\vartheta=\arcsin c$. By $\partial_a\mathcal F=\sin\theta/c-1$, $\mathcal F$ decreases strictly for $\theta<\vartheta$, increases for $\vartheta<\theta<\pi-\vartheta$ and decreases for $\theta>\pi-\vartheta$. So for $\theta\le\pi-\vartheta$, $\mathcal F\ge\mathcal F(c,a_\vartheta)$ with equality only at $\theta=\vartheta$; this arc has radius $\frac12$, length $\vartheta$, segment area $A^*$, so $a_\vartheta=2A^*$ and $\mathcal F=\vartheta-2A^*=\frac12(\vartheta+\sin\vartheta\cos\vartheta)=\mathcal F_{\min}(c)$: this is (a). If $\theta>\pi-\vartheta$, then since $\theta/\sin\theta$ increases, $\ell=c\theta/\sin\theta\ge c(\pi-\vartheta)/\sin\vartheta=\pi-\vartheta$: this is (b).
 \end{proof}
 
 \section{Counting: only two layouts}\label{sec:count}
 
+\begin{proposition}\label{prop:count}
+In class $\cA$, a split with no island consists either of two cross-walls (walls with both ends on $\partial Q$) or of a single Y junction with three walls to $\partial Q$.
+\end{proposition}
+\begin{proof}
+We cite the Jordan curve theorem and Euler's formula. Merge walls through degree-$2$ points of $\intQ$; with no slits, every inner vertex (\emph{junction}; $n_J$ of them) has degree $\ge3$. Let $n_W$ be the number of walls, $n_\times$ of cross-walls, and $t$ the number of components of the junction graph.
+A cycle of walls in $\intQ$ bounds a Jordan domain containing a region, an island; so the junction graph is a forest with $n_J-t$ edges, and the walls with $\partial Q$ form one connected plane graph $G$. Each inner face of $G$ contains exactly one region (regions are connected and, having no slits, relatively closed in their face), so $G$ has three inner faces. With $n_\partial\ge4$ the number of wall ends and corners on $\partial Q$, $G$ has $n_J+n_\partial$ vertices and $n_W+n_\partial$ edges, so Euler's formula gives $n_W=n_J+2$. Then $2+t-n_\times$ walls run from a junction to $\partial Q$, and counting degrees, $3n_J\le2(n_J-t)+2+t-n_\times$, i.e.\ $n_J+t+n_\times\le2$. So $(n_J,t,n_\times)=(0,0,2)$ or $(1,1,0)$.
+\end{proof}
+
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[scale=2.6]
+\begin{tikzpicture}[scale=1.7]
   % (a) two cross-walls
   \begin{scope}
     \draw[thick] (0,0) rectangle (1,1);
@@ -372,67 +190,42 @@ Let $c>0$, $p>0$ with $pc\le1$, let $a$ be real, and let $\ell=\varphi(c,\tfrac1
     \node at (0.5,-0.13) {(c)};
   \end{scope}
 \end{tikzpicture}
-\caption{The layouts left by the counting argument: (a) two cross-walls; (b) a Y with two ends on one side, with the segment $\sigma$ between them; (c) a Y with its ends on three different sides. Case (a) costs at least $2$ and case (b) at least $1.72$ (Section~\ref{sec:ruleout}); case (c) is the main case.}
+\caption{Layouts left by counting: (a) two cross-walls; (b) a Y with two ends on one side, $\sigma$ between them; (c) a Y to three sides (main case).}
 \label{fig:cases}
 \end{figure}
 
-\begin{proposition}\label{prop:count}
-In class $\cA$, a split with no island consists either of two cross-walls or of a single Y junction with three walls to $\partial Q$ (Figure~\ref{fig:cases}).
-\end{proposition}
-
-\idea{The walls and the boundary form a connected plane graph with exactly three inner faces, and every inner vertex has degree at least $3$. Euler's formula then leaves room for at most one junction.}
-
-\begin{proof}
-We use the Jordan curve theorem and Euler's formula for finite connected plane multigraphs with loops, whose edges are Jordan arcs; both are cited, not reproved. Merge walls through points of degree $2$ in $\intQ$; a point of degree $2$ on $\partial Q$ is not merged, being a vertex of $\partial Q$. A point where a wall ends on another wall is a vertex of degree $3$. Two ends may coincide on $\partial Q$; this does not affect the count below, since vertices on $\partial Q$ are counted as distinct points. No wall ends loose inside $\intQ$: the same region would lie on both sides of it, which the no-slit condition forbids. So every inside vertex has degree at least $3$. Let $n_J$ be the number of inside vertices (\emph{junctions}), $n_W$ the number of walls, and $n_\times$ the number of \emph{cross-walls}, walls with both ends on $\partial Q$. The \emph{junction graph} consists of the inside vertices and the walls joining two of them; let $t$ be its number of connected components.
-
-\emph{No cycles.} A cycle of walls inside $\intQ$ bounds a Jordan domain in $\intQ$. This domain contains a point of some region $R$, and $R$, being connected and disjoint from the walls, lies inside it; so the closure of $R$ misses $\partial Q$, which is an island. So the junction graph is a forest with $n_J-t$ edges. For the same reason no connected set of walls avoids $\partial Q$: all its vertices have degree at least $3$, so it would contain a cycle. Hence the walls together with $\partial Q$ form one connected plane graph $G$.
-
-\emph{Faces are regions.} Each inner face of $G$ is a connected open set. A region $R$ lies in one face, since $R$ is connected (this is where connectedness is used), and $R$ is relatively closed in that face, because by the no-slit condition its boundary inside $\intQ$ consists of walls. So each face holds at most one region. It holds at least one, since an inner face is a nonempty open subset of $Q$, the closures of the three regions cover $Q$, and walls have empty interior; so some region meets the face, hence lies in it. So each face holds exactly one region and $G$ has exactly three inner faces.
-
-\emph{Euler count.} Let $V_\partial$ be the set of points of $\partial Q$ that are ends of walls or corners (a corner at which a wall ends is one point of $V_\partial$), and $n_\partial=|V_\partial|\ge4$. They cut $\partial Q$ into $n_\partial$ edges, so $G$ has $n_J+n_\partial$ vertices, $n_W+n_\partial$ edges and four faces (three inner faces and the outer one). Euler's formula gives $(n_J+n_\partial)-(n_W+n_\partial)+4=2$, so $n_W=n_J+2$. The walls that are neither junction-to-junction nor cross-walls run from a junction to $\partial Q$; there are $n_W-(n_J-t)-n_\times=2+t-n_\times$ of them. Summing degrees at junctions,
-\[
-3n_J\le2(n_J-t)+(2+t-n_\times)\quad\Longrightarrow\quad n_J+t+n_\times\le2.
-\]
-Since $t\ge1$ whenever $n_J\ge1$, either $(n_J,t,n_\times)=(0,0,2)$, two cross-walls, or $(n_J,t,n_\times)=(1,1,0)$, a single junction of degree $3$ with three walls to $\partial Q$.
-\end{proof}
-
 \section{The easy cases}\label{sec:ruleout}
-
-Let a Y have walls $w_1,w_2,w_3$ from its junction $J$ to points $q_1,q_2,q_3$ of $\partial Q$. Each end lies on one closed side, or on two if it is a corner. Two ends may coincide.
+Let a Y have walls $w_i$ from the junction $J$ to $q_i\in\partial Q$ ($i=1,2,3$); ends may coincide or sit at corners (then lie on two closed sides).
 
 \begin{proposition}\label{prop:ruleout}
-Every split in class $\cA$ has $L\ge1.7236>\Lstar$ unless it is a Y whose three wall ends are distinct and no two of them lie on a common closed side of $Q$.
+Every split in class $\cA$ has $L\ge1.7236>\Lstar$ unless it is a Y whose three ends are distinct and no two lie on a common closed side.
 \end{proposition}
-
-\idea{In every remaining layout each region has a one-arc trace, so it pays at least $1$ by Lemma~\ref{lem:E}. If two ends of a Y lie on one side, the region between them touches only that side, and unfolding it across that side shows that it pays at least $1.447$.}
-
 \begin{proof}
-Islands give $L\ge2.0466$ by Lemma~\ref{lem:F}.
+\begin{center}\small
+\begin{tabular}{lccc}
+\toprule
+layout & island & two cross-walls & Y, two ends on one closed side $s$\\
+\midrule
+$L\ge$ & $2.0466$ & $2$ & $1.7236$ (third end off $\sigma$), $1.9472$ (on $\sigma$)\\
+\bottomrule
+\end{tabular}
+\end{center}
+\emph{Islands:} all of the boundary of an island is wall, so $L\ge2\sqrt{\pi/3}=2.0466\ldots$ by Lemma~\ref{lem:A}. \emph{Two cross-walls.} The faces form a path $A$--$B$--$C$ and the walls of $A$ are one cross-wall, whose trace on $A$ is one arc; so it has length $\ge1$ by Lemma~\ref{lem:E}; likewise for $C$. So $L\ge2$.
 
-\emph{Two cross-walls.} Each cross-wall is an arc across $Q$ (possibly with coinciding ends) and cuts it in two. The second cross-wall lies in the closure of one of the two components of $Q$ minus the first, since the two are disjoint in $\intQ$; the other component is then a face adjacent to the first wall only. So, with three faces, the faces form a path $A$--$B$--$C$, and the walls of $A$ are exactly one cross-wall. (Cross-walls sharing one or both ends are included.) The trace of $A$ is one arc (a point if both ends coincide), so that cross-wall has length at least $1$ by Lemma~\ref{lem:E}. The same holds for $C$, so $L\ge2$.
-
-\emph{Y layouts.} Each region lies between two of the walls; its trace is the arc of $\partial Q$ between their ends that avoids the third end (a point if the two ends coincide), and its $P$ is the sum of those two walls. So every region has a one-arc trace and $P\ge1$ by Lemma~\ref{lem:E}.
-
-If no two ends lie on a common closed side (the ends are then distinct), we are in the exceptional case of the statement and there is nothing to prove. Otherwise two ends $q_i,q_j$ lie on a common closed side $s$ (this includes $q_i=q_j$); let $\sigma\subseteq s$ be the segment between them (Figure~\ref{fig:cases}(b)); the arc of $\partial Q$ between $q_i$ and $q_j$ that avoids the third end $q_k$ is $\sigma$ exactly when $q_k$ is not on $\sigma$.
-
-If the third end is not on $\sigma$, the region with trace $\sigma$ has its trace in one closed side, so its $P\ge\sqrt{2\pi/3}=1.4472$ by Lemma~\ref{lem:C}, and the other two have $P\ge1$. By \eqref{eq:2L}, $2L\ge3.4472$ and $L\ge1.7236$. If the third end is on $\sigma$, all three ends are on $s$; the two regions with traces inside $\sigma$ each have $P\ge1.4472$ and the third has $P\ge1$, so $2L\ge3.8944$.
-
-An end at a corner lies on two closed sides, and Lemma~\ref{lem:C} is stated for closed sides, so corner ends are covered.
+\emph{Y.} Each region has as trace the arc of $\partial Q$ between two ends avoiding the third, so $P\ge1$ (Lemma~\ref{lem:E}). If $q_i,q_j$ lie on a closed side $s$, let $\sigma\subseteq s$ be the segment between them. If $q_k\notin\sigma$, the region with trace $\sigma$ has $P\ge\sqrt{2\pi/3}=1.4472$ (Lemma~\ref{lem:C}), the others $P\ge1$, and \eqref{eq:2L} gives $2L\ge3.4472$; if all three ends lie on $s$, two regions have $P\ge1.4472$ and $2L\ge3.8944$.
 \end{proof}
-
-In the remaining case the three ends are distinct and each lies on a side, no two on a common one; so they lie on three different sides, and a rotation of $Q$ (rotating the unused side to the top) makes these sides the left, bottom and right sides.
+Otherwise the ends lie on three different sides, after a rotation the left, bottom and right sides.
 
 \section{The main case: three walls to three sides}\label{sec:main}
 
-\idea{Unfold each wall across its own side. A wall from the junction $J$ to the left side, followed by its mirror image, is a curve from $J$ to the mirror point $J'$ of $J$, and the area it cuts off against the chord $JJ'$ is twice a signed area that the area constraints control. Dido's inequality then bounds each wall below in terms of the junction position and these areas, and the whole problem collapses to an inequality in three real variables.}
-
-\subsection{Set-up}
-The junction is $J=(x,y)$ with $0<x<1$, $0<y<1$. The walls are $w_l$ from $J$ to $q_l=(0,y_l)$, $w_b$ from $J$ to $q_b=(x_b,0)$, and $w_r$ from $J$ to $q_r=(1,y_r)$. By Proposition~\ref{prop:ruleout}, no two ends lie on a common closed side, so the ends are distinct and each lies on exactly one side, except that $q_l$ or $q_r$ may be a top corner $(0,1)$ or $(1,1)$ (not both). In particular $q_b$ is not a corner, and $y_l,y_r>0$. Going counterclockwise around $\partial Q$ from $(0,0)$, the ends come in the order $q_b,q_r,q_l$, and the arc from $q_l$ through $(0,0)$ to $q_b$ contains the corner $(0,0)$ and no other corner in its interior (the top corners lie between $q_r$ and $q_l$). So the region $R_{bl}$ bounded by $w_l$, $w_b$ and the edge through $(0,0)$, and the region $R_{br}$ bounded by $w_b$, $w_r$ and the edge through $(1,0)$, both have area $1/3$.
-
-
+\subsection{Set-up and unfolding}
+Let $J=(x,y)\in\intQ$ and let the walls be $w_l,w_b,w_r$ from $J$ to $q_l=(0,y_l)$, $q_b=(x_b,0)$, $q_r=(1,y_r)$ ($q_l$ or $q_r$ may be a top corner; $q_b$ is not a corner). The ends occur in the order $q_b,q_r,q_l$ counterclockwise, so the regions $R_{bl}$ (bounded by $w_l,w_b$ and the arc of $\partial Q$ through $(0,0)$) and $R_{br}$ have area $\alpha_1,\alpha_2$ (equal to $1/3$ in this section). Let $\sigma_l,\sigma_b,\sigma_r$ be the segments from $J$ to $(0,y)$, $(x,0)$, $(1,y)$, and $C_l$, $C_b$, $C_r$ the closed curves $w_l$ + side + $\sigma_l^{-1}$, $\sigma_b$ + bottom + $w_b^{-1}$, $\sigma_r$ + side + $w_r^{-1}$, with signed areas $a_l,b,a_r$. As chains, $\partial R_{bl}=\partial([0,x]\times[0,y])+C_l+C_b$ and $\partial R_{br}=\partial([x,1]\times[0,y])+C_r-C_b$, and each is a Jordan curve (the ends are distinct), so by additivity
+\begin{equation}\label{eq:areas}
+\alpha_1=xy+a_l+b,\qquad\alpha_2=(1-x)y+a_r-b.
+\end{equation}
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[scale=3.9]
+\begin{tikzpicture}[scale=3.5]
   \def\xj{0.38} \def\yj{0.55}
   % (a) signed areas
   \begin{scope}
@@ -484,567 +277,169 @@ The junction is $J=(x,y)$ with $0<x<1$, $0<y<1$. The walls are $w_l$ from $J$ to
   \node at (0.5,-0.2) {(b)};
   \end{scope}
 \end{tikzpicture}
-\caption{The main case. (a) The signed areas. Dotted: the reference segments $\sigma_l,\sigma_b,\sigma_r$ from $J$. Here $a_l$, $a_r$ and $b$ are all positive. The region $R_{bl}$ below $w_l$ and left of $w_b$ is the rectangle $[0,x]\times[0,y]$ plus $a_l$ plus $b$, and $R_{br}$ is $[x,1]\times[0,y]$ plus $a_r$ minus $b$; this is \eqref{eq:areas}. (b) Unfolding the left wall across $x=0$. The wall $w_l$ followed by its mirror image (dashed) runs from $J$ to $J'$; together with the chord $J'J$ of length $2x$ it encloses signed area $2a_l$ (shaded), so Dido's inequality gives $\operatorname{length}(w_l)\ge\varphi(x,|a_l|/2)$.}
+\caption{Main case. (a) Signed areas $a_l,b,a_r$ and reference segments (dotted); $R_{bl}$ is $[0,x]\times[0,y]$ plus $a_l$ plus $b$, $R_{br}$ is $[x,1]\times[0,y]$ plus $a_r$ minus $b$. (b) Unfolding $w_l$ across $x=0$: with its mirror image it runs from $J$ to $J'$ and encloses signed area $2a_l$ with the chord of length $2x$.}
 \label{fig:areas}
 \end{figure}
 
-\subsection{Reference segments}
-Let $\sigma_l$ run from $J$ to $(0,y)$, $\sigma_b$ from $J$ to $(x,0)$, and $\sigma_r$ from $J$ to $(1,y)$. Define closed curves
-\begin{itemize}
-\item $C_l$: along $w_l$ from $J$ to $q_l$, along the left side to $(0,y)$, back along $\sigma_l$;
-\item $C_b$: along $\sigma_b$ from $J$ to $(x,0)$, along the bottom to $q_b$, back along $w_b$;
-\item $C_r$: along $\sigma_r$ from $J$ to $(1,y)$, along the right side to $q_r$, back along $w_r$,
-\end{itemize}
-with signed areas $a_l$, $b$ and $a_r$. Signed area is additive over closed chains (Figure~\ref{fig:areas}(a)). As chains, the counterclockwise boundary of $R_{bl}$ equals the boundary of the rectangle $[0,x]\times[0,y]$ plus $C_l$ plus $C_b$, and that of $R_{br}$ equals the boundary of $[x,1]\times[0,y]$ plus $C_r$ minus $C_b$. These identities hold however the walls wind. Since $w_l$ and $w_b$ meet only at $J$ and the ends are distinct, the boundary of $R_{bl}$ is the Jordan curve formed by $w_l$, $w_b$ and the arc of $\partial Q$ from $q_l$ through $(0,0)$ to $q_b$; $R_{bl}$ is its interior, so $|R_{bl}|$ is the signed area of its counterclockwise parametrization, and likewise for $R_{br}$. This gives
-\begin{equation}\label{eq:areas}
-\tfrac13=xy+a_l+b,\qquad\tfrac13=(1-x)y+a_r-b.
+Reflect $w_l$ across $x=0$: $w_l$ followed by its mirror image runs from $J$ to $J'=(-x,y)$, a chord of length $2x$, and encloses signed area $2a_l$ with it. By Lemma~\ref{lem:B} and scaling $\operatorname{length}(w_l)\ge\varphi(x,\frac12|a_l|)$; similarly for $w_b$ (chord $y$, area $b$) and $w_r$ (chord $1-x$). With \eqref{eq:areas},
+\begin{equation}\label{eq:Phidelta}
+L\ge\Phi_\delta(x,y,b)=\varphi\bigl(x,\tfrac12|\alpha_1-xy-b|\bigr)+\varphi\bigl(1-x,\tfrac12|\alpha_2-(1-x)y+b|\bigr)+\varphi\bigl(y,\tfrac12|b|\bigr),
 \end{equation}
-
-
-\subsection{Unfolding}
-Reflect $w_l$ across the line $x=0$ (Figure~\ref{fig:areas}(b)). The wall followed by its mirror image runs from $J$ to $J'=(-x,y)$, a chord of length $2x$, and encloses signed area $2a_l$ with that chord, since $C_l$ and its mirror image add. Lemma~\ref{lem:B} and scaling give $\operatorname{length}(w_l)\ge\varphi(x,|a_l|/2)$. In the same way $\operatorname{length}(w_b)\ge\varphi(y,|b|/2)$ and $\operatorname{length}(w_r)\ge\varphi(1-x,|a_r|/2)$. Adding and using \eqref{eq:areas},
-\begin{equation}\label{eq:Phi}
-L\ \ge\ \Phi(x,y,b):=\varphi\Bigl(x,\tfrac12\bigl|\tfrac13-xy-b\bigr|\Bigr)+\varphi\Bigl(1-x,\tfrac12\bigl|\tfrac13-(1-x)y+b\bigr|\Bigr)+\varphi\Bigl(y,\tfrac12|b|\Bigr).
-\end{equation}
+where $\alpha_i=\frac13+\delta_i$; for equal areas $\Phi=\Phi_0$.
 
 \subsection{The three-variable inequality}
-In Section~\ref{sec:unequal} the areas of the two bottom regions are $\alpha_1=\tfrac13+\delta_1$ and $\alpha_2=\tfrac13+\delta_2$. The same unfolding gives $L\ge\Phi_\delta$, where
-\begin{equation}\label{eq:Phidelta}
-\Phi_\delta(x,y,b)=\varphi\Bigl(x,\tfrac12\bigl|\alpha_1-xy-b\bigr|\Bigr)+\varphi\Bigl(1-x,\tfrac12\bigl|\alpha_2-(1-x)y+b\bigr|\Bigr)+\varphi\Bigl(y,\tfrac12|b|\Bigr),
-\end{equation}
-and $\Phi=\Phi_0$. Put $Y_0=\Lstar-1=0.6232781\ldots$ and, for $0<x\le\tfrac12$, $u=1-x\in[\tfrac12,1)$,
-\[
-p_1=2u,\qquad p_2=\frac1{2u},\qquad q=p_1-p_2=\frac{(2u-1)(2u+1)}{2u}\in[0,\tfrac32).
-\]
+Put $Y_0=\Lstar-1=0.6232781\ldots$ and, for $0<x\le\frac12$, $u=1-x$, $p_1=2u$, $p_2=\frac1{2u}$, $q=p_1-p_2=\frac{(2u-1)(2u+1)}{2u}\in[0,\frac32)$.
 
 \begin{lemma}[Three-variable inequality]\label{lem:G}
-\begin{enumerate}
-\item For $0<x<1$, $0<y<1$ and all real $b$, $\Phi(x,y,b)\ge\Lstar$, with equality only at $v^*=(1/2,\ystar,0)$.
-\item (Pressure bound) Let $0<x\le\tfrac12$ and $0<y\le Y_0$, and let $\delta_1,\delta_2$ be real. For every real $b$,
+(1) For $0<x,y<1$ and real $b$, $\Phi(x,y,b)\ge\Lstar$, with equality only at $v^*=(\frac12,\ystar,0)$.
+
+(2) Let $0<x\le\frac12$, $0<y\le Y_0$, $\delta_1,\delta_2$ real. For every real $b$,
 \[
-\Phi_\delta(x,y,b)\ \ge\ \min\Bigl\{\,1.8,\ \Lstar+(1-2x)^2B(x,y)+p_1\delta_1+p_2\delta_2\Bigr\},
+\Phi_\delta(x,y,b)\ge\min\bigl\{1.8,\ \Lstar+(1-2x)^2B(x,y)+p_1\delta_1+p_2\delta_2\bigr\},\quad B=\frac1{6u}+\frac y2-\frac{(2u+1)^2y^3}{12u^2}>0.
 \]
-where $B(x,y)=\dfrac1{6u}+\dfrac y2-\dfrac{(2u+1)^2y^3}{12u^2}>0$.
-\end{enumerate}
 \end{lemma}
 
-\idea{Split $\Phi$ exactly into three brackets, one for each wall, plus a linear term. The side pressures $p_1,p_2$ that multiply the signed areas in the brackets are free, and the stem pressure $q=p_1-p_2$ is then forced; the area constraints cancel the dependence on $b$ and make the linear term simple. Each bracket is bounded below by Lemma~\ref{lem:bracket} without knowing its area. For $p_1=p_2=1$ (the pressure of the Y) this loses an amount $\Theta(x)$ (Section~\ref{sec:other}); for the pressures above the loss turns into a gain of order $(1-2x)^2$.}
-
 \begin{proof}
-\emph{Step 0: reductions.} Since $\varphi(c,A)\ge c$, we have $\Phi_\delta\ge x+(1-x)+y=1+y$. So if $y>Y_0$, then $\Phi>\Lstar$ (take $\delta=0$). By the symmetry $\Phi_{\delta}(1-x,y,-b)=\Phi_{\delta'}(x,y,b)$, with $\delta'=(\delta_2,\delta_1)$, which swaps the first two terms, $x\le\tfrac12$ suffices. This is why part~(2) is stated for $x\le\tfrac12$, $y\le Y_0$ only.
+\emph{Step 0.} Since $\varphi(c,A)\ge c$, $\Phi_\delta\ge1+y$, so $\Phi>\Lstar$ if $y>Y_0$ ($\delta=0$). The symmetry $\Phi_\delta(1-x,y,-b)=\Phi_{(\delta_2,\delta_1)}(x,y,b)$ lets us take $x\le\frac12$.
 
-\emph{Step 1: splitting identity.} Let $a_l=\alpha_1-xy-b$ and $a_r=\alpha_2-(1-x)y+b$. For any $p_1,p_2$,
-\[
-p_1a_l+p_2a_r=p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)\,y-(p_1-p_2)\,b,
-\]
-so with $\ell_l=\varphi(x,\tfrac12|a_l|)$ and so on,
+\emph{Step 1: splitting.} With $a_l=\alpha_1-xy-b$, $a_r=\alpha_2-uy+b$ and any $p_1,p_2$: $p_1a_l+p_2a_r=p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)y-(p_1-p_2)b$. So, with $\ell_l=\varphi(x,\frac12|a_l|)$, $\ell_r=\varphi(u,\frac12|a_r|)$,
 \begin{equation}\label{eq:split}
-\Phi_\delta=\bigl[\ell_l-p_1a_l\bigr]+\bigl[\ell_r-p_2a_r\bigr]+\bigl[\varphi(y,\tfrac12|b|)-q\,b\bigr]+p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)\,y .
+\Phi_\delta=[\ell_l-p_1a_l]+[\ell_r-p_2a_r]+[\varphi(y,\tfrac12|b|)-qb]+p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)y.
 \end{equation}
-The brackets depend on the areas only through the single signed area of their own wall, and the last terms are linear in $y$ and in $\delta$.
 
-\emph{Step 2: the brackets.} (Here $\ell_r=\varphi(u,\tfrac12|a_r|)$ and $\ell_l=\varphi(x,\tfrac12|a_l|)$.) With $p_1=2u$, $p_2=\tfrac1{2u}$ we have $p_1x=2u(1-u)\le\tfrac12$ and $p_2u=\tfrac12$. Also $q\le\tfrac32$, so $qy\le\tfrac32Y_0<0.94\le1$ when $q>0$. So Lemma~\ref{lem:bracket} applies to the left wall (chord $x$, pressure $p_1$), to the right wall (chord $u$, pressure $p_2$) and, if $q>0$, to the stem (chord $y$, pressure $q$). We examine the case in which alternative~(b) holds for one of them.
-\begin{itemize}
-\item Left wall long: $\ell_l\ge(\pi-\arcsin(p_1x))/p_1\ge\tfrac{5\pi/6}{2}=\tfrac{5\pi}{12}$, since $\arcsin(p_1x)\le\tfrac\pi6$ and $p_1<2$. The other two terms are at least $u\ge\tfrac12$ and $y>0$. So $\Phi_\delta\ge\tfrac{5\pi}{12}+\tfrac12=1.809>1.8$.
-\item Right wall long: $\ell_r\ge(\pi-\tfrac\pi6)/p_2\ge\tfrac{5\pi}6$ since $p_2\le1$. So $\Phi_\delta>2.6$.
-\item Stem long (only if $q>0$): $\varphi(y,\tfrac12|b|)\ge(\pi-\arcsin(qy))/q\ge\tfrac{\pi/2}{3/2}=\tfrac\pi3$, and the first two terms are at least $x+u=1$. So $\Phi_\delta\ge1+\tfrac\pi3>2.04$.
-\end{itemize}
-In each of these cases the bound in~(2) holds, because the minimum is at most $1.8$. In the remaining case the three brackets satisfy~(a); for the stem with $q=0$ we use $\varphi(y,\tfrac12|b|)\ge y$ instead, which is the limit of $\mathcal F_{\min}(qy)/q$ as $q\to0$. By Lemma~\ref{lem:Fmin}(2) with $t=p_1x\le\tfrac12$ (left), $\mathcal F_{\min}(p_2u)/p_2=2u\,\mathcal F_{\min}(\tfrac12)$ (right) and Lemma~\ref{lem:Fmin}(3) with $s=qy\le1$ (stem),
+\emph{Step 2: brackets.} For $p_1=2u,p_2=\frac1{2u}$: $p_1x=2u(1-u)\le\frac12$, $p_2u=\frac12$, $qy\le\frac32Y_0<0.94$. So Lemma~\ref{lem:bracket} applies to the left wall (chord $x$, pressure $p_1$), the right wall (chord $u$, pressure $p_2$) and, if $q>0$, the stem (chord $y$, pressure $q$). If (b) holds for one of them: left long, $\ell_l\ge\frac{5\pi/6}{2}$ (as $\arcsin(p_1x)\le\frac\pi6$, $p_1<2$) and the others are $\ge u+y$, so $\Phi_\delta\ge\frac{5\pi}{12}+\frac12=1.809>1.8$; right long, $\ell_r\ge\frac{5\pi}6$ ($p_2\le1$), so $\Phi_\delta>2.6$; stem long, $\varphi\ge\frac{\pi/2}{3/2}=\frac\pi3$ and $\ell_l+\ell_r\ge1$, so $\Phi_\delta>2.04$. In each case~(2) holds, as the minimum is $\le1.8$. Otherwise all brackets satisfy (a) (for $q=0$ use $\varphi(y,\frac12|b|)\ge y$). By the chord bound of Lemma~\ref{lem:Fmin} with $t=p_1x\le\frac12$, $\mathcal F_{\min}(p_2u)/p_2=2u\mathcal F_{\min}(\frac12)$, and the cubic bound with $s=qy\le1$,
 \[
-\ell_l-p_1a_l\ge2(1-u)\mathcal F_{\min}(\tfrac12),\qquad
-\ell_r-p_2a_r\ge2u\,\mathcal F_{\min}(\tfrac12),\qquad
-\varphi(y,\tfrac12|b|)-qb\ge y-\tfrac{q^2y^3}{3}.
+\ell_l-p_1a_l\ge2(1-u)\mathcal F_{\min}(\tfrac12),\quad\ell_r-p_2a_r\ge2u\mathcal F_{\min}(\tfrac12),\quad\varphi(y,\tfrac12|b|)-qb\ge y-\tfrac{q^2y^3}3.
 \]
 
-\emph{Step 3: the estimate.} Insert these into \eqref{eq:split}. Use $2\mathcal F_{\min}(\tfrac12)+\tfrac23=\Lstar$, $p_1+p_2=2u+\tfrac1{2u}$ and $p_1x+p_2u=2u(1-u)+\tfrac12$, and the identities $2u+\tfrac1{2u}-2=\tfrac{(2u-1)^2}{2u}$, $\tfrac12-2u(1-u)=\tfrac{(2u-1)^2}2$ and $q^2=\tfrac{(2u-1)^2(2u+1)^2}{4u^2}$. With $2u-1=1-2x$ this gives
+\emph{Step 3.} Insert in \eqref{eq:split}; use $2\mathcal F_{\min}(\frac12)+\frac23=\Lstar$, $p_1+p_2-2=\frac{(2u-1)^2}{2u}$, $\frac12-2u(1-u)=\frac{(2u-1)^2}2$, $q^2=\frac{(2u-1)^2(2u+1)^2}{4u^2}$ and $2u-1=1-2x$:
 \[
-\Phi_\delta-\Lstar-p_1\delta_1-p_2\delta_2\ \ge\ \frac{p_1+p_2-2}{3}+y\Bigl(\tfrac12-2u(1-u)\Bigr)-\frac{q^2y^3}3=(1-2x)^2B(x,y).
+\Phi_\delta-\Lstar-p_1\delta_1-p_2\delta_2\ge\frac{p_1+p_2-2}3+y\Bigl(\tfrac12-2u(1-u)\Bigr)-\frac{q^2y^3}3=(1-2x)^2B(x,y).
 \]
-It remains to show $B>0$ for $\tfrac12\le u<1$ and $0<y\le Y_0$. Now $12u^2B=2u+6u^2y-(2u+1)^2y^3$, and its derivative in $u$ is $(2-4y^3)+u(12y-8y^3)$, which is positive for $y\le0.79$. So $12u^2B\ge$ its value at $u=\tfrac12$, which is $1+\tfrac32y-4y^3$. This is concave in $y\ge0$, equals $1$ at $y=0$ and is $>0.96$ at $y=Y_0$, hence positive on $[0,Y_0]$. This proves~(2).
+For $B>0$ ($\frac12\le u<1$, $0<y\le Y_0$): $12u^2B=2u+6u^2y-(2u+1)^2y^3$ has $u$-derivative $(2-4y^3)+u(12y-8y^3)>0$ for $y\le0.79$, so $12u^2B\ge1+\frac32y-4y^3$ (value at $u=\frac12$), concave in $y$, equal to $1$ at $0$ and $>0.96$ at $Y_0$, hence positive. This proves~(2).
 
-\emph{Step 4: part~(1).} Take $\delta=0$. By Step~0 and part~(2), for $y\le Y_0$ and $x\le\tfrac12$ we get $\Phi\ge\min\{1.8,\Lstar+(1-2x)^2B\}$, and $1.8>\Lstar$; so $\Phi\ge\Lstar$, with strict inequality if $x\ne\tfrac12$ (and also if $y>Y_0$). Now let $x=\tfrac12$, so $p_1=p_2=1$, $q=0$ and \eqref{eq:split} reads
+\emph{Step 4: part (1).} By Step 0 and (2) with $\delta=0$: $\Phi\ge\min\{1.8,\Lstar+(1-2x)^2B\}\ge\Lstar$, strictly unless $x=\frac12$ (and $y\le Y_0$). Let $x=\frac12$: $p_1=p_2=1$, $q=0$ and \eqref{eq:split} reads
 \[
-\Phi-\Lstar=\bigl[\mathcal F(\tfrac12,a_l)-\mathcal F_{\min}(\tfrac12)\bigr]+\bigl[\mathcal F(\tfrac12,a_r)-\mathcal F_{\min}(\tfrac12)\bigr]+\bigl[\varphi(y,\tfrac12|b|)-y\bigr],
+\Phi-\Lstar=[\mathcal F(\tfrac12,a_l)-\mathcal F_{\min}(\tfrac12)]+[\mathcal F(\tfrac12,a_r)-\mathcal F_{\min}(\tfrac12)]+[\varphi(y,\tfrac12|b|)-y],
 \]
-because $\tfrac23-y+2\mathcal F_{\min}(\tfrac12)=\Lstar-y$. If $\Phi=\Lstar$ then no wall is long (these cases give $\Phi>\Lstar$), so by Lemma~\ref{lem:bracket}(a) each of the three brackets is $\ge0$, hence all vanish. The equality in the stem bracket gives $b=0$, since $\varphi(y,A)=y$ only for $A=0$. The equality in the side brackets gives $a_l=a_r=2A^*(\tfrac12)=\tfrac\pi{12}-\tfrac{\sqrt3}8$, where $A^*(\tfrac12)=\bigl(\tfrac\pi3-\tfrac{\sqrt3}2\bigr)/8$. Then $y=\tfrac23-a_l-a_r=\tfrac23-\tfrac\pi6+\tfrac{\sqrt3}4=\ystar$. So $(x,y,b)=v^*$; conversely $\Phi(v^*)=\ystar+2\cdot\tfrac\pi6=\Lstar$ by Section~\ref{sec:Y}.
+as $\frac23-y+2\mathcal F_{\min}(\frac12)=\Lstar-y$. If $\Phi=\Lstar$, no wall is long, so each bracket is $\ge0$ by Lemma~\ref{lem:bracket}(a) and all vanish. The stem bracket gives $b=0$ ($\varphi(y,A)=y$ only for $A=0$); the side brackets give $a_l=a_r=2A^*(\frac12)=\frac\pi{12}-\frac{\sqrt3}8$, so $y=\frac23-a_l-a_r=\ystar$. Conversely $\Phi(v^*)=\ystar+\frac\pi3=\Lstar$.
 \end{proof}
-
-At $x=\tfrac12$ each bracket sits at its strict minimum: the two side walls are arcs of radius $1$ in the square, meeting the stem at $120^\circ$. This is the Y.
 
 \begin{theorem}[Tidy splits]\label{thm:classA}
 Every split in class $\cA$ has $L\ge\Lstar$, with equality only for the Y and its three rotations.
 \end{theorem}
-
 \begin{proof}
-Propositions~\ref{prop:count} and~\ref{prop:ruleout} give $L\ge1.7236$ except in the main case, where $L\ge\Phi(x,y,b)\ge\Lstar$ by \eqref{eq:Phi} and Lemma~\ref{lem:G}. If $L=\Lstar$, then $(x,y,b)=v^*$ and each unfolding bound is an equality, so each doubled wall is a circular arc, by the equality clause of Lemma~\ref{lem:B}, which in turn rests on the equality clause of Lemma~\ref{lem:A} (equality only for a circle traversed once, valid also for curves with self-intersections). The doubled stem encloses area $0$, so the stem is the segment from $(1/2,\ystar)$ to $(1/2,0)$. The doubled left wall runs from $J$ to $J'=(-1/2,\ystar)$ and encloses with the chord the signed area $2a_l=\tfrac\pi6-\tfrac{\sqrt3}4>0$. The circular arc on this chord that cuts off this area on the side given by the sign is unique (the area increases strictly with the half-angle); it has radius $1$ and half-angle $\pi/6$, and its midpoint lies on $x=0$. So the doubled curve is symmetric about $x=0$, and $w_l$, being the part in $\{x>0\}$, is its right half, which is the left arc of the Y. Likewise on the right. So the split is the Y, up to the rotation used in Section~\ref{sec:ruleout}. The Y is symmetric in $x=1/2$, so there are exactly four optimal configurations.
+By Propositions~\ref{prop:count} and~\ref{prop:ruleout}, $L\ge1.7236$ except in the main case, where $L\ge\Phi\ge\Lstar$ by \eqref{eq:Phidelta} and Lemma~\ref{lem:G}. If $L=\Lstar$, then $(x,y,b)=v^*$ and each unfolding bound is an equality, so each doubled wall is a circular arc by Lemma~\ref{lem:B}. The doubled stem encloses area $0$, so the stem is the segment from $(\frac12,\ystar)$ to $(\frac12,0)$. The doubled left wall runs from $J$ to $(-\frac12,\ystar)$ and encloses signed area $2a_l=\frac\pi6-\frac{\sqrt3}4>0$ with the chord; the arc on this chord cutting off this area (unique, since area is strictly increasing in the half-angle) has radius $1$, half-angle $\frac\pi6$ and midpoint on $x=0$, so it is symmetric about $x=0$ and $w_l$, its right half, is the left arc of the Y. Likewise on the right. So the split is the Y up to the rotation used above; the Y is symmetric in $x=\frac12$, so there are exactly four.
 \end{proof}
 
 \section{Existence and regularity}\label{sec:existence}
-
-Throughout this section $F$, $F'$ and $E$ are splits of $Q$ into sets of finite perimeter, and we work with $2L(F)=\sum_{i=1}^3P(F_i;\intQ)$, in which each interface is counted twice.
-
-\subsection{Existence}
-The square is bounded with Lipschitz boundary, so a minimizing sequence has a subsequence converging in $L^1(Q)$ (compactness in $BV$, \cite[Ch.~12]{Maggi}). Areas pass to the limit and $P(\,\cdot\,;\intQ)$ is lower semicontinuous, so a minimizer exists. Unlike in the plane, no area can escape.
-
-\subsection{Volume fixing inside the square}
-The regularity theory applies to \emph{almost-minimizers}: configurations that beat every local competitor up to an error proportional to the area moved. A competitor that changes a minimizer inside a small disk usually has the wrong areas, so we need a way to repair the areas cheaply somewhere else. In the plane this is \cite[\S\S29.5--29.6]{Maggi}; here the repair must happen inside the square.
-
-\idea{Push a little area across an interface between two regions with a small flow supported near a point of that interface. Two independent pushes, along a spanning tree of the ``who touches whom'' graph, can adjust two areas, and the third follows. The cost is linear in the area moved. Two sets of such disks far apart ensure that every small disk misses one set.}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=4.5]
-  \def\ys{0.5760806}
-  \draw[thick] (0,0) rectangle (1,1);
-  \draw[very thick] (0.5,0) -- (0.5,\ys);
-  \draw[very thick] (0.5,\ys) arc[start angle=60,end angle=90,radius=1];
-  \draw[very thick] (0.5,\ys) arc[start angle=120,end angle=90,radius=1];
-  \node at (0.22,0.3) {$E_1$}; \node at (0.78,0.3) {$E_2$}; \node at (0.5,0.86) {$E_3$};
-  \fill[blue!25] (0.5,0.15) circle[radius=0.07]; \draw[thick] (0.5,0.15) circle[radius=0.07];
-  \draw[->,thick,red!70!black] (0.45,0.15) -- (0.56,0.15);
-  \fill[blue!25] (0.15,0.6988) circle[radius=0.07]; \draw[thick] (0.15,0.6988) circle[radius=0.07];
-  \draw[->,thick,red!70!black] (0.15,0.65) -- (0.162,0.76);
-  \draw[thick,dashed] (0.5,0.42) circle[radius=0.07];
-  \draw[->,thick,red!70!black] (0.45,0.42) -- (0.56,0.42);
-  \draw[thick,dashed] (0.33,0.6541) circle[radius=0.07];
-  \draw[->,thick,red!70!black] (0.326,0.605) -- (0.352,0.712);
-\end{tikzpicture}
-\caption{Lemma~\ref{lem:V}, drawn for the Y of Figure~\ref{fig:Y} (with $E_i=R_i$) and the spanning tree $E_1|E_2$ (the stem), $E_1|E_3$ (the left arc). Each family (solid, dashed) has one disk on each of these two interfaces; the four disks are disjoint. A small flow inside a disk pushes area across its interface (arrows). Two independent pushes fix two areas, and the third follows since the areas add up to $1$.}
-\label{fig:V}
-\end{figure}
+\emph{Existence.} A minimizing sequence has an $L^1$-convergent subsequence ($BV$ compactness on the Lipschitz domain $Q$, \cite[Ch.~12]{Maggi}); areas pass to the limit and $P(\cdot;\intQ)$ is lower semicontinuous, so a minimizer exists. We write $2L(F)=\sum_iP(F_i;\intQ)$.
 
 \begin{lemma}[Volume fixing]\label{lem:V}
-Let $E$ be a split of $Q$ into three sets of finite perimeter of area $1/3$. There are two families of two closed disks each, all four disks inside $\intQ$ and at positive distance from one another, and constants $\varepsilon>0$ and $C_V$, with the following property. Let $\mathfrak B$ be either family and $F$ a split of $Q$ that coincides with $E$ inside the disks of $\mathfrak B$, with every area within $\varepsilon$ of $1/3$. Then there is a split $F'$ that coincides with $F$ outside the disks of $\mathfrak B$, has all three areas equal to $1/3$, and satisfies
-\[
-2L(F')\le 2L(F)+C_V\sum_{i=1}^3\Bigl|\,|F_i|-\tfrac13\Bigr|.
-\]
+Let $E$ be a split. There are two families of two closed disks each, all four in $\intQ$ and pairwise disjoint, and $\varepsilon,C_V>0$, such that: if $F$ is a split with $F=E$ inside the disks of a family and all areas within $\varepsilon$ of $1/3$, then some split $F'$ equals $F$ outside those disks, has all areas $1/3$, and $2L(F')\le2L(F)+C_V\sum_i\bigl||F_i|-\frac13\bigr|$.
 \end{lemma}
-
 \begin{proof}
-\emph{Step 1: the interface graph is connected.} Add $E_0=\mathbb R^2\setminus Q$ as a fourth set, which we call the outer \emph{chamber} (we also call the sets of a cluster its chambers), so that $(E_0,E_1,E_2,E_3)$ is a cluster in the sense of \cite{Maggi}. For a cluster, $P(E_h)=\sum_{k\ne h}\Hone(\partial^*E_h\cap\partial^*E_k)$ for every $h$, including $h=0$ \cite[Ch.~29]{Maggi}. Say there is an interface between $E_h$ and $E_k$ ($h,k\in\{1,2,3\}$) when $\Hone(\intQ\cap\partial^*E_h\cap\partial^*E_k)>0$. If a nonempty proper set $S\subset\{1,2,3\}$ had no interface with its complement, then $G=\bigcup_{i\in S}E_i$ would have $P(G;\intQ)=0$. A set with zero perimeter in a connected open set is null or full there, contradicting the areas $1/3$. So the interface graph on $\{1,2,3\}$ is connected; fix two edges $e=\{h_e,k_e\}$ forming a spanning tree.
-
-\emph{Step 2: points and blow-ups.} For each edge $e$, every $z\in\intQ\cap\partial^*E_{h_e}\cap\partial^*E_{k_e}$ is a point where the blow-ups $(E_{h_e}-z)/r$ and $(E_{k_e}-z)/r$ converge in $L^1_{\mathrm{loc}}$ to complementary half-planes as $r\to0$ (De Giorgi's theorem, \cite[Thm.~15.5]{Maggi}; at a point of both reduced boundaries each blow-up is a half-plane, and the two are disjoint, hence complementary); the third region then has density $0$ at $z$. Since the interface has positive length, we may choose two such points $z_e^1,z_e^2$ for each edge, all four distinct.
-
-\emph{Step 3: flows.} Fix a smooth radial function $\psi\ge0$ supported in the unit disk with
-\[\int_{-1}^1\psi(t,0)\,dt=1.\]
-For a family $m$ and an edge $e$ write $z_e=z_e^m$, let $\nu_e=\nu_{E_{h_e}}(z_e)$ be the outer unit normal, and put $T_e(z)=\psi((z-z_e)/r)\,\nu_e$ for $z\in\mathbb R^2$. By the Gauss--Green formula, the change of variables $z=z_e+rw$ and the $L^1_{\mathrm{loc}}$ convergence of the blow-ups, $\frac1r\int_{E_j}\operatorname{div}T$ tends to $+1$ for $j=h_e$, to $-1$ for $j=k_e$ and to $0$ for the third region. So the $3\times2$ matrix $M(r)$ with entries $\frac1r\int_{E_j}\operatorname{div}T_e$ (one column for each of the two edges $e$) tends to the signed incidence matrix of the tree. Its columns sum to $0$, since $\int_Q\operatorname{div}T=0$ for $T$ supported inside $Q$. Deleting one row of the incidence matrix of a tree leaves a matrix of determinant $\pm1$, so for small $r$ the reduced matrix of $M(r)$ is invertible. The same $r$ serves for all four points, since the limit matrix is the same for both families. Fix such an $r$, also small enough that the four disks $B(z_e^m,r)$ lie in $\intQ$ at positive distance from one another. The disks with $m=1$ form the first family, those with $m=2$ the second.
-
-\emph{Step 4: fixing the areas.} For a family $m$, with edges $e_1,e_2$, and $t\in\mathbb R^2$ put $f_t=\mathrm{Id}+t_1T_{e_1}+t_2T_{e_2}$. For $|t|$ small this is a diffeomorphism of the plane that is the identity outside the disks of the family and maps each disk onto itself. Let $V_j(t)=|f_t(E_j)|$. Then $V$ is smooth, $V(0)=(\tfrac13,\tfrac13,\tfrac13)$, $\sum_jV_j\equiv1$, and $DV(0)=r\,M(r)$ by the first variation of volume \cite[Prop.~17.8]{Maggi}. By the inverse function theorem, applied to each family, there are $\varepsilon_0>0$ and $C_1$ (the smaller $\varepsilon_0$ and the larger $C_1$ of the two families) such that for every $\eta$ with $\eta_1+\eta_2+\eta_3=0$ and Euclidean norm $|\eta|<\varepsilon_0$ there is $t(\eta)$ with $|t(\eta)|\le C_1|\eta|$ and $V(t(\eta))=(\tfrac13,\tfrac13,\tfrac13)+\eta$. Put $\varepsilon=\varepsilon_0/\sqrt3$. If $F$ coincides with $E$ inside the disks, then $|f_t(F_j)|=|F_j|+V_j(t)-\tfrac13$, since $f_t$ moves nothing outside the disks. Take $\eta_j=\tfrac13-|F_j|$. If every area of $F$ is within $\varepsilon$ of $1/3$ then $|\eta|<\sqrt3\,\varepsilon=\varepsilon_0$, and $F'_j=f_{t(\eta)}(F_j)$ has area $1/3$.
-
-\emph{Step 5: cost.} The derivative of $f_t$ is within $C_2|t|$ of the identity, with $C_2$ the larger of the constants for the two families, so by the area formula \cite[Prop.~17.1]{Maggi} each reduced boundary inside the disks is stretched by a factor at most $1+C_2|t|$. Inside the disks $F=E$, so $2L(F')\le2L(F)+C_2|t|\,2L(E)\le2L(F)+2C_1C_2L(E)\,|\eta|$. Since $|\eta|\le|\eta_1|+|\eta_2|+|\eta_3|$, the lemma holds with $C_V=2C_1C_2L(E)$.
+The interface graph on $\{1,2,3\}$ (an edge if $\Hone(\intQ\cap\partial^*E_h\cap\partial^*E_k)>0$) is connected, else a union of regions would have zero perimeter in $\intQ$, hence be null or full. For each edge $e=\{h_e,k_e\}$ of a spanning tree take (the interface having positive length) two points $z_e^m\in\intQ\cap\partial^*E_{h_e}\cap\partial^*E_{k_e}$, all four distinct, where the blow-ups are complementary half-planes and the third region has density $0$ \cite[Thm.~15.5]{Maggi}, and bump flows $T_e^m=\psi((\cdot-z_e^m)/r)\nu_e$ ($\nu_e$ the outer normal of $E_{h_e}$, $\psi\ge0$ radial with unit flux across a diameter). By Gauss--Green the matrix $M(r)=\bigl(\frac1r\int_{E_j}\operatorname{div}T_e^m\bigr)$ tends to the incidence matrix of the tree, whose reduced minors are $\pm1$; take $r$ small so that its reduced matrix is invertible and the disks are disjoint. For a family, $f_t=\mathrm{Id}+\sum_et_eT_e^m$ is a diffeomorphism supported in its disks, and $V(t)=(|f_t(E_j)|)_j$ has $DV(0)=rM(r)$ \cite[Prop.~17.8]{Maggi}, so by the inverse function theorem the areas can be corrected by some $t$ with $|t|\le C_1\sum_i\bigl||F_i|-\frac13\bigr|$ (for $F=E$ in the disks, $|f_t(F_j)|=|F_j|+V_j(t)-\frac13$). The area formula \cite[Prop.~17.1]{Maggi} gives $2L(F')\le2L(F)+C_2|t|\,2L(E)$, as $Df_t$ is within $C_2|t|$ of $\mathrm{Id}$.
 \end{proof}
 
-\subsection{Almost-minimality}
-Let $E$ be a minimizer and $d_0>0$ the distance between the two families of Lemma~\ref{lem:V}. A disk of radius $r_0<d_0/2$ misses one of the families. Take $r_0$ that small and with $\pi r_0^2<\varepsilon$. Let $F$ be a split such that every $F_i\,\Delta\,E_i$ is compactly contained in a disk $B$ of radius at most $r_0$. Apply Lemma~\ref{lem:V} with the family that $B$ misses: each area differs from $1/3$ by at most $|F_i\,\Delta\,E_i|\le\pi r_0^2<\varepsilon$, so there is $F'$ with equal areas and $2L(E)\le2L(F')\le2L(F)+C_V\sum_i|F_i\,\Delta\,E_i|$. Since $F$ and $E$ agree outside a compact subset of $B$,
+\subsection{Almost-minimality and corner reflection}
+Let $E$ be a minimizer, $d_0$ the distance between the two families, $r_0<d_0/2$ with $\pi r_0^2<\varepsilon$; a disk of radius $\le r_0$ misses one family. If $F$ is a split with $F_i\Delta E_i\subset\subset B$, such a disk, Lemma~\ref{lem:V} gives $F'$, so $2L(E)\le2L(F')$ and
 \begin{equation}\label{eq:almostmin}
-\sum_{i=1}^3P(E_i;B\cap\intQ)\le\sum_{i=1}^3P(F_i;B\cap\intQ)+\Lambda\sum_i|E_i\,\Delta\,F_i|,\qquad\Lambda=C_V.
+\sum_iP(E_i;B\cap\intQ)\le\sum_iP(F_i;B\cap\intQ)+\Lambda\sum_i|E_i\Delta F_i|,\qquad\Lambda=C_V.
 \end{equation}
-
-\emph{Motivation for the hole step; the version used is Proposition~\ref{prop:refl}.} The minimality used in \cite[(1.15)]{CLM} compares a cluster with every cluster $F$ that differs from it only inside a ball, including one that gives a part $H$ of $B\cap\intQ$ to the outside chamber $F_0$. Such an $F$ is not a split. Give $H$ to one of the regions: $G_1=F_1\cup H$, $G_2=F_2$, $G_3=F_3$. Every interface of $G$ inside $Q$ is an interface of $F$ (the one between $H$ and $F_1$ disappears), so $\sum_iP(G_i;B\cap\intQ)\le\sum_{h=0}^3P(F_h;B\cap\intQ)$. Since $E_0$ does not meet $\intQ$, $|H|\le|F_0\,\Delta\,E_0|$, so $\sum_{i=1}^3|G_i\,\Delta\,E_i|\le\sum_{h=0}^3|F_h\,\Delta\,E_h|$. Applying \eqref{eq:almostmin} to $G$ gives
-\[
-\sum_{i=1}^3P(E_i;B\cap\intQ)\le\sum_{h=0}^3P(F_h;B\cap\intQ)+\Lambda\sum_{h=0}^3|E_h\,\Delta\,F_h| .
-\]
-This computation covers only competitors that change $E$ inside $B\cap\intQ$; it does not by itself show minimality in the sense of \cite{CLM} for competitors that also alter the exterior chamber near $\partial Q$. We do not need that: \cite{CLM} is applied only to the reflected clusters $D$ in the open window $W$, where the exterior chamber $D_0=\mathbb R^2\setminus W$ is untouched by competitors, and the hole step is redone for them in the proof of Proposition~\ref{prop:refl}. The constants: $\Lambda$ and $r_0$ depend on $E$ (through $L(E)$ and the constants of Lemma~\ref{lem:V}), and $\Lambda=C_V$ before the normalization below.
-
-\subsection{Reflection at the corners}\label{sec:refl}
-This subsection deals with the corners of the square (Figure~\ref{fig:corner}).
-\idea{Regularity theory works in open sets, and the square is not smooth at its corners. Reflecting the minimizer across the two sides at a corner turns the corner into an interior point of a symmetric partition of a neighborhood. Summing the almost-minimality inequality over the four mirror images of a competitor shows that the symmetric partition is almost-minimizing there.}
-
-Fix a corner. After a rigid motion it is the origin and $Q=[0,1]^2$. Let $W=(-0.6,0.6)^2$, let $\tau_1(x,y)=(-x,y)$ and $\tau_2(x,y)=(x,-y)$, and let $\mathcal G=\{\mathrm{id},\tau_1,\tau_2,\tau_1\tau_2\}$. The set $W\cap Q=[0,0.6)^2$ meets $\partial Q$ only in the two sides through the origin, and the four sets $W\cap g(\intQ)$, $g\in\mathcal G$, are the four open quadrants of $W$. For a split $E$ put
-\[
-D_i=W\cap\bigcup_{g\in\mathcal G}g(E_i)\qquad(i=1,2,3).
-\]
-The $D_i$ partition $W$ up to a null set, each is $\mathcal G$-invariant, and $D_i\cap Q=E_i\cap W$.
-
-\emph{Normalization.} The regularity theorem below is stated for clusters represented by sets with $\partial D_i=\operatorname{spt}\mu_{D_i}$, where $\mu_{D_i}$ is the Gauss--Green measure (the support of the perimeter measure). Every set of finite perimeter has such a representative \cite[Prop.~12.19]{Maggi}, which we always use for the $D_i$; an arbitrary representative (for example an open set) would have extra topological boundary, and the conclusion $\partial\mathcal E=\bigcup\gamma_i$ would be false for it. Since $D_i$ is $\mathcal G$-invariant up to null sets, $\operatorname{spt}\mu_{D_i}$ is $\mathcal G$-invariant, so with this representative $\partial D$ and the chambers are $\mathcal G$-invariant, as used below. Chambers of zero area in $W$ are discarded.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3.1]
-  \tikzset{wall/.style={very thick,blue!60!black},mir/.style={thick,dashed,blue!40}}
-  % (a) the window W at a corner
-  \begin{scope}
-  \fill[blue!6] (0,0) rectangle (0.6,0.6);
-  \draw[gray] (-0.6,-0.6) rectangle (0.6,0.6);
-  \draw[thick] (0,0) -- (0.6,0); \draw[thick] (0,0) -- (0,0.6);
-  \draw[gray,dashed] (-0.6,0) -- (0,0); \draw[gray,dashed] (0,-0.6) -- (0,0);
-  \foreach \sx/\sy/\st in {1/1/wall,-1/1/mir,1/-1/mir,-1/-1/mir}{
-    \draw[\st] (\sx*0.3,\sy*0.32) -- (\sx*0.3,0);
-    \draw[\st] (\sx*0.3,\sy*0.32) -- (0,\sy*0.49);
-    \draw[\st] (\sx*0.3,\sy*0.32) -- (\sx*0.6,\sy*0.6);
-  }
-  \fill (0.3,0.32) circle (0.015);
-  \draw[thick,fill=orange!40] (0.45,0.15) circle (0.05);
-  \foreach \sx/\sy in {-1/1,1/-1,-1/-1}{\draw[dotted,thick] (\sx*0.45,\sy*0.15) circle (0.05);}
-  \node[font=\scriptsize] at (0.47,0.06) {$B$};
-  \node[font=\scriptsize,above] at (0.3,0.6) {$Q$};
-  \node[font=\scriptsize,right] at (0.6,0) {$\tau_2$};
-  \node[font=\scriptsize,above] at (0,0.6) {$\tau_1$};
-  \node[font=\small] at (0,-0.75) {(a)};
-  \end{scope}
-  % (b) two configurations ruled out at a corner
-  \begin{scope}[xshift=1.55cm]
-  \draw[gray] (-0.45,-0.45) rectangle (0.45,0.45);
-  \draw[gray,dashed] (-0.45,0) -- (0.45,0); \draw[gray,dashed] (0,-0.45) -- (0,0.45);
-  \draw[wall] (-0.45,0.02) .. controls (-0.2,0.0) and (0.2,0.0) .. (0.45,0.02);
-  \fill (0,0) circle (0.015);
-  \node[font=\scriptsize] at (0.22,0.18) {same};
-  \node[font=\scriptsize] at (0.22,-0.18) {chamber};
-  \node[font=\small] at (0,-0.75) {(b)};
-  \end{scope}
-  \begin{scope}[xshift=2.75cm]
-  \draw[gray] (-0.45,-0.45) rectangle (0.45,0.45);
-  \draw[wall] (0,0) -- (0,0.45); \draw[wall] (0,0) -- (0.45,0);
-  \draw[wall,dotted] (0,0) -- (210:0.45);
-  \fill (0,0) circle (0.015);
-  \draw (0.1,0) arc (0:90:0.1); \node[font=\scriptsize] at (0.16,0.16) {$90^\circ$};
-  \node[font=\small] at (0,-0.75) {(c)};
-  \end{scope}
-\end{tikzpicture}
-\caption{Reflection at a corner. (a) The window $W$: the walls of $E$ in $W\cap Q$ (solid) and their images under $\tau_1$, $\tau_2$ and $\tau_1\tau_2$ (dashed) form the symmetric partition $D$. A competitor in a small disk $B$ is folded back into $Q$ from each of its images (dotted). (b) A wall through the corner would be tangent to an axis, and the reflection in that axis would swap its two sides, which lie in one chamber. (c) A junction at the corner would need two rays fixed by the reflections, along the two axes, at $90^\circ$ instead of $120^\circ$.}
-\label{fig:corner}
-\end{figure}
-
-Each $D_i$ has finite perimeter in $W$ by the next lemma, hence in $\mathbb R^2$, because $\partial W$ has finite length.
-
-\begin{lemma}[No length on the mirror lines]\label{lem:mirror}
-The perimeter measure of each $D_i$ gives no mass to the two axes: for every open $U\subset W$,
-\[
-P(D_i;U)=\sum_{g\in\mathcal G}P\bigl(D_i;U\cap g(\intQ)\bigr),\qquad\text{and}\qquad P\bigl(D_i;U\cap g(\intQ)\bigr)=P\bigl(E_i;g(U)\cap\intQ\bigr).
-\]
-\end{lemma}
-
-\begin{proof}
-The second identity holds because $g$ is an isometry with $g=g^{-1}$ that maps $U\cap g(\intQ)$ onto $g(U)\cap\intQ$, and $D_i\cap\intQ=E_i\cap\intQ$ inside $W$. For the first, it suffices to show $P(D_i;W)\le\sum_gP(D_i;W\cap g(\intQ))$. By the second identity the right side equals $4P(E_i;W\cap\intQ)<\infty$, so this shows that $D_i$ has finite perimeter in $W$; then $P(D_i;\cdot)$ is a finite measure on $W$, and the inequality says that it gives no mass to the axes.
-
-Let $T\in C^1_c(W;\mathbb R^2)$ with $|T|\le1$. For $g\in\mathcal G$ put $(g_*T)(z)=g\,T(gz)$; it lies in $C^1_c(W)$ because $W$ is $\mathcal G$-invariant, and $\operatorname{div}(g_*T)(z)=(\operatorname{div}T)(gz)$. Since $g(D_i)=D_i$, the change of variables $z\mapsto gz$ gives $\int_{D_i}\operatorname{div}(g_*T)=\int_{D_i}\operatorname{div}T$. So $\tilde T=\frac14\sum_gg_*T$ satisfies $|\tilde T|\le1$ and $\int_{D_i}\operatorname{div}\tilde T=\int_{D_i}\operatorname{div}T$. The field $\tilde T$ is invariant under $\tau_1$ and $\tau_2$, so its first component $\tilde T_1$ vanishes on the line $x=0$ and its second component $\tilde T_2$ on the line $y=0$. Being $C^1$ with compact support, it satisfies $|\tilde T_1(x,y)|\le M|x|$ and $|\tilde T_2(x,y)|\le M|y|$ for some $M$.
-
-Let $\eta_\varepsilon(t)=\min\bigl(1,\max(0,|t|/\varepsilon-1)\bigr)$ and $T_\varepsilon(x,y)=\eta_\varepsilon(x)\eta_\varepsilon(y)\tilde T(x,y)$, a Lipschitz field with $|T_\varepsilon|\le1$, compactly supported in the four open quadrants of $W$. Its divergence is $\eta_\varepsilon(x)\eta_\varepsilon(y)\operatorname{div}\tilde T$ plus two terms bounded by $M|x|/\varepsilon\le2M$ and $M|y|/\varepsilon\le2M$ and supported in strips of width $4\varepsilon$ about the axes (since $\eta_\varepsilon'$ is supported in $\varepsilon<|t|<2\varepsilon$, we have $|x|\le2\varepsilon$ there); the strips have area $O(\varepsilon)$, so the error is $O(M\varepsilon)$. Hence $\int_{D_i}\operatorname{div}T_\varepsilon\to\int_{D_i}\operatorname{div}\tilde T$ as $\varepsilon\to0$. On the other hand, after mollifying $T_\varepsilon$ inside the quadrants, $\int_{D_i}\operatorname{div}T_\varepsilon\le\sum_gP(D_i;W\cap g(\intQ))$. Taking the supremum over $T$ gives the claim.
-\end{proof}
+Fix a corner as the origin, $Q=[0,1]^2$; let $W=(-0.6,0.6)^2$, $\tau_1(x,y)=(-x,y)$, $\tau_2(x,y)=(x,-y)$, $\mathcal G=\{\mathrm{id},\tau_1,\tau_2,\tau_1\tau_2\}$, $D_i=W\cap\bigcup_{g\in\mathcal G}g(E_i)$, $D_0=\mathbb R^2\setminus W$. The $D_i$ partition $W$, are $\mathcal G$-invariant, and $D_i\cap Q=E_i\cap W$; we use the representative with $\partial D_i=\operatorname{spt}\mu_{D_i}$ \cite[Prop.~12.19]{Maggi}, which is $\mathcal G$-invariant.
 
 \begin{proposition}\label{prop:refl}
-Let $E$ be a minimizer, with $\Lambda$ and $r_0$ as in \eqref{eq:almostmin}, and let $D$ be its reflection at a corner. Let $B$ be a disk of radius $r<r_0$ with $\overline B\subset W$, not necessarily centered on a mirror line, and let $F=(F_0,F_1,F_2,F_3)$ be a cluster with $F_h\,\Delta\,D_h\subset\subset B$ for all $h$, where $D_0=\mathbb R^2\setminus W$. Then
-\[
-\sum_{i=1}^3P(D_i;B)\le\sum_{h=0}^3P(F_h;B)+\Lambda\sum_{h=0}^3|D_h\,\Delta\,F_h| .
-\]
+Let $B$ be a disk of radius $r<r_0$ with $\overline B\subset W$ and $F=(F_0,\dots,F_3)$ a cluster with $F_h\Delta D_h\subset\subset B$. Then $\sum_{i=1}^3P(D_i;B)\le\sum_{h=0}^3P(F_h;B)+\Lambda\sum_{h=0}^3|D_h\Delta F_h|$.
 \end{proposition}
-
 \begin{proof}
-\emph{Remove the hole.} As in the paragraph on competitors with a hole, give $H=F_0\cap B$ to $F_1$: the partition $G=(F_1\cup H,F_2,F_3)$ of $B$ has $\sum_iP(G_i;B)\le\sum_hP(F_h;B)$ and $\sum_i|G_i\,\Delta\,D_i|\le\sum_h|F_h\,\Delta\,D_h|$, since $D_0\cap B=\emptyset$. Outside $B$ put $G_i=D_i$.
+\emph{No mass on the axes.} For open $U\subset W$, $P(D_i;U)=\sum_gP(E_i;g(U)\cap\intQ)$. Only $P(D_i;W)\le\sum_gP(D_i;W\cap g(\intQ))$ needs proof (the right side is $4P(E_i;W\cap\intQ)<\infty$, so $D_i$ has finite perimeter in $W$ and this says its perimeter measure charges no axis): for $T\in C^1_c(W;\mathbb R^2)$, $|T|\le1$, the symmetrization $\tilde T=\frac14\sum_gg_*T$ ($g_*T(z)=gT(gz)$) has $|\tilde T|\le1$, $\int_{D_i}\operatorname{div}\tilde T=\int_{D_i}\operatorname{div}T$, and $|\tilde T_1|\le M|x|$, $|\tilde T_2|\le M|y|$; cutting it off near the axes changes its divergence only by a term bounded by $4M$ on strips of area $O(\varepsilon)$, so, after mollifying inside the quadrants, $\int_{D_i}\operatorname{div}T=\int_{D_i}\operatorname{div}\tilde T=\lim_{\varepsilon\to0}\int_{D_i}\operatorname{div}T_\varepsilon\le\sum_gP(D_i;W\cap g(\intQ))$ for $T_\varepsilon=\eta_\varepsilon(x)\eta_\varepsilon(y)\tilde T$, $\eta_\varepsilon(t)=\min(1,\max(0,|t|/\varepsilon-1))$; take the supremum over $T$.
 
-\emph{Fold each mirror image back into $Q$.} For $g\in\mathcal G$ let $F^g$ be the split of $Q$ with $F^g_i=g(G_i)\cap Q$ inside $W$ and $F^g_i=E_i$ outside $W$. Since $g(D_i)=D_i$ and $D_i\cap Q=E_i\cap W$, the symmetric difference $F^g_i\,\Delta\,E_i=(g(G_i)\,\Delta\,D_i)\cap Q$ is compactly contained in the disk $g(B)$, which has radius $r<r_0$. So \eqref{eq:almostmin} applies to $F^g$ in $g(B)$:
-\[
-\sum_iP(E_i;g(B)\cap\intQ)\le\sum_iP(g(G_i);g(B)\cap\intQ)+\Lambda\sum_i|(g(G_i)\,\Delta\,D_i)\cap Q| .
-\]
-Apply $g^{-1}=g$: the right side equals $\sum_iP(G_i;B\cap g(\intQ))+\Lambda\sum_i|(G_i\,\Delta\,D_i)\cap g(Q)|$.
-
-\emph{Sum over $g$.} The four sets $g(\intQ)\cap W$ are disjoint and cover $W$ up to the two axes, which have area zero. So the right sides add up to at most $\sum_iP(G_i;B)+\Lambda\sum_i|G_i\,\Delta\,D_i|$. By Lemma~\ref{lem:mirror} with $U=B$, the left sides add up to $\sum_i\sum_gP(D_i;B\cap g(\intQ))=\sum_iP(D_i;B)$. Together,
-\[
-\sum_iP(D_i;B)\le\sum_iP(G_i;B)+\Lambda\sum_i|G_i\,\Delta\,D_i|,
-\]
-and the first step finishes the proof.
+\emph{Remove the hole:} give $H=F_0\cap B$ to $F_1$; $G=(F_1\cup H,F_2,F_3)$ (and $G_i=D_i$ outside $B$) has $\sum_iP(G_i;B)\le\sum_hP(F_h;B)$, as each interface of $G$ is one of $F$, and $\sum_i|G_i\Delta D_i|\le\sum_h|F_h\Delta D_h|$ since $D_0\cap B=\emptyset$. \emph{Fold back:} for $g\in\mathcal G$ the split $F^g$ with $F^g_i=g(G_i)\cap Q$ in $W$, $E_i$ outside, differs from $E$ only in the disk $g(B)$, so \eqref{eq:almostmin} gives (after applying $g$) $\sum_iP(E_i;g(B)\cap\intQ)\le\sum_iP(G_i;B\cap g(\intQ))+\Lambda\sum_i|(G_i\Delta D_i)\cap g(Q)|$. Sum over $g$: the sets $g(\intQ)\cap W$ are disjoint, so the right sides add to at most $\sum_iP(G_i;B)+\Lambda\sum_i|G_i\Delta D_i|$, and the left sides add to $\sum_iP(D_i;B)$ by the first step; then use the hole step.
 \end{proof}
-
-The proof does not use where $B$ is centered: if $B$ is centered on neither mirror line, its images $g(B)$ are up to four different disks, possibly overlapping, and each fold $F^g$ is still a split that differs from $E$ only in the one disk $g(B)$. The four quarter lengths and the four quarter areas simply add up. In the normalization of \cite{CLM} the perimeter of a cluster is $\tfrac12\sum_hP(F_h;\cdot)$ and the distance is $d(E,F)=\tfrac12\sum_h|E_h\,\Delta\,F_h|$ \cite[(1.12), (1.15), (1.16)]{CLM}. Dividing the inequality of Proposition~\ref{prop:refl} by $2$ shows that $D$ is a $(\Lambda,r_0)$-minimizing cluster in $W$ in this normalization, with the same $\Lambda$ in the normalization just quoted (it would only become smaller if the distance carried no factor $\tfrac12$). Here $P(D_0;B)=0$ because $\overline B\subset W$ and $D_0=\mathbb R^2\setminus W$, so the term with $h=0$ drops out of the left side, and the right sides match term by term. Only the finiteness of $\Lambda$ is used later. Here $D$ is a cluster in their sense: the chambers $D_1,D_2,D_3$ (those of positive area) are bounded sets of finite perimeter that cover $W$, the exterior chamber is $D_0$, the open set is $A=W$ (bounded), and no volume constraint is imposed, since $\Lambda$ replaces it. The same argument with one reflection works at a point of a side, but we do not need it: every point of $Q$ lies in $[0,\tfrac12]^2$ for a suitable choice of corner, so the four neighborhoods $W$ of the corners already cover $Q$.
 
 \subsection{Regularity}
-We use the following theorem. It is quoted from the arXiv version (v3, 6 June 2015) of \cite{CLM}, where it is Theorem~5.2, with Definition~5.1 and the minimality condition (1.15); we checked the statement against that text. We have not seen the journal's numbering.
+In the normalization of \cite{CLM}, $P(\mathcal E;\cdot)=\frac12\sum_hP(\mathcal E(h);\cdot)$ and $d(\mathcal E,\mathcal F)=\frac12\sum_h|\mathcal E(h)\Delta\mathcal F(h)|$, exterior chamber $h=0$ included \cite[(1.12), (1.15), (1.16)]{CLM}. Dividing Proposition~\ref{prop:refl} by $2$ shows that $D$ is a $(\Lambda,r_0)$-minimizing cluster in $W$ in the localized sense of (1.15) (balls $B\subset\subset W$, competitors differing from $D$ compactly inside $B$, exterior chamber $D_0$ included): the $h=0$ term drops from the left because $P(D_0;B)=0$ for $\overline B\subset W$, and no volume constraint is imposed.
 
-\begin{theorem}[{\cite[Thm.~5.2]{CLM}}]\label{thm:CLM}
-If $\mathcal E$ is a $(\Lambda,r_0)$-minimizing cluster in $A\subset\mathbb R^2$ open, then $\mathcal E$ is a $C^{1,1}$-cluster in $A$. Moreover, each $\gamma_i$ has distributional curvature bounded by $\Lambda$ and each $p_j$ is a common boundary point of exactly three different curves from $\{\gamma_i\}_{i\in I}$ which form three $120$ degrees angles at $p_j$. Finally, $\operatorname{diam}(\gamma_i)\ge1/(2\Lambda)$ for every $i\in I$ such that $\gamma_i\subset\subset A$ and $\operatorname{bd}(\gamma_i)=\emptyset$.
+\begin{theorem}[{\cite[Thm.~5.2]{CLM}}, cited]\label{thm:CLM}
+If $\mathcal E$ is a $(\Lambda,r_0)$-minimizing cluster in an open $A\subset\mathbb R^2$, then it is a $C^{1,1}$-cluster in $A$ \cite[Def.~5.1]{CLM}: $A\cap\partial\mathcal E$ is a locally finite union of connected $C^{1,1}$ curves $\gamma_i$ with boundary, and the singular points are locally finite, each a common endpoint of exactly three different curves forming three angles of $120^\circ$.
 \end{theorem}
+We quote the arXiv version (v3, 6 June 2015) of \cite{CLM} (Def.~5.1, Thm.~5.2, (1.15)) and checked it against that text; we have not seen the journal numbering. The localized notion is not displayed there as a definition; it is the one used in their proofs (Lemma~4.5, Corollaries~4.6, 4.8, and Thm.~5.2, which follows \cite[Thm.~30.7]{Maggi} localized to an open set). Applying it with $A=W$ at each corner, and since the closed squares of side $0.55$ at the corners cover $Q$, local finiteness gives finitely many curves in $\intQ$.
 
-Here a $C^{k,\alpha}$-cluster in $A$ is one for which there are at most countable families $\{\gamma_i\}$ of connected $C^{k,\alpha}$ curves with boundary, relatively closed in $A$, and $\{p_j\}$ of points of $A$, both locally finite in $A$, with $A\cap\partial\mathcal E=\bigcup\gamma_i$, $\partial^*\mathcal E=\bigcup\operatorname{int}(\gamma_i)$ and singular set $A\cap\bigcup\operatorname{bd}(\gamma_i)=A\cap\bigcup\{p_j\}$ \cite[Def.~5.1]{CLM}.
+\emph{Corners and sides.} If the origin lay in the interior of a curve $\gamma$ of $\partial D$, then $\tau_1\gamma=\gamma$, so its tangent is an axis, say the $x$-axis, and $\tau_2$ swaps the two sides of $\gamma$ while fixing each chamber: a contradiction. If it were a junction, $\tau_1,\tau_2$ would each fix one of its three rays, along the two axes, at $90^\circ\ne120^\circ$. So no wall ends at a corner; at a side point likewise no wall is tangent to the side and no junction lies on it, so walls meet $\partial Q$ transversally, at finitely many points.
 
-\begin{remark}[The localized form of minimality]
-In \cite{CLM} the condition (1.15) is written for clusters in $\mathbb R^n$: for every ball $B_{x,r}$ with $r<r_0$ and every cluster $\mathcal F$ with $\mathcal F(h)\,\Delta\,\mathcal E(h)\subset\subset B_{x,r}$ for $h=1,\dots,N$, one requires $P(\mathcal E;B_{x,r})\le P(\mathcal F;B_{x,r})+\Lambda\,d(\mathcal E,\mathcal F)$. Here $P(\mathcal E;\cdot)=\frac12\sum_{h=0}^NP(\mathcal E(h);\cdot)$ and $d(\mathcal E,\mathcal F)=\frac12\sum_{h=0}^N|\mathcal E(h)\,\Delta\,\mathcal F(h)|$ \cite[(1.12), (1.15), (1.16)]{CLM}; the exterior chamber $\mathcal E(0)=\mathbb R^2\setminus\bigcup_{h\ge1}\mathcal E(h)$ is included in both sums, and $\mathcal F$ need not preserve any volume. The paper does not display a separate definition of ``$(\Lambda,r_0)$-minimizing cluster in $A$''. The localized notion is the one they use in the proofs, namely the same inequality for balls $B_{x,r}\subset\subset A$, $r<r_0$, and competitors that differ from $\mathcal E$ inside such a ball: see the proofs of the infiltration lemma (Lemma~4.5, condition (4.39)), of Corollary~4.6 and of Corollary~4.8 (where the competitors $f_t(\mathcal E)$ are compared inside $B_{x,r}\subset\subset A$ and the sum runs over $h=0,\dots,N$), and the statement of Theorem~5.2 itself, which is for $A\subset\mathbb R^2$ open. The proof of Theorem~5.2 says that it follows the argument of \cite[Thm.~30.7]{Maggi}, which uses only a condition of the form (1.15) and ``can be easily localized to a given open set''. So the hypothesis we verify in Proposition~\ref{prop:refl} (every disk $B$ with $\overline B\subset W$ and radius $<r_0$, every cluster $F$ with $F_h\,\Delta\,D_h\subset\subset B$ for all $h\in\{0,\dots,3\}$, the exterior chamber included) is exactly the localized condition they use, with $A=W$, and the use of Theorem~5.2 below is covered by their text. The one point that is not spelled out in \cite{CLM} is the formal definition of the localized notion, so the match is with how they use it, and not with a displayed definition. This is a statement about the arXiv version; we have not seen the journal numbering.
-\end{remark}
-
-We apply it with $A=W$ to the reflection $D$ at each of the four corners (Proposition~\ref{prop:refl}). The closed squares of side $0.55$ at the corners cover $Q$ and are compact subsets of the four sets $W$, so local finiteness gives finitely many curves. Inside $\intQ$ the walls of $E$ are the curves of $D$.
-
-\subsection{Corners and sides}
-Near a point in the interior of one of the curves $\gamma_i$, the curve cuts a small disk into two parts, which lie in two different chambers of $D$. Near a point $p_j$, three curves leave $p_j$ along three tangent rays at angles of $120^\circ$, and distinct curves leave along distinct rays (CLM's three curves at $p_j$ are different, so no curve has both ends at $p_j$).
-
-\emph{No wall ends at a corner.} Suppose the origin lies on $\partial D$. The set $\partial D$ is $\mathcal G$-invariant.
-
-If the origin is in the interior of a curve $\gamma$, then near the origin $\partial D=\gamma$, so $\tau_1(\gamma)=\gamma$ near $0$ and the tangent line of $\gamma$ at $0$ is invariant under $\tau_1$: it is one of the two axes. Say it is the $x$-axis (the other case is the same with $\tau_1$ in place of $\tau_2$). Then $\tau_2$ maps $\gamma$ to itself and maps the point $(0,t)$, which lies above $\gamma$ for small $t>0$, to $(0,-t)$, which lies below it; so $\tau_2$ swaps the two parts of a small disk cut by $\gamma$. But $\tau_2$ maps each chamber to itself, so both parts lie in the same chamber, a contradiction.
-
-If the origin is a junction $p_j$, then $\tau_1$ and $\tau_2$ permute its three tangent rays. An involution of a three-element set fixes an element, so $\tau_1$ fixes a ray, which points along the $y$-axis, and $\tau_2$ fixes a ray, which points along the $x$-axis. These are two different rays at an angle of $90^\circ$, not $120^\circ$, a contradiction.
-
-\emph{Sides.} Let $p$ be a point of a side, not a corner, with $p\in\partial D$, and let $\tau$ be the reflection in that side. If $p$ is in the interior of a curve $\gamma$, its tangent line at $p$ is invariant under $\tau$, so it is along the side or perpendicular to it; along the side is impossible by the argument just given, so the wall meets the side at a right angle. If $p$ is a junction, $\tau$ permutes its three rays and so fixes one of them; the rays fixed by $\tau$ point along the side line. The curve $\gamma$ leaving along that ray is mapped by $\tau$ to a curve leaving $p$ along the same ray, so $\tau(\gamma)=\gamma$ near $p$. Writing $\gamma$ near $p$ as a $C^1$ graph over the side line, invariance under $\tau$ forces the graph to be zero, so $\gamma$ lies in the side line; but the chambers on its two sides are mirror images, hence the same chamber, so $\gamma$ is not an interface, a contradiction. So walls meet the sides as single curves, at right angles, and no wall runs along a side.
-
-\begin{proposition}[Regularity of minimizers]\label{prop:regularity}
-Let $E$ be a minimizer and replace each $E_i$ by the interior of its closure (this agrees with the normalized representative up to null sets, since the walls found below are finitely many $C^{1,1}$ arcs; the $E_i$ then have disjoint interiors that cover $Q$). Then $E$ is a split in class $\cA'$. Its walls are finitely many $C^{1,1}$ arcs that meet in threes at $120^\circ$ in $\intQ$ and meet $\partial Q$ at right angles away from the corners, and $L(E)$ is their total length.
+\begin{proposition}\label{prop:regularity}
+Let $E$ be a minimizer, each $E_i$ replaced by the interior of its closure. Then $E$ is a split in class $\cA'$ and $L(E)$ is the total length of its walls.
 \end{proposition}
-
 \begin{proof}
-By Theorem~\ref{thm:CLM} applied to the reflections at the four corners, and the compactness argument above, $\partial E\cap\intQ$ is a finite union of $C^{1,1}$ curves $\gamma_i$, meeting only at finitely many junctions, where exactly three meet at $120^\circ$; a closed curve without boundary is cut at one point into an arc. This is condition (ii) of class $\cA'$. Each point of the interior of a curve separates two different chambers, so every boundary point of a region inside $\intQ$ lies on a wall, which is condition (iii); taking interiors of closures does not change the regions up to null sets. The previous paragraphs show that no wall ends at a corner and that walls meet the sides at right angles. Finally $\partial^*E=\bigcup\operatorname{int}(\gamma_i)$, so $L(E)=\frac12\sum_iP(E_i;\intQ)$ is the total length of the curves.
+By Theorem~\ref{thm:CLM} at the four corners and the above, $\partial E\cap\intQ$ is a finite union of $C^{1,1}$ curves meeting only at finitely many junctions, where three meet at $120^\circ$, and meeting $\partial Q$ at finitely many ends (a closed curve is cut at one point). Interior points of curves separate different chambers, so no slits occur, and $\partial^*E=\bigcup\operatorname{int}(\gamma_i)$ gives the length statement.
 \end{proof}
-
-Class $\cA'$ with connected regions is contained in class $\cA$.
 
 \section{Splits with slightly unequal areas}\label{sec:unequal}
 
-The connectedness argument of Section~\ref{sec:conn} produces splits whose areas are slightly off $1/3$. This section extends Theorem~\ref{thm:classA} to them, with a linear loss.
-
 \begin{theorem}[Unequal areas]\label{thm:alpha}
-Every split in class $\cA$ whose areas are $1/3+\delta_i$ with $|\delta_i|\le0.0919$ $(i=1,2,3)$ satisfies $L\ge\Lstar-1.4\sum_i|\delta_i|$.
+Every split in class $\cA$ with areas $\frac13+\delta_i$, $|\delta_i|\le0.0919$, has $L\ge\Lstar-1.4\sum_i|\delta_i|$.
 \end{theorem}
-
-\idea{Run the whole first half again with perturbed areas. The easy cases had slack of at least $0.1$, which absorbs a linear loss. In the main case the brackets of Lemma~\ref{lem:G} do not see the areas, so the areas enter only through the linear term $p_1\delta_1+p_2\delta_2$, and the pressures are at most $2$. A penalty slope $K\ge1$ pays for that, for every $\delta$ and with no search.}
-
 \begin{proof}
-Section~\ref{sec:count} is unchanged, since it never uses areas. Every area now lies in $[0.2413,0.4253]$ (since $|\delta_i|\le0.0919$). Put $K=1.4$ and $S_\delta=|\delta_1|+|\delta_2|+|\delta_3|$.
+Section~\ref{sec:count} does not use areas; every area lies in $[0.2413,0.4253]$. Put $K=1.4$, $S_\delta=\sum|\delta_i|$. \emph{Easy cases.} Islands: $L\ge2\sqrt{0.2413\pi}>1.7413>\Lstar$. Lemma~\ref{lem:E} for area $\alpha$ gives $P\ge e(\alpha)=\min(\sqrt{\pi\alpha},1,\sqrt{\pi(1-\alpha)})>0.8706$, so two cross-walls give $L>1.7412>\Lstar$. For a Y with two ends on one closed side, one (or two) regions have $P\ge\sqrt{2\pi\alpha}$ and the others $P\ge e(\alpha)$; their slopes on $[0.2413,0.4253]$ are at most $2.552$ and $1.805<2K=2.8$, so each bound is at least its value at $\frac13$ minus $2.8|\delta_i|$ and $2L\ge3.4472-2.8S_\delta$ (or $3.8944-2.8S_\delta$); as $3.4472>2\Lstar=3.2466$, $L>\Lstar-KS_\delta$.
 
-\emph{Islands.} $L\ge2\sqrt{0.2413\,\pi}>1.7413$ by Lemma~\ref{lem:A}, and $1.7413>\Lstar$.
-
-\emph{The one-arc bound for unequal areas.} The proof of Lemma~\ref{lem:E}, run with a region of area $\alpha$, gives $P\ge e(\alpha):=\min(\sqrt{\pi\alpha},1,\sqrt{\pi(1-\alpha)})$: the rows of its table become $\sqrt{2\pi\alpha}$, $\sqrt{\pi\alpha}$, $1$, $\sqrt{\pi(1-\alpha)}$, and $\sqrt{2\pi(1-\alpha)}$ or more. On $[0.2413,0.4253]$, $e(\alpha)\ge e(0.2413)>0.8706$, and $e(1/3)=1$.
-
-\emph{Two cross-walls.} Each cross-wall bounds an end face, a region whose walls are that cross-wall alone, so it has length at least $e(\alpha)>0.8706$, and $L>1.7412>\Lstar$.
-
-\emph{Y with two ends on one closed side.} Run Section~\ref{sec:ruleout} with areas $1/3+\delta_i$. If the third end is not on that side, one region has $P\ge\sqrt{2\pi\alpha}$ by Lemma~\ref{lem:C}, the other two $P\ge e(\alpha)$. If all three ends are on that side, two regions get $\sqrt{2\pi\alpha}$ and the third $e(\alpha)$. On $[0.2413,0.4253]$, $\sqrt{2\pi\alpha}$ has slope at most $\sqrt{2\pi}/(2\sqrt{0.2413})=2.552$ and $e(\alpha)$ at most $\sqrt\pi/(2\sqrt{0.2413})=1.805$, both below $2K=2.8$. So each region's bound is at least its value at area $1/3$ minus $2.8|\delta_i|$, and
-\[
-2L\ \ge\ \sqrt{2\pi/3}+1+1-2.8\,S_\delta=3.4472-2.8\,S_\delta
-\]
-in the first sub-case, and $3.8944-2.8\,S_\delta$ in the second. Since $3.4472>2\Lstar=3.2466$, this gives $L>\Lstar-1.4\,S_\delta$.
-
-\emph{Main case.} The unfolding of Section~\ref{sec:main} with areas $\alpha_1=1/3+\delta_1$ and $\alpha_2=1/3+\delta_2$ gives $L\ge\Phi_\delta(x,y,b)$ of \eqref{eq:Phidelta}. Since $\delta_3=-\delta_1-\delta_2$, we must show
-\[
-\Psi:=\Phi_\delta+K\bigl(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|\bigr)\ \ge\ \Lstar .
-\]
-If $y>Y_0$, then $\Phi_\delta\ge1+y>\Lstar$ and the penalty is nonnegative. By the symmetry $(x,b,\delta_1,\delta_2)\mapsto(1-x,-b,\delta_2,\delta_1)$ we may take $x\le\tfrac12$. For $y\le Y_0$, Lemma~\ref{lem:G}(2) gives $\Phi_\delta\ge\min\{1.8,\Lstar+p_1\delta_1+p_2\delta_2\}$ (we drop the nonnegative term $(1-2x)^2B$), with $0<p_1<2$ and $0<p_2\le1$. The first term of the minimum already exceeds $\Lstar$, so it remains to show
-\[
-p_1\delta_1+p_2\delta_2+K\bigl(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|\bigr)\ \ge\ 0\qquad\text{for all real }\delta_1,\delta_2\text{ when }K\ge1.
-\]
-Four sign cases. If $\delta_1,\delta_2\ge0$ every term is nonnegative. If $\delta_1,\delta_2\le0$, then $|\delta_1|+|\delta_2|+|\delta_1+\delta_2|=2(|\delta_1|+|\delta_2|)$ and $p_1\delta_1+p_2\delta_2\ge-2(|\delta_1|+|\delta_2|)$. If $\delta_1\ge0>\delta_2$, then $p_1\delta_1+p_2\delta_2\ge-p_2|\delta_2|\ge-|\delta_2|$, while the penalty is at least $K\bigl(|\delta_1|+|\delta_2|+\bigl||\delta_1|-|\delta_2|\bigr|\bigr)=2K\max(|\delta_1|,|\delta_2|)\ge2|\delta_2|$. The case $\delta_2\ge0>\delta_1$ is the same with $p_1<2$: $p_1\delta_1\ge-2|\delta_1|$ and the penalty is at least $2K|\delta_1|$. So the main case holds for every $K\ge1$ and every $\delta$; no search is needed. (The proof of Proposition~\ref{prop:conn} below uses $K=1.4$, as in the easy cases.)
+\emph{Main case.} By \eqref{eq:Phidelta}, $L\ge\Phi_\delta$, and we show $\Psi=\Phi_\delta+K(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|)\ge\Lstar$ (here $\delta_3=-\delta_1-\delta_2$). If $y>Y_0$, $\Phi_\delta\ge1+y>\Lstar$. By the symmetry $(x,b,\delta_1,\delta_2)\mapsto(1-x,-b,\delta_2,\delta_1)$ take $x\le\frac12$. For $y\le Y_0$, Lemma~\ref{lem:G}(2) gives $\Phi_\delta\ge\min\{1.8,\Lstar+p_1\delta_1+p_2\delta_2\}$ ($0<p_1<2$, $0<p_2\le1$; we drop $(1-2x)^2B\ge0$; the term $1.8$ exceeds $\Lstar$ and the penalty is $\ge0$), so it suffices that $p_1\delta_1+p_2\delta_2+K(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|)\ge0$ for $K\ge1$. If $\delta_1,\delta_2\ge0$ this is trivial; if both $\le0$, the penalty is $2K(|\delta_1|+|\delta_2|)\ge-(p_1\delta_1+p_2\delta_2)$; if $\delta_1\ge0>\delta_2$, $p_1\delta_1+p_2\delta_2\ge-|\delta_2|$ and the penalty is $2K\max(|\delta_1|,|\delta_2|)\ge2|\delta_2|$; if $\delta_2\ge0>\delta_1$, $p_1\delta_1\ge-2|\delta_1|$ and the penalty is $\ge2K|\delta_1|$.
 \end{proof}
 
 \section{Regions of a minimizer are connected}\label{sec:conn}
+A \emph{cell} is a connected component of a region; each region's \emph{main cell} has largest area, the others are \emph{stray}; $s_i$ is the stray area of $R_i$ and $A_S=\sum s_i$. For a cell $C$, $P(C)$ is the length of the walls on its boundary; the $P(C)$ of the cells of $R_i$ add up to $P(R_i)$.
+
+\begin{lemma}[One cell]\label{lem:H}
+Let $C\subseteq\intQ$ be open and connected of area $b\le\frac12$, with $\partial C\cap\intQ$ a finite union of rectifiable arcs of length $P(C)$ (e.g.\ a cell of a split in class $\cA'$). Then $P(C)\ge I(b):=\min(\sqrt{\pi b},1)$.
+\end{lemma}
+\begin{proof}
+Let $\Gamma=\partial C\cap\intQ$, $T$ the trace of $C$ on $\partial Q$. \emph{Case 1: $T$ lies in two adjacent closed sides up to finitely many points.} Unfolding as in Lemma~\ref{lem:C} gives $P(C)\ge\sqrt{\pi b}$.
+
+\emph{Case 2: otherwise.} Then after a symmetry $T$ has positive length on the left and right sides, so $\pi_x(C)\supseteq(0,1)$ and every open vertical segment $\ell_s$ meets $C$. Call $s$ \emph{full} if $\ell_s\subseteq C$ (measure $\sigma_v\le b$). If $s$ is not full, $\ell_s$ meets $\Gamma$, so $\int_0^1N_v\ge1-\sigma_v$ with $N_v(s)=\#(\Gamma\cap\ell_s)$. If $\sigma_v=0$, then $P(C)\ge\int N_v\ge1$ because $\pi_x$ is $1$-Lipschitz (Banach's indicatrix formula). If $\sigma_v>0$, $C$ reaches the top and bottom, and likewise $\int N_h\ge1-\sigma_h$; if $\sigma_h=0$ we conclude as before. If both are positive, $C$ contains the full segments, of area $\sigma_v+\sigma_h-\sigma_v\sigma_h\le b\le\frac12$, so $\varsigma=\sigma_v+\sigma_h\le2$ satisfies $\varsigma-\varsigma^2/4\le\frac12$, i.e.\ $\varsigma\le2-\sqrt2$. With $\tau$ the unit tangent of $\Gamma$, $|\tau_x|+|\tau_y|\le\sqrt2$ and Banach's formula give $\sqrt2\,P(C)\ge\int_\Gamma(|\tau_x|+|\tau_y|)\,d\Hone\ge\int N_v+\int N_h\ge2-\varsigma\ge\sqrt2$.
+\end{proof}
 
 \begin{proposition}\label{prop:conn}
 Every split in class $\cA'$ with a disconnected region has $L>\Lstar$.
 \end{proposition}
-
-\idea{Suppose $L\le\Lstar$. A region split into pieces pays for the boundary of every piece, so the total area of the stray pieces is small, below $0.0919$ (Step~1). Absorb each stray piece into a region it borders (Figure~\ref{fig:merge}): this deletes at least $\tfrac12\sqrt{\pi b}$ of wall, where $b$ is the piece's area (Step~2). The result is a split with connected regions but slightly wrong areas $1/3+\delta_i$, and for those $L\ge\Lstar-1.4\sum|\delta_i|$ (Theorem~\ref{thm:alpha}). Since $\tfrac12\sqrt{\pi b}$ beats $2.8\,b$ for $b<0.1002$, the original split had $L>\Lstar$ (Step~3).}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3.4]
-  \def\ys{0.5760806}
-  \begin{scope}
-  \draw[thick] (0,0) rectangle (1,1);
-  \draw[very thick] (0.5,0) -- (0.5,\ys);
-  \draw[very thick] (0.5,\ys) arc[start angle=60,end angle=90,radius=1];
-  \draw[very thick] (0.5,\ys) arc[start angle=120,end angle=90,radius=1];
-  \draw[very thick,fill=gray!30] (0.72,0.84) circle[radius=0.07];
-  \node at (0.72,0.84) {\small $C$};
-  \node at (0.25,0.3) {$R_1$};
-  \node at (0.75,0.3) {$R_2$};
-  \node at (0.35,0.86) {$R_3$};
-  \end{scope}
-  \draw[->,thick] (1.15,0.5) -- (1.45,0.5);
-  \begin{scope}[xshift=1.6cm]
-  \draw[thick] (0,0) rectangle (1,1);
-  \draw[very thick] (0.5,0) -- (0.5,\ys);
-  \draw[very thick] (0.5,\ys) arc[start angle=60,end angle=90,radius=1];
-  \draw[very thick] (0.5,\ys) arc[start angle=120,end angle=90,radius=1];
-  \draw[dotted] (0.72,0.84) circle[radius=0.07];
-  \node at (0.25,0.3) {$R_1$};
-  \node at (0.75,0.3) {$R_2$};
-  \node at (0.35,0.86) {$R_3$};
-  \end{scope}
-\end{tikzpicture}
-\caption{A stray cell $C$ of $R_1$ inside $R_3$. Giving $C$ to $R_3$ deletes the wall around $C$, at least $\tfrac12\sqrt{\pi|C|}$ by Lemma~\ref{lem:H}, and moves area $|C|$ from $R_1$ to $R_3$.}
-\label{fig:merge}
-\end{figure}
-
-A \emph{cell} is a connected component of a region. Each region's \emph{main cell} is a cell of largest area; its other cells are \emph{stray}. Let $s_i$ be the stray area of region $i$ and $A_S=s_1+s_2+s_3$. For a cell $C$, $P(C)$ is the length of the walls on its boundary. Cells of one region share no wall, so the $P(C)$ of the cells of $R_i$ add up to $P(R_i)$.
-
-\begin{lemma}[One cell]\label{lem:H}
-Let $C\subseteq\intQ$ be an open connected set of area $b\le1/2$ whose boundary in $\intQ$ is a finite union of rectifiable arcs, of total length $P(C)$. Then $P(C)\ge I(b):=\min(\sqrt{\pi b},1)$. In particular this holds when $C$ is a cell of a split in class $\cA'$.
-\end{lemma}
-
-\idea{If the trace of the cell stays in two adjacent sides, unfold it (Lemma~\ref{lem:C}). Otherwise it reaches two opposite sides, so every line across the square meets it; project its walls onto the side. Lines that lie wholly inside the cell cost no wall but use up area.}
-
 \begin{proof}
-The proof uses only the hypotheses of the statement. For a cell $C$ of a split in class $\cA'$ they hold: $C$ is open and connected, and its boundary points in $\intQ$ lie on walls. (A boundary point of $C$ in $\intQ$ cannot lie in the region containing $C$, since that region is open and $C$ is a component of it; so it lies on a wall.) The set $\Gamma=\partial C\cap\intQ$ is a finite union of rectifiable arcs of total length $P(C)$ (for a cell, the walls reach $\partial Q$ only at finitely many ends). Let $T$ be the trace of $C$ on $\partial Q$, a finite union of arcs and points; points play no role.
+Suppose $L\le\Lstar$.
 
-\emph{Case 1: $T$ lies in two adjacent closed sides, apart from finitely many points.} Unfold $C$ directly. Near a point of a trace arc that is not an end of a wall, $\overline Q\cap B_r$ is a half-disk (or a quarter-disk at a corner) contained in $C$ for small $r$, since walls reach $\partial Q$ only at finitely many ends. So reflecting $C$ across the side (or both sides at their common corner) gives copies that glue along the trace into a set of area $2b$ (or $4b$), whose boundary consists of $\Gamma$ and its mirror images, of length $2P(C)$ (or $4P(C)$), and finitely many points. Lemma~\ref{lem:A} gives $P(C)\ge\sqrt{\pi b}$ (one side: $\sqrt{2\pi b}$; finite trace: $2\sqrt{\pi b}$).
+\emph{Step 1: little stray area.} Let $R_i$ have main cell of area $m=\frac13-s$ and stray cells of areas $b_k\le m$, $\sum b_k=s$. By Lemma~\ref{lem:H}, $P(R_i)\ge I(m)+\sum_kI(b_k)$; as $I$ is concave with $I(0)=0$, $\sum I(b_k)\ge I(s)$ and $I(b_k)\ge b_kI(m)/m$. So $P(R_i)\ge1+\Gamma(s)$, $\Gamma(s)=I(\frac13-s)+\max\bigl(I(s),\frac{sI(1/3-s)}{1/3-s}\bigr)-1$. We claim $\Gamma(s)\ge cs$ on $[0,\frac13)$, $c=6(2\sqrt{\pi/6}-1)=2.6832\ldots$: on $[0,\frac16]$ the first branch is concave, $0$ at $0$ and $c/6$ at $\frac16$, so above its chord; on $[\frac16,\frac13)$ the main cell has area $\le\frac16<\frac1\pi$ and the second branch $\sqrt\pi/(3\sqrt{1/3-s})-1$ is convex, equals $c/6$ at $\frac16$ with slope $\sqrt{6\pi}>c$ there. By \eqref{eq:2L}, $2L\ge3+cA_S$, so $A_S\le(2\Lstar-3)/c=0.09189<0.0919$.
 
-\emph{Case 2: otherwise.} Then $T$ has positive length in at least two sides that are not adjacent, so, after a symmetry of $Q$, in the left and right sides. We show $P(C)\ge1$. Let $\pi_x(s,t)=s$ and $\pi_y(s,t)=t$; both are $1$-Lipschitz.
+\emph{Step 2: absorbing.} While some region is disconnected, pick a component $C$ of a region not containing its main cell; it consists of original stray cells, so has area $b\le A_S<1/\pi$. It borders at most two other regions, so by Lemma~\ref{lem:H} shares walls of length $\ge\frac12\sqrt{\pi b}$ with one, $R_j$. Replace $R_j$ by the interior of the closure of $R_j\cup C$ and delete those walls. The split stays in class $\cA'$: at a junction the three walls separate three different regions, and if a deleted wall ends there, the two remaining walls both separate the new $R_j$ from the third region and merge into one wall through a degree-$2$ vertex, so no slit appears. Each move lowers the number of components, so this ends with a split $\hat E$ in class $\cA$ and $L=L(\hat E)+\sum_k\ell_k$, $\ell_k\ge\frac12\sqrt{\pi b_k}$, $b_k\le A_S$ the area moved at step $k$. Each final region is its main cell plus stray area $\le A_S$, so has area $\frac13+\delta_i$ with $|\delta_i|\le A_S<0.0919$, and each move changes two areas by $b_k$, so $\sum|\delta_i|\le2\sum b_k$.
 
-\emph{Vertical lines.} Since $C$ is connected and has points arbitrarily close to $x=0$ and to $x=1$, its projection $\pi_x(C)$ is an interval that contains $(0,1)$. So every open vertical segment $\ell_s=\{s\}\times(0,1)$, $0<s<1$, meets $C$. Call $s$ \emph{full} if $\ell_s\subseteq C$, and let $\sigma_v$ be the measure of the set of full $s$; this set is measurable, being the complement in $(0,1)$ of the projection of the relatively closed set $\intQ\setminus C$, and $\sigma_v\le b$ by Fubini. If $s$ is not full, then $\ell_s$ contains a point of $C$ and a point outside $C$, and since $\ell_s$ is connected it contains a point of $\Gamma$. Hence $\pi_x(\Gamma)\supseteq\{s\in(0,1):s\text{ not full}\}$, which has measure $1-\sigma_v$. More precisely, if $N_v(s)\ge0$ is the number of points of $\Gamma$ on $\ell_s$, then $N_v\ge1$ for $s$ not full, and
+\emph{Step 3.} Theorem~\ref{thm:alpha} applies to $\hat E$:
 \[
-\int_0^1N_v(s)\,ds\ \ge\ 1-\sigma_v .
+L\ge\Lstar-1.4\sum|\delta_i|+\sum_k\tfrac12\sqrt{\pi b_k}\ge\Lstar+\sum_k\bigl(\tfrac12\sqrt{\pi b_k}-2.8\,b_k\bigr)>\Lstar,
 \]
-\emph{If $\sigma_v=0$,} then $\int N_v\ge1$. Because $\pi_x$ is $1$-Lipschitz and $\Gamma$ is a finite union of rectifiable arcs, the length of $\Gamma$ is at least $\int N_v$ (Banach's indicatrix formula for each arc, with $|x'|\le1$). So $P(C)\ge1$.
-
-\emph{If $\sigma_v>0$,} then $C$ contains full vertical segments $\ell_s$ for a set of $s$ of positive measure, so $C$ has points arbitrarily close to the top and bottom sides, and $\pi_y(C)\supseteq(0,1)$. The same argument with horizontal segments defines $\sigma_h$ and $N_h$ and gives $\int_0^1N_h\ge1-\sigma_h$. If $\sigma_h=0$, then $P(C)\ge1$ as before. If both are positive, then $C$ contains the union of the full vertical and full horizontal segments, whose area is $\sigma_v+\sigma_h-\sigma_v\sigma_h$ (by inclusion and exclusion; the two families overlap in a set of area $\sigma_v\sigma_h$). With $\varsigma=\sigma_v+\sigma_h$ and $\sigma_v\sigma_h\le\varsigma^2/4$ this gives $\varsigma-\varsigma^2/4\le b\le\tfrac12$. As $\varsigma\le2$, $\varsigma\le2-\sqrt2$. Now let $\tau$ be the unit tangent of $\Gamma$, defined almost everywhere. By the area formula (Banach's indicatrix formula on each arc), $\int_\Gamma|\tau_x|\,d\mathcal H^1\ge\int N_v$ and $\int_\Gamma|\tau_y|\,d\mathcal H^1\ge\int N_h$, and $|\tau_x|+|\tau_y|\le\sqrt2$. So
-\[
-\sqrt2\,P(C)\ \ge\ \int_\Gamma(|\tau_x|+|\tau_y|)\,d\mathcal H^1\ \ge\ \int N_v+\int N_h\ \ge\ 2-\varsigma\ \ge\ \sqrt2,
-\]
-that is, $P(C)\ge1$. In all cases $P(C)\ge\min(\sqrt{\pi b},1)$.
-\end{proof}
-
-\begin{remark}
-The isoperimetric profile of the flat square torus \cite[Section~7]{HHM}, applied to the four reflected copies of $C$, also gives Lemma~\ref{lem:H}. We do not use it.
-\end{remark}
-
-\subsection{Step 1: little stray area}\label{sec:step1}
-Let region $i$ have main cell of area $m=1/3-s$ and stray cells of areas $b_k$ adding up to $s$, each $b_k\le m$. Lemma~\ref{lem:H} gives $P(R_i)\ge I(m)+\sum_kI(b_k)$. Since $I$ is concave with $I(0)=0$, it is subadditive and $I(b)/b$ is nonincreasing, so $\sum_kI(b_k)\ge I(s)$, and also $I(b_k)\ge b_kI(m)/m$. So $P(R_i)\ge1+\Gamma(s)$ with
-\[
-\Gamma(s)=I(\tfrac13-s)+\max\Bigl(I(s),\ \frac{s\,I(\frac13-s)}{\frac13-s}\Bigr)-1.
-\]
-We claim $\Gamma(s)\ge c\,s$ on $[0,1/3)$ with $c=6(2\sqrt{\pi/6}-1)=2.683215\ldots$. On $[0,1/6]$ the first branch $I(\tfrac13-s)+I(s)-1$ is concave, vanishes at $0$ and equals $c/6$ at $1/6$, so it lies above its chord. On $[1/6,1/3)$ the main cell has area at most $1/6<1/\pi$, and the second branch is $\sqrt\pi/(3\sqrt{1/3-s})-1$, which is convex, equals $c/6$ at $1/6$ and has slope $\sqrt{6\pi}=4.34>c$ there. Adding over the three regions with \eqref{eq:2L}, $2L\ge3+c\,A_S$, so if $L\le\Lstar$ then
-\[
-A_S\le\frac{2\Lstar-3}{c}=\frac{0.2465562\ldots}{2.6832150\ldots}=0.0918883\ldots<0.0919.
-\]
-
-\subsection{Step 2: absorbing stray pieces}\label{sec:step2}
-While some region is disconnected, pick a connected component $C$ of a region that does not contain that region's main cell. Main cells never move, so $C$ consists of original stray cells and its area $b$ is at most $A_S<1/\pi$. Now $C$ borders at most two other regions, so by Lemma~\ref{lem:H} it shares walls of total length at least $\tfrac12\sqrt{\pi b}$ with one of them. Move $C$ into that region $R_j$, that is, replace $R_j$ by the interior of the closure of $R_j\cup C$, and delete those walls; the deleted walls become interior points of the new region, so no slit is created.
-
-\emph{Every intermediate split stays in class $\cA'$.} At a junction the three walls separate three different regions (a wall never has the same region on both sides, and any two of the three sectors are adjacent). If one of the walls deleted by a move ends at a junction, the junction has sectors $C$, $R_j$ and a third region $R_k$; the two remaining walls there both separate the new $R_j$ from $R_k$, so they join into one wall through a vertex of degree $2$. No vertex of degree $1$ is created, so no slit appears. Walls ending on $\partial Q$ are unaffected. Every kept wall is a wall of the previous split and still separates two different regions, since $C$ is merged only with $R_j$. Hence the remaining walls still form a finite graph of rectifiable arcs, the next component $C'$ is a connected open set whose boundary in $\intQ$ consists of walls (all that Lemma~\ref{lem:H} uses), and by induction a component not containing a main cell is a union of original stray cells, so its area is at most $A_S$.
-
-Each move lowers the number of components, so the process stops with every region connected. The final split $\hat E$ is in class $\cA$, its walls are some of the original walls, and
-\[
-L=L(\hat E)+\sum_k\ell_k,\qquad\ell_k\ge\tfrac12\sqrt{\pi b_k},
-\]
-where $b_k\le A_S$ is the area moved at step $k$. Each final region is its main cell, of area $1/3-s_i$, plus stray cells of total area at most $A_S$. So its area is $1/3+\delta_i$ with $-A_S\le-s_i\le\delta_i\le A_S-s_i\le A_S$, that is, $|\delta_i|\le A_S<0.0919$. Each move changes two areas by $b_k$, so $\sum_i|\delta_i|\le2\sum_kb_k$.
-
-\subsection{Step 3: conclusion}\label{sec:step3}
-\begin{proof}[Proof of Proposition~\ref{prop:conn}]
-Let a split in $\cA'$ have a disconnected region and suppose $L\le\Lstar$. Step~1 gives $A_S<0.0919$, so Step~2 applies and $\hat E$ satisfies Theorem~\ref{thm:alpha}:
-\[
-L\ \ge\ \Lstar-1.4\sum_i|\delta_i|+\sum_k\tfrac12\sqrt{\pi b_k}\ \ge\ \Lstar+\sum_k\Bigl(\tfrac12\sqrt{\pi b_k}-2.8\,b_k\Bigr)\ >\ \Lstar,
-\]
-because each $b_k\le A_S<0.0919<\pi/(16\cdot1.4^2)=0.10018$ and there is at least one move. This contradicts $L\le\Lstar$.
+since each $b_k<0.0919<\pi/(16\cdot1.4^2)=0.10018$ and there is at least one move. This contradicts $L\le\Lstar$.
 \end{proof}
 
 \section{Proof of the main theorem}\label{sec:proofmain}
-
 \begin{proof}[Proof of Theorem~\ref{thm:main}]
-Let $E$ be \emph{any} minimizer, normalized as in Proposition~\ref{prop:regularity}; all its areas are exactly $1/3$ (areas pass to $L^1$ limits, and Lemma~\ref{lem:V} restores them in competitors). By Proposition~\ref{prop:regularity}, $E$ lies in class $\cA'$. If one of its regions were disconnected, then $L(E)>\Lstar$ by Proposition~\ref{prop:conn}, which is impossible since the Y is a competitor with $L=\Lstar\ge\min L=L(E)$. So the regions of $E$ are connected, $E$ lies in class $\cA$, and Theorem~\ref{thm:classA} gives $L(E)\ge\Lstar$, with equality only for the Y and its rotations. A minimizer exists (Section~\ref{sec:existence}); applying this to one gives $\min L=\Lstar$, so every split has $L\ge\Lstar$. A split with $L=\Lstar$ is then a minimizer, hence, by the argument just given, is up to null sets the Y or a rotation of it. Since the Y is symmetric under $x\mapsto1-x$, there are exactly four such configurations, and reflections give nothing new.
+Let $E$ be any minimizer (one exists by Section~\ref{sec:existence}), normalized as in Proposition~\ref{prop:regularity}; all areas are exactly $1/3$. By Proposition~\ref{prop:regularity}, $E$ is in class $\cA'$. If a region were disconnected, $L(E)>\Lstar$ by Proposition~\ref{prop:conn}, impossible since the Y is a competitor with $L=\Lstar$. So $E$ is in class $\cA$, and Theorem~\ref{thm:classA} gives $L(E)\ge\Lstar$, with equality only for the Y and its rotations. Hence $\min L=\Lstar$, every split has $L\ge\Lstar$, and any split with $L=\Lstar$ is a minimizer, hence the Y or a rotation (four configurations, as the Y is symmetric in $x=\frac12$).
 \end{proof}
 
-\section{Why the Y wins, and shortcuts that fail}\label{sec:other}
-
-This section is not needed for the proof. It explains where the pressures of Lemma~\ref{lem:G} come from, and records shortcuts that fail.
-
-\subsection{An exact identity: equal pressures}
-The notation $\mathcal F$ and $\mathcal F_{\min}$ is that of Section~\ref{sec:brackets}. Thus $\mathcal F(c,a)$ is the length of a side wall minus its signed area: length minus pressure times area, with the pressure $1$ of the Y. The splitting identity \eqref{eq:split} with $p_1=p_2=1$ and $\delta=0$ reads $\Phi=\mathcal F(x,a_l)+\mathcal F(1-x,a_r)+\varphi(y,\tfrac12|b|)+\tfrac23-y$, since $a_l+a_r=\tfrac23-y$. This gives the following.
-
-\begin{proposition}\label{prop:identity}
-\begin{enumerate}
-\item For $0<c<1$, the function $a\mapsto \mathcal F(c,a)$ has a strict local minimum at $a^*(c)=2A^*(c)$, where $A^*(c)$ is the area cut off by the arc of radius $\tfrac12$ on chord $c$, with value $\mathcal F_{\min}(c)$.
-\item With $a_l=\tfrac13-xy-b$ and $a_r=\tfrac13-(1-x)y+b$ as in \eqref{eq:areas},
-\[
-\Phi(x,y,b)-\Lstar=\bigl[\mathcal F(x,a_l)-\mathcal F_{\min}(x)\bigr]+\bigl[\mathcal F(1-x,a_r)-\mathcal F_{\min}(1-x)\bigr]+\bigl[\varphi(y,\tfrac12|b|)-y\bigr]-\Theta(x),
-\]
-where $\Theta(x)=2\mathcal F_{\min}(\tfrac12)-\mathcal F_{\min}(x)-\mathcal F_{\min}(1-x)\ge0$, with equality only at $x=\tfrac12$.
-\end{enumerate}
-\end{proposition}
-
-\begin{proof}
-(1) This is the proof of Lemma~\ref{lem:bracket} with $p=1$. (2) We have $\Phi=\mathcal F(x,a_l)+\mathcal F(1-x,a_r)+\varphi(y,\tfrac12|b|)+\tfrac23-y$, and $2\mathcal F_{\min}(\tfrac12)+\tfrac23=\Lstar$ by Lemma~\ref{lem:Fmin}. Finally $\mathcal F_{\min}$ is strictly concave, so $\Theta\ge0$ with equality only at $\tfrac12$.
-\end{proof}
-
-The identity explains the shape of the Y. The first two brackets vanish exactly when each side wall is an arc of radius $\tfrac12$ in the unfolded picture, that is, of radius $1$ in the square: pressure $1$. The third vanishes exactly when the stem is straight with $b=0$. But the last term is a deficit. If $x\ne\tfrac12$, keeping both side walls at their best areas forces $b\ne0$ through the constraints, so the stem must bend, and the proof that the Y wins comes down to the stem's bending cost beating $\Theta(x)$. Numerically it does so along the curve where the first two brackets vanish, by a factor of at least about $7.9$ on the plotted range $0.02\le x\le0.48$; the factor is smallest near $x\approx0.1$ and about $10$ near $x=0.46$ (Figure~\ref{fig:identity}; script \texttt{tricks/lagrange\_identity.py} in \texttt{code/n3/}). By the symmetry $x\mapsto1-x$, the range $x\le\tfrac12$ suffices.
-
-\subsection{Why unequal pressures fix the deficit}
-The identity above cannot be turned into a proof as it stands. The brackets are not nonnegative for all $a$: the first two become negative for large $|a|$, e.g.\ $\mathcal F(0.98,1.5)<\mathcal F_{\min}(0.98)$, which Lemma~\ref{lem:bracket} repairs by its long-wall alternative. More importantly, even granting that and dropping the stem bracket, the equal-pressure bound is only $\Phi\ge\Lstar-\Theta(x)$, weaker than needed at every $x\ne\tfrac12$. Equal pressures give the stem the pressure $p_1-p_2=0$, so it gets no help from the splitting, and both side walls are measured against radius-$1$ arcs although the chords $x$ and $1-x$ differ and $\mathcal F_{\min}$ is strictly concave. That is the deficit $\Theta(x)$, of order $(1-2x)^2$.
-
-Equation \eqref{eq:split} holds for \emph{every} pair of pressures, so we may choose them. Keep the Y's arc on the longer wall, $p_2(1-x)=\tfrac12$, and put $p_1=1/p_2=2(1-x)$. The two side floors $\mathcal F_{\min}(p_1x)/p_1$ and $\mathcal F_{\min}(p_2(1-x))/p_2$ are then bounded below by $2x\mathcal F_{\min}(\tfrac12)$ and $2(1-x)\mathcal F_{\min}(\tfrac12)$, which add up to exactly the Y's value $2\mathcal F_{\min}(\tfrac12)$, with no deficit. The price is that the stem now carries the pressure $q=p_1-p_2$, which is of order $1-2x$. Its floor $\mathcal F_{\min}(qy)/q$ lies below $y$ only by $O(q^2y^3)$, a cubic loss, while the linear term $(p_1+p_2)/3-(p_1x+p_2(1-x))y$ no longer equals $\tfrac23-y$ and gains $(1-2x)^2\bigl(\tfrac1{6u}+\tfrac y2\bigr)$. The gain beats the cubic loss for all $y\le Y_0$. This is the content of Lemma~\ref{lem:G}. The bound does not involve $b$ at all, which is why no search is needed.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[xscale=16,yscale=2.6]
-  \draw[->] (0,0) -- (0.53,0) node[right] {$x$};
-  \draw[->] (0,0) -- (0,1.4) node[above] {\small length};
-  \foreach \t in {0,0.1,0.2,0.3,0.4,0.5} {\draw (\t,0) -- (\t,-0.03) node[below] {\small $\t$};}
-  \foreach \t in {0.5,1} {\draw (0,\t) -- (-0.006,\t) node[left] {\small $\t$};}
-  \draw[very thick,blue!60!black] plot[smooth] coordinates {(0.02,1.2863) (0.04,1.1215) (0.06,0.9958) (0.08,0.8907) (0.1,0.799) (0.12,0.7169) (0.14,0.6424) (0.16,0.5739) (0.18,0.5107) (0.2,0.4518) (0.22,0.397) (0.24,0.3459) (0.26,0.2982) (0.28,0.2538) (0.3,0.2126) (0.32,0.1746) (0.34,0.1399) (0.36,0.1086) (0.38,0.0809) (0.4,0.0568) (0.42,0.0368) (0.44,0.0209) (0.46,0.0093) (0.48,0.0023) (0.5,0.0)};
-  \draw[very thick,red!70!black,dashed] plot[smooth] coordinates {(0.02,0.1539) (0.04,0.1387) (0.06,0.125) (0.08,0.1124) (0.1,0.1007) (0.12,0.09) (0.14,0.08) (0.16,0.0708) (0.18,0.0622) (0.2,0.0543) (0.22,0.047) (0.24,0.0403) (0.26,0.0342) (0.28,0.0286) (0.3,0.0235) (0.32,0.019) (0.34,0.015) (0.36,0.0114) (0.38,0.0084) (0.4,0.0058) (0.42,0.0037) (0.44,0.0021) (0.46,0.0009) (0.48,0.0002) (0.5,0.0)};
-  \draw[very thick,blue!60!black] (0.3,1.25) -- (0.34,1.25) node[right,black] {\small stem bending cost $\varphi(y,\tfrac12|b|)-y$};
-  \draw[very thick,red!70!black,dashed] (0.3,1.05) -- (0.34,1.05) node[right,black] {\small deficit $\Theta(x)$};
-\end{tikzpicture}
-\caption{Along the curve where both side walls take their best areas $a^*(x)$, $a^*(1-x)$, the constraints \eqref{eq:areas} fix $y$ and $b$. The solid curve is then the stem's cost $\varphi(y,\tfrac12|b|)-y$ and the dashed curve the deficit $\Theta(x)$ of Proposition~\ref{prop:identity}. The first exceeds the second by a factor of at least about $7.9$ on this range, smallest near $x\approx0.1$. This is a numerical illustration, not part of the proof.}
-\label{fig:identity}
-\end{figure}
-
-\subsection{Shortcuts that fail}
-\begin{itemize}
-\item \emph{Constant-field calibration.} The calibration of \cite{FourRegion} pairs regions using constant vector fields and convexity. Here the top region of the Y is not convex, since both arcs bulge into it, and unfolding the corner regions produces shapes too wide to be paired that way.
-\item \emph{Radial calibration.} A field $X$ calibrating an arc of radius $1$ with $\operatorname{div}X=1$ and $|X|\le1$ would be the natural non-constant choice. The radial candidate $X=f(r)\,e_r$ about the arc's center with $\operatorname{div}X=1$ and $f(1)=1$ is $f(r)=\tfrac r2+\tfrac1{2r}$, which exceeds $1$ for every $r\ne1$. We did not find a non-radial field that works.
-\item \emph{One Dido bound for both side walls.} Placing the unfolded left and right walls end to end gives one curve on a chord of length $2$ enclosing area $2(a_l+a_r)=2(\tfrac23-y)$, hence $L\ge\varphi(1,\tfrac12|\tfrac23-y|)+y$. This uses only the sum of the side areas, and its minimum over $y$ is $1.4524<\Lstar$ (script \texttt{tricks/combined\_reflection.py} in \texttt{code/n3/}).
-\item \emph{Convexity in $(x,b)$.} For fixed areas, $\varphi$ is convex in the chord, since $\partial_c\varphi=\cos\theta$ and $\theta$ decreases as the chord grows. But $\varphi$ is not jointly convex in chord and area, so this does not give the symmetry $x=\tfrac12$ directly; the identity above shows exactly where convexity fails.
-\end{itemize}
-
-\section{What is cited, what is checked, what is not claimed}\label{sec:status}
-
-\emph{Cited.} The isoperimetric inequality in the plane with its equality case (Lemmas~\ref{lem:A} and~\ref{lem:B}). From Maggi's book \cite{Maggi}: compactness (Ch.~12), De Giorgi's blow-up theorem (Thm.~15.5), the area formula under diffeomorphisms (Prop.~17.1) and the first variation of volume (Prop.~17.8), and the interface decomposition of a cluster (Ch.~29). The regularity theorem \cite[Thm.~5.2]{CLM}, with \cite[Def.~5.1 and (1.15)]{CLM}, applied in the open window $W$ as explained in the Remark after Theorem~\ref{thm:CLM}; the whole regularity part rests on it, and the numbers are those of the arXiv version (v3) of \cite{CLM}. The localization to an open set is not displayed there as a definition, but is how the authors use the condition in their proofs of Lemma~4.5 and Corollaries~4.6 and~4.8. The signed-area isoperimetric inequality for curves with self-intersections (Hurwitz; Banchoff--Pohl), used in Lemma~\ref{lem:A}. Besides these, we use without comment the following standard facts: the Jordan curve theorem and Euler's formula for finite plane graphs (Section~\ref{sec:count}); lower semicontinuity of perimeter and the structure theorem $P(E;U)=\Hone(\partial^*E\cap U)$ with the Gauss--Green formula (Maggi, Ch.~12 and 15); the constancy theorem for sets of zero perimeter in a connected open set; and the existence of the normalized representative with $\partial E=\operatorname{spt}\mu_E$ \cite[Prop.~12.19]{Maggi}. The one-cell bound of Lemma~\ref{lem:H} is proved here by reflection and projection (the torus profile of Howards, Hutchings and Morgan \cite{HHM} would also give it). The proof of Lemma~\ref{lem:H} uses Banach's indicatrix formula (the area formula for rectifiable arcs), Fubini's theorem and the measurability of projections of $F_\sigma$ and relatively closed sets; these are standard (see, for example, Federer's \emph{Geometric Measure Theory} or Folland's \emph{Real Analysis}) and are used without further comment.
-
-\emph{Computer.} None. Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} were computer-assisted in earlier revisions; the new proofs are by hand.
-
-\emph{Checked in Lean.} The arithmetic of the new argument is formalized in Lean 4 in the folder \texttt{lean/Sq3Proof/} of the repository \cite{Repo}: the bracket lemma (\texttt{Bracket.lean}), the pressure bound and the facts about $\mathcal F_{\min}$ (\texttt{Pressure.lean}), Lemma~\ref{lem:G} (\texttt{lemmaG\_hand} and the equality case \texttt{lemmaG\_eq\_iff}, in \texttt{LemmaG.lean}) and the main case of Theorem~\ref{thm:alpha} (\texttt{alpha\_main}, any $K\ge1$), with no \texttt{sorry}; see the $n=3$ section of \texttt{lean/README.md}. For Lemma~\ref{lem:H}, Lean checks the arithmetic (\texttt{lean/Sq3Proof/LemmaHArith.lean}) and the two-direction projection bound for $C^1$ and rectifiable (bounded-variation) curves (\texttt{lean/Sq3Proof/GeomProj.lean}), but not the full lemma: the case split, the full-line measure argument and the reflection are hand-proved only. The Lean library also proves Wirtinger's inequality and the isoperimetric inequality for $C^1$ closed curves, both of constant speed and with nonvanishing speed (\texttt{lean/Sq3Proof/Isoperimetric.lean} and \texttt{IsoperimetricGeneral.lean}, including length equal to the variation \texttt{eVariationOn}). The file \texttt{lean/Sq3Proof/Dido.lean} adds the equality case for $C^1$ constant-speed closed curves (\texttt{isoperimetric\_const\_speed\_eq}: equality holds only for a circle traversed once), a piecewise-$C^1$ isoperimetric inequality (\texttt{isoperimetric\_pw}, \texttt{concat\_isoperimetric}), and Dido's inequality $\ell\ge\varphi(c,|A|)$ for $C^1$ constant-speed arcs, with $A$ the signed area closed by the chord (theorem \texttt{dido}). The file \texttt{lean/Sq3Proof/DidoEq.lean} adds the equality clause of Lemma~\ref{lem:B} for $C^1$ constant-speed arcs (theorem \texttt{dido\_eq}: equality with positive chord and area forces the arc onto a circle). The file \texttt{lean/Sq3Proof/Reflect.lean} checks Lemma~\ref{lem:C} for a single $C^1$ constant-speed arc: \texttt{reflect\_half} (both ends on one line gives $2\pi|A|\le\ell^2$) and \texttt{reflect\_corner} (an arc from one axis to the other gives $\pi|A|\le\ell^2$, at any angle). The file \texttt{lean/Sq3Proof/MainGeom.lean} derives the main-case length bound from the walls: for three $C^1$ constant-speed walls from a junction to the left, bottom and right sides, at any angles at the sides, unfolding by reflection and Dido's inequality give total length $\ge\Phi(x,y,b)\ge\Lstar$ (theorem \texttt{main\_geom\_Lstar}); the area equations \eqref{eq:areas} relating region areas to signed areas remain a hypothesis there. So Lemmas~\ref{lem:A} and~\ref{lem:B} are checked in Lean for $C^1$ curves, and Lemma~\ref{lem:C} for one such arc. Still unformalized are these lemmas for general rectifiable curves and curves with self-intersections, the reflection Lemma~\ref{lem:C} for unions of regions, the Jordan curve theorem and Euler's formula, and existence and regularity. The Lean files for the main argument take the remaining geometric inputs (the isoperimetric inequality in the generality needed, the unfolding bounds for general rectifiable walls, the area equations \eqref{eq:areas}, the layout analysis, existence and regularity) as hypotheses.
-
-\emph{Not claimed.} The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; an earlier computer-assisted revision of this paper had two independent referee passes, and the revised proof (including Lemma~\ref{lem:H}) had two independent adversarial automated reviews, which found no fatal error; this is not peer review. We read \cite{CLM} in its arXiv version (v3); the journal data of \cite{CLM}, \cite{CR} and \cite{Wich} in the bibliography are not confirmed by the arXiv records, which give no journal reference, and we could not consult a bibliographic database. We could not consult Tomonaga's notes. The geometric parts of the proof are formalized only in the pieces listed above; the rest is hand-proved.
-
-\appendix
-
-\section{Earlier computer checks}\label{app:computer}
-
-Revisions 1 to 3 of this paper proved Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha} by rigorous ball arithmetic (Arb \cite{Arb} through python-flint \cite{FLINT}): a branch and bound in three variables away from $v^*$ together with a certified positive definite Hessian near $v^*$, and a five-variable branch and bound for the unequal-area main case with $K=1.4$. These are no longer part of the proof. The scripts and logs remain in the folder \texttt{code/n3/} of the repository \cite{Repo} (\texttt{cert\_far.py}, \texttt{cert\_local.py}, \texttt{conn/cert\_alpha.py}, with their \texttt{.log} files) as an independent numerical confirmation of the two results, with the rerun commands in \texttt{code/README.md}. They check the same inequalities by a different route and agree with the hand proof, including at the equality point. The script \texttt{conn/constants.py} prints the numerical constants of Section~\ref{sec:conn}.
+\section{What is cited and what is checked}\label{sec:status}
+\emph{Cited, not reproved:} the signed-area isoperimetric inequality (Hurwitz; Banchoff--Pohl), the Jordan curve theorem, Euler's formula, standard geometric measure theory \cite{Maggi}, Banach's indicatrix formula, and \cite[Thm.~5.2]{CLM} (arXiv v3; the journal data of \cite{CLM,CR,Wich} are not confirmed by arXiv records). No computer computation is used. The arithmetic and Lemmas~\ref{lem:A} and~\ref{lem:B} for $C^1$ curves, Lemma~\ref{lem:C} for a single $C^1$ arc, Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha} are checked in Lean~4 in the repository \cite{Repo} (see \texttt{lean/README.md}); the rest is hand-proved only. The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; the revised proof had two independent adversarial automated reviews, which found no fatal error; this is not peer review.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; the Lean files and the earlier numerical checks ship with the paper so that they can be checked independently. This paper is licensed under CC BY 4.0.
 
+{\footnotesize
 \begin{thebibliography}{99}
-
-\bibitem{FourRegion}
-aishvar, \emph{The least perimeter of four equal-area regions in a square}, research note (AI-assisted, unrefereed), December 2026, \url{https://github.com/aishvar/square-partition}.
-
-\bibitem{CLM}
-M.~Cicalese, G.~P. Leonardi, and F.~Maggi, \emph{Improved convergence theorems for bubble clusters I. The planar case}, Indiana Univ. Math. J. \textbf{65} (2016), 1979--2050. \href{https://arxiv.org/abs/1409.6652}{arXiv:1409.6652}.
-
-\bibitem{CR}
-A.~Ca\~nete and M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904. \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
-
-\bibitem{CoxFlikkema}
-S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45. \href{https://doi.org/10.37236/317}{doi:10.37236/317}.
-
-\bibitem{FLINT}
-The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}; Python bindings python-flint, \url{https://github.com/flintlib/python-flint}.
-
-\bibitem{HHM}
-H.~Howards, M.~Hutchings, and F.~Morgan, \emph{The isoperimetric problem on surfaces}, Amer. Math. Monthly \textbf{106} (1999), 430--439.
-
-\bibitem{Arb}
-F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans. Comput. \textbf{66} (2017), 1281--1292. \href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
-
-\bibitem{Disk}
-R.~Liu and Claude, \emph{The least-perimeter partition of the disk into four equal areas}, revision 3, December 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
-
-\bibitem{Four}
-R.~Liu and Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, revision 3, December 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
-
-\bibitem{Repo}
-R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
-
-\bibitem{Maggi}
-F.~Maggi, \emph{Sets of finite perimeter and geometric variational problems: an introduction to geometric measure theory}, Cambridge Stud. Adv. Math., vol.~135, Cambridge University Press, 2012. \href{https://doi.org/10.1017/CBO9781139108133}{doi:10.1017/CBO9781139108133}.
-
-\bibitem{Morgan94}
-F.~Morgan, \emph{Soap bubbles in {$\mathbb R^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361. \href{https://doi.org/10.2140/pjm.1994.165.347}{doi:10.2140/pjm.1994.165.347}.
-
-\bibitem{OEIS}
-OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A307234, \url{https://oeis.org/A307234}.
-
-\bibitem{Tomonaga}
-Y.~Tomonaga, 1974, cited in \cite{CoxFlikkema}; not consulted by us.
-
-\bibitem{Wich}
-W.~Wichiramala, \emph{Proof of the planar triple bubble conjecture}, J. Reine Angew. Math. \textbf{567} (2004), 1--49.
-
-\end{thebibliography}
+\bibitem{FourRegion} aishvar, \emph{The least perimeter of four equal-area regions in a square}, research note (AI-assisted, unrefereed), Dec.\ 2026, \url{github.com/aishvar/square-partition}.
+\bibitem{CLM} M.~Cicalese, G.~P. Leonardi, F.~Maggi, \emph{Improved convergence theorems for bubble clusters I. The planar case}, Indiana Univ. Math. J. \textbf{65} (2016), 1979--2050; \href{https://arxiv.org/abs/1409.6652}{arXiv:1409.6652}.
+\bibitem{CR} A.~Ca\~nete, M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904; \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
+\bibitem{CoxFlikkema} S.~J. Cox, E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45.
+\bibitem{Disk} R.~Liu, Claude, \emph{The least-perimeter partition of the disk into four equal areas}, rev.\ 3, Dec.\ 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
+\bibitem{Four} R.~Liu, Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, rev.\ 3, Dec.\ 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
+\bibitem{Repo} R.~Liu, Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
+\bibitem{Maggi} F.~Maggi, \emph{Sets of finite perimeter and geometric variational problems}, Cambridge Stud. Adv. Math. 135, Cambridge Univ. Press, 2012.
+\bibitem{Morgan94} F.~Morgan, \emph{Soap bubbles in {$\mathbb R^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361.
+\bibitem{OEIS} OEIS Foundation, sequence A307234, \url{https://oeis.org/A307234}.
+\bibitem{Tomonaga} Y.~Tomonaga, 1974, cited in \cite{CoxFlikkema}; not consulted by us.
+\bibitem{Wich} W.~Wichiramala, \emph{Proof of the planar triple bubble conjecture}, J. Reine Angew. Math. \textbf{567} (2004), 1--49.
+\end{thebibliography}}
 
 \end{document}
