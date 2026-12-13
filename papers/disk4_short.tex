@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[expansion=false]{microtype}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdfusetitle]{hyperref}
+\hypersetup{pdftitle={The least-perimeter partition of the disk into four equal areas},pdfauthor={Ryan Liu and Claude}}
+
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{problem}[theorem]{Problem}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Lstar}{L^{*}}
+\newcommand{\sstar}{s^{*}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\pen}{\operatorname{pen}}
+\newcommand{\seg}{\operatorname{seg}}
+\newcommand{\hcap}{\operatorname{hcap}}
+
+\title[Four equal areas in a disk]{The least-perimeter partition of the disk\\ into four equal areas}
+\author{Ryan Liu}
+\author{Claude}
+\date{December 12, 2026 (revision 4)}
+\subjclass[2020]{49Q10 (primary); 52A40, 65G30}
+\keywords{isoperimetric partitions, minimal clusters, partitions of the disk, hyperbolic Steiner trees, interval arithmetic}
+
+\begin{document}
+
+\begin{abstract}
+We prove, with computer assistance, the equal-area case of a conjecture of Ca\~nete and Ritor\'e (2004): the least-perimeter partition of the unit disk into four regions of equal area is the ``H'' partition, with two triple junctions joined by a straight segment, unique up to rotation and reflection, with wall length $\Lstar=3.94570296726718571384\ldots$. We minimize $L+\mu\Delta$, where $\Delta$ is the area that must move to equalize the areas. A perimeter bound in terms of area and trace on the boundary circle gives a concave profile $\Phi$; concavity reduces the stray-area estimate, the area window and the layout count to 19 explicit inequalities checked in interval arithmetic, and a branch and bound over the H family (702 boxes) finishes. Apart from existence, regularity, balancing and the classical isoperimetric inequality, which we cite, all steps are proved here. The result has not yet been independently refereed.
+\end{abstract}
+
+\maketitle
+\small
+
+\section{Introduction}
+
+Let $\D$ be the open unit disk. A \emph{partition} of $\D$ into four regions is a quadruple $E=(E_1,\dots,E_4)$ of disjoint sets of finite perimeter whose union is $\D$ up to a null set; its \emph{wall length} is $L(E)=\tfrac12\sum_iP(E_i;\D)$ (the boundary circle is free). Connected parts of a region are its \emph{components}.
+
+\begin{theorem}[computer-assisted]\label{thm:main}
+The H partition $H_{\sstar}$ of Section~\ref{sec:H} is the unique least-perimeter partition of $\D$ into four regions of area $\pi/4$, up to rotation and reflection. This is the equal-area case of Ca\~nete--Ritor\'e \cite[Conj.~5.2]{CR}.
+\end{theorem}
+
+\emph{Prior work.} For three regions of arbitrary areas the minimizer is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is open: \cite[Conj.~5.2]{CR} conjectures the minimizer for arbitrary areas, and we prove only the equal-area case. They also conjecture (Conj.~5.1) connectedness of minimizers, and report that Surface Evolver estimates at equal areas show that the competing stable configuration with an interior three-sided region is not minimizing \cite[p.~17]{CR}; the case $n_\partial=3$ of Proposition~\ref{prop:layout} proves this. Cox and Flikkema \cite{CoxFlikkema} give numerical candidates for $N$ equal areas in a disk; Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the plane, most of their paper proving connectedness; companion papers treat the square \cite{Three,Four}. The closest prior result, Ca\~nete's thesis \cite[Lemma~7.6.1]{CanThesis}, says that if the four regions are connected with areas near $\pi/4$, the minimizer has the type of the H and not that with a three-sided inner region; there the case check is not given, the competing type is assumed symmetric, connectedness is assumed, and the H is not identified within its family. We add connectedness (Corollary~\ref{cor:conn}), the case check without symmetry (Lemma~\ref{lem:topo}, Proposition~\ref{prop:layout}) and the identification of $H_{\sstar}$ (Proposition~\ref{prop:H}). Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} are the disk analogues of the half-space argument of Maggi \cite[Thms.~19.15, 19.21]{Maggi}; the contact condition $a+b=\beta_0$ is Young's law \cite[Thm.~19.8]{Maggi}, \cite[Thm.~6.10 and (6.38)]{Finn}.
+
+\emph{Method and labels.} We minimize $F=L+\mu\Delta$ (Definition~\ref{def:pen}), since merging stray components unbalances areas. The key tool is the concave profile $\Phi_\lambda$ of Proposition~\ref{prop:cap}; $\Phi_0=I$ is the relative isoperimetric profile of the disk. Labels: \emph{proven} (argument given here, or cited); \emph{computer-assisted (explicit)} (argument given here, ending in finitely many inequalities between closed-form numbers, checked in interval arithmetic); \emph{computer-assisted (search)} (interval branch and bound).
+
+\section{Cited facts}
+
+\begin{enumerate}[label=(C\arabic*),ref=C\arabic*,leftmargin=*,itemsep=0pt]
+\item\label{C1} \emph{Existence and regularity} (\cite[Thm.~1.7 and proof]{CR}, from Morgan \cite[Thm.~2.3]{Morgan94}). For areas $a_i>0$, $\sum a_i=\pi$, a least-perimeter partition exists; its walls are finitely many circular arcs or segments, meeting inside $\D$ only in threes at $120^\circ$, and meeting the circle only at endpoints, at $90^\circ$. Regions have finitely many components.
+\item\label{C2} \emph{Balancing} (\cite[Prop.~1.2(i),(iii) and (1.5)]{CR}). There are pressures $p_i$ such that the wall between $E_i$ and $E_j$ has curvature $p_i-p_j$.
+\item\label{C3} \emph{Isoperimetric inequality} (\cite{Osserman}). An open $U\subset\mathbb{R}^2$ of finite area with boundary a finite union of rectifiable arcs has $\operatorname{length}(\partial U)\ge2\sqrt{\pi|U|}$.
+\end{enumerate}
+A partition is \emph{stationary} if it satisfies (\ref{C1}), (\ref{C2}); a minimizer has no wall with the same region on both sides, so perimeters add over components. A set is \emph{arc-bounded} if it is an open $C\subset\D$ with $C=\operatorname{int}\overline C$ and relative boundary a finite union of circular arcs and segments meeting $\partial\D$ at most at endpoints; $P(C;\D)$ is the length of $\partial C\cap\D$ and the \emph{trace} $\theta(C)$ the total angle of the open arcs of $\partial\D$ along which $C$ lies. Components of regions of a stationary partition are arc-bounded, as is $\operatorname{int}\overline U$ for a union $U$ of them, with perimeter at most the length of the walls separating $U$ from the rest. All traces add up to $2\pi$.
+
+\section{The H partition}\label{sec:H}
+
+Identify $\D$ with the Poincar\'e model; circular arcs meeting $\partial\D$ at $90^\circ$ are geodesics. A two-junction $120^\circ$ hyperbolic Steiner tree is determined up to isometry by the distance between its junctions; $H_s$ is the one with junctions at $\pm s\in\mathbb{R}$, and the partition it induces. Every such tree is $e^{i\alpha}M_b(H_s)$, $M_b(w)=(w-b)/(1-\bar bw)$, and by the reflections of $H_s$ we may take $u=\operatorname{Re}b\ge0$, $v=\operatorname{Im}b\ge0$. The upward leg of $H_s$ from $s$ ends at $e^{i\gamma(s)}$,
+$\gamma(s)=\arctan\frac{\sin(\pi/3)}{\cos(\pi/3)+s}-\arctan\frac{s\sin(\pi/3)}{1+s\cos(\pi/3)}$,
+decreasing with $\gamma(0)=\pi/3$. With $g=\gamma(s)$ the arcs cut off are $[-g,g]$, $[\pi-g,\pi+g]$ (\emph{end} regions) and $[g,\pi-g]$, $[\pi+g,2\pi-g]$ (\emph{middle}).
+
+\emph{Closed forms.} Let $h(x)=(x-\sin x\cos x)/(4\sin^2x)$, $g_0(x)=x/\sin x$ (continuous at $0$). The geodesic from $z_1$ to $z_2$ has turning angle $\beta=-\arg(1-\bar z_1z_2)$, chord $c=|z_2-z_1|$, length $c\,g_0(\beta)$, and contributes $\tfrac12\operatorname{Im}(\bar z_1z_2)-c^2h(\beta)$ to $\tfrac12\oint(x\,dy-y\,dx)$; an arc of $\partial\D$ of angle $\Delta$ contributes $\Delta/2$. The image of $e^{it}$ under $e^{i\alpha}M_b$ has argument $\alpha+t-2\arctan\frac{v\cos t-u\sin t}{1-u\cos t-v\sin t}$, and the central wall has length $\frac{2s(1-|b|^2)}{|1-\bar b^2s^2|}g_0(\beta)$. Green's theorem gives areas and $L$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.6]
+\fill[blue!6] (0,0) circle (1);
+\draw[thick] (0,0) circle (1);
+\draw[very thick,blue!60!black] (-0.1220,0) -- (0.1220,0);
+\foreach \sx in {1,-1}{
+\foreach \sy in {1,-1}{
+\draw[very thick,blue!60!black] plot[smooth] coordinates {(\sx*0.1220,0) (\sx*0.1598,\sy*0.0643) (\sx*0.1986,\sy*0.1280) (\sx*0.2385,\sy*0.1910) (\sx*0.2793,\sy*0.2534) (\sx*0.3212,\sy*0.3152) (\sx*0.3640,\sy*0.3762) (\sx*0.4078,\sy*0.4366) (\sx*0.4526,\sy*0.4963) (\sx*0.4983,\sy*0.5552) (\sx*0.5449,\sy*0.6134) (\sx*0.5925,\sy*0.6708) (\sx*0.6410,\sy*0.7275) (\sx*0.6610,\sy*0.7504)};
+}}
+\fill (0.1220,0) circle (0.02);
+\fill (-0.1220,0) circle (0.02);
+\node at (0,0.55) {$E_1$};
+\node at (0,-0.55) {$E_3$};
+\node at (0.62,0) {$E_2$};
+\node at (-0.62,0) {$E_4$};
+\end{tikzpicture}
+\caption{The H partition $H_{\sstar}$, $\sstar=0.122010\ldots$, to scale. The two junctions lie on a diameter and are joined by a segment; the four other walls are arcs of circles orthogonal to the unit circle (they are nearly straight). All four regions have area $\pi/4$.}\label{fig:H}
+\end{figure}
+
+\begin{proposition}[computer-assisted (explicit)]\label{prop:const}
+There is $\sstar$ with $0.1220101566\allowbreak7671759164\le\sstar\le0.1220101566\allowbreak7671759165$ for which $H_{\sstar}$ has four regions of area $\pi/4$ and wall length $\Lstar=3.94570296726718571384\ldots$; it is the only such $s$ in $[\sstar-0.01,\sstar+0.01]$, and $b=0$ the only such $b$ with $|u|,|v|\le0.01$ (Proposition~\ref{prop:H}).
+\end{proposition}
+\begin{proof}
+At $b=0$ the end and middle regions are symmetric, so equal areas reduce to $a_{\rm end}(s)=\pi/4$; interval bisection finds an interval of width $3.5\cdot10^{-47}$ on which $a_{\rm end}-\pi/4$ changes sign, and encloses $\Lstar$ to width $4.4\cdot10^{-46}$.
+\end{proof}
+
+\section{The trace-constrained bound and the capillary profile}\label{sec:K}
+
+\begin{definition}\label{def:K}
+For $\theta\in[0,2\pi]$, $t\in(0,\pi)$ let $\seg(\theta)=(\theta-\sin\theta)/2$ (area between a chord subtending $\theta$ and its arc). $K(\theta,t)$ is the length of the circular arc $\sigma$ on that chord which with the chord bounds signed area $t-\seg(\theta)$. With $\theta=2a$ and central angle $2b$ of $\sigma$, $b\in(-\pi,\pi)$,
+\begin{equation}\label{eq:Kpar}
+t=4\sin^2a\,\bigl(h(a)+h(b)\bigr),\qquad K=2\sin a\,g_0(b).
+\end{equation}
+Here $4\sin^2a\,h(a)=\seg(\theta)$. As $h$ is odd and increasing from $-\infty$ to $\infty$ on $(-\pi,\pi)$, $b$ is determined by $(a,t)$. Also $K(0,t)=2\sqrt{\pi t}$, $K(2\pi,t)=2\sqrt{\pi(\pi-t)}$.
+\end{definition}
+
+\begin{lemma}[circular symmetrization; proven]\label{lem:sym}
+Let $C\subset\D$ be arc-bounded with area $t$ and trace $\theta$, $m(r)$ the angular measure of $C\cap\{|z|=r\}$. Then $C^\circ=\operatorname{int}\overline{\{re^{i\varphi}:|\varphi|<m(r)/2\}}$ has area $t$, relative boundary a finite union of rectifiable arcs of total length at most $P(C;\D)$, and lies along the single arc $A=\{e^{i\varphi}:|\varphi|<\theta/2\}$.
+\end{lemma}
+\begin{proof}
+Area is $\int_0^1r\,m(r)\,dr$ for both. Let $R_0\subset(0,1)$ be the finite set of radii of wall endpoints, of circles $|z|=r$ tangent to a wall, and of walls on such circles. Over a component $J$ of $(0,1)\setminus R_0$, $\partial C$ is $n$ disjoint smooth graphs $\varphi_k(r)$, with $n$ even since $C=\operatorname{int}\overline C$ makes the crossings alternate, and $|m'|\le\sum_k|\varphi_k'|$. If $n=0$, $m\in\{0,2\pi\}$ and $C^\circ$ has no boundary over $J$. If $n\ge2$, $0<m<2\pi$ and convexity of $u\mapsto\sqrt{1+r^2u^2}$ gives $\sum_k\sqrt{1+r^2\varphi_k'^2}\ge\sqrt{n^2+r^2(\sum_k|\varphi_k'|)^2}\ge2\sqrt{1+r^2(m'/2)^2}$, so $\varphi=\pm m/2$ are no longer than $\partial C$ over $J$. At $r_0\in R_0$ a jump of $m$ is at most the angle $\alpha$ of walls of $C$ on $|z|=r_0$ (without such walls the crossings move continuously), so the concentric arc of $\partial C^\circ$ has length at most $r_0\alpha$. As $r\to1$ the walls reaching $\partial\D$ end at finitely many points and the others stay away, so $m(r)\to\theta$.
+\end{proof}
+
+\begin{lemma}[trace-constrained bound; proven]\label{lem:K}
+If $C\subset\D$ is arc-bounded with area $t\in(0,\pi)$ and trace $\theta$, then $P(C;\D)\ge K(\theta,t)$.
+\end{lemma}
+\begin{proof}
+Replace $C$ by $C^\circ$ (Lemma~\ref{lem:sym}); let $\Gamma$ be its relative boundary oriented with $C^\circ$ on the left, so $\Gamma$ followed by $A$ is a cycle of winding number $1$ on $C^\circ$ and $0$ off $\overline{C^\circ}$.
+\emph{Cycle inequality:} a cycle $Z$ of finitely many rectifiable arcs with integer winding number $w$ has $\operatorname{length}(Z)\ge2\sqrt{\pi|\!\int w|}$. Let $U_k=\operatorname{int}\overline{\{w\ge k\}}$, $U_{-k}=\operatorname{int}\overline{\{w\le-k\}}$, $k\ge1$; $\partial U_k$ consists of arcs of $Z$ across which $w$ jumps over $k$, and an arc of net multiplicity $j$ lies in at most $|j|$ of them, so $\sum_k\operatorname{length}(\partial U_k)\le\operatorname{length}(Z)$; by (\ref{C3}) and subadditivity of $\sqrt{\cdot}$, $\operatorname{length}(Z)\ge\sum_k2\sqrt{\pi|U_k|}\ge2\sqrt{\pi\sum_k|U_k|}\ge2\sqrt{\pi|\!\int w|}$.
+If $\theta=0$, $\Gamma$ has $\int w=t$ and $|\Gamma|\ge2\sqrt{\pi t}$; if $\theta=2\pi$, $-\Gamma$ has winding number $1$ on $\D\setminus\overline{C^\circ}$ and $|\Gamma|\ge2\sqrt{\pi(\pi-t)}$. Otherwise let $\chi$ be the chord of $A$, oriented like $A$; $\Gamma+\chi$ has signed area $t-\seg(\theta)$, since $A-\chi$ bounds the segment. If $b=0$, $\sigma=\chi$ and $|\Gamma|\ge|\chi|=K$ because $\Gamma$ joins the endpoints of $\chi$. If $b\ne0$, let $\sigma$ (oriented like $\Gamma$) lie on a circle of radius $\rho$ and $\tau$ be the rest of it, so $\sigma+\tau$ has signed area $\pm\pi\rho^2$. By additivity, $\operatorname{area}(\Gamma+\tau)=\operatorname{area}(\Gamma+\chi)-\operatorname{area}(\sigma+\chi)+\operatorname{area}(\sigma+\tau)=\pm\pi\rho^2$, and the cycle inequality gives $|\Gamma|+|\tau|\ge2\pi\rho=|\sigma|+|\tau|$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=2.2]
+\def\th{50}
+\def\ps{35}
+\draw[thick] (0,0) circle (1);
+\fill[orange!25] (\th:1) arc (\th:-\th:1) -- cycle;
+\fill[blue!20] (\th:1) arc[start angle={180-\ps},end angle={180+\ps},radius={sin(\th)/sin(\ps)}] -- cycle;
+\draw[very thick,blue!60!black] (\th:1) arc[start angle={180-\ps},end angle={180+\ps},radius={sin(\th)/sin(\ps)}];
+\draw[dashed] (\th:1) -- (-\th:1);
+\draw[line width=2.2pt,orange!80!black] (\th:1) arc (\th:-\th:1);
+\draw[thin,gray] (0,0) -- (\th:1); \draw[thin,gray] (0,0) -- (-\th:1);
+\node[font=\scriptsize] at (0.24,0) {$\theta$};
+\draw[thin] (\th:0.14) arc (\th:-\th:0.14);
+\node[font=\small,orange!70!black] at (1.12,0) {$A$};
+\node[font=\small,blue!60!black] at (0.32,-0.22) {$\sigma$};
+\node[font=\scriptsize] at ({cos(\th)+0.07},-0.35) {$c$};
+\draw[thin,->] (1.35,0.55) node[right,font=\scriptsize] {$\operatorname{seg}(\theta)$} -- (0.8,0.25);
+\draw[thin,->] (-0.75,0.85) node[left,font=\scriptsize] {area $t-\operatorname{seg}(\theta)$} -- (0.48,0.2);
+\end{tikzpicture}
+\caption{The comparison in Lemma~\ref{lem:K}, after circular symmetrization. The trace of $C$ becomes the arc $A$ of angle $\theta$ (thick); the chord of $A$ (dashed, length $c$) cuts off area $\operatorname{seg}(\theta)$ (light orange). The comparison arc $\sigma$ on the same chord bounds, with the chord, the remaining area $t-\operatorname{seg}(\theta)$ (light blue); its length is $K(\theta,t)$. The drawing shows the case $t>\operatorname{seg}(\theta)$.}\label{fig:K}
+\end{figure}
+
+\begin{definition}\label{def:Phi}
+For $0\le\lambda<1$ let $\Phi_\lambda(0)=0$, $\Phi_\lambda(\pi)=2\pi\lambda$, $\Phi_\lambda(t)=\inf_{\theta\in[0,2\pi]}(K(\theta,t)+\lambda\theta)$ for $0<t<\pi$; $I=\Phi_0$.
+\end{definition}
+
+\begin{proposition}[proven]\label{prop:cap}
+Let $0\le\lambda<1$, $\beta_0=\arccos(-\lambda)\in[\pi/2,\pi)$, $\tau(a)=4\sin^2a\,(h(a)+h(\beta_0-a))$, $V(a)=2\sin a\,g_0(\beta_0-a)+2\lambda a$ for $0<a<\pi$. Then $\tau$ increases from $0$ to $\pi$, $\Phi_\lambda(\tau(a))=V(a)$ with the infimum attained only at $\theta=2a$, and $\Phi_\lambda'(\tau(a))=\sin(\beta_0-a)/\sin a$, decreasing in $a$. Hence $\Phi_\lambda$ is continuous, concave, subadditive, and $\Phi_\lambda(t)/t$ is nonincreasing. For $\lambda=0$, $P(C;\D)\ge I(|C|)$ for arc-bounded $C$, with equality for the region cut off by an arc orthogonal to $\partial\D$.
+\end{proposition}
+\begin{proof}
+Fix $t\in(0,\pi)$ and follow the level set of \eqref{eq:Kpar}, $b=b_t(a)$. Using $g_0'=2\sin x\,h'(x)$,
+\[
+\tfrac{dK}{da}\big|_t=2\cos(a+b),\qquad \tfrac{\partial K}{\partial t}\big|_a=\tfrac{\sin b}{\sin a}.
+\]
+Along a line $a+b=c$, $0<c<\pi$, $\frac{dt}{da}=\frac{2\sin a\sin c\,(b-\sin b\cos b)}{\sin^3b}>0$, and $t$ runs from $0$ to $\pi$. Since $h$ is odd and $h(a)+h(\pi-a)=\pi/(4\sin^2a)$, the level set has $0<a+b<\pi$, meets each such line once, and $a+b\to\pi$ as $a\to0$, $\to0$ as $a\to\pi$; so $a+b$ decreases strictly along it and $\frac d{da}(K+2\lambda a)=2(\cos(a+b)+\lambda)$ increases from $2(\lambda-1)<0$ to $2(\lambda+1)>0$, vanishing only at $a+b=\beta_0$. So the minimum is attained only there, $\Phi_\lambda(t)=V(a)$ with $\tau(a)=t$, and $\tau$ increases by the line computation. Differentiating $V,\tau$ along $a+b=\beta_0$, with vanishing derivative along the level set, gives $V'/\tau'=\partial K/\partial t=\sin(\beta_0-a)/\sin a$, with $a$-derivative $-\sin\beta_0/\sin^2a<0$. As $a\to0$, $V\to0$; as $a\to\pi$, $V\to2\pi\lambda$. Concavity with $\Phi(0)=0$ gives subadditivity and $\Phi(t)/t$ nonincreasing. For $\lambda=0$, $a+b=\pi/2$ says $\sigma$ meets $\partial\D$ orthogonally, and $P(C;\D)\ge K(\theta(C),|C|)\ge I(|C|)$ by Lemma~\ref{lem:K}.
+\end{proof}
+
+
+\begin{lemma}[dual bound]\label{lem:dual}
+For a stationary partition with no wall having the same region on both sides and $\lambda\in[0,1)$, $2L(E)\ge\sum_C\Phi_\lambda(|C|)-2\pi\lambda$, over all components $C$.
+\end{lemma}
+\begin{proof}
+$2L=\sum_CP(C;\D)\ge\sum_C(K(\theta(C),|C|)+\lambda\theta(C))-\lambda\sum_C\theta(C)$ by Lemma~\ref{lem:K}, and $\sum_C\theta(C)=2\pi$ (a component of area $\pi$ is $\D$, with $P=0$, $\theta=2\pi$, contributing $\Phi_\lambda(\pi)-2\pi\lambda=0$).
+\end{proof}
+
+\section{The penalized problem}\label{sec:pen}
+
+\begin{definition}\label{def:pen}
+For a partition with areas $a_i$ ($\sum a_i=\pi$) let $q=\pi/4$, $\Delta(E)=\tfrac12\sum_i|a_i-q|$ (the area that must move to equalize), $F=L+\mu\Delta$, $\mu=2.2$. Fix $\lambda=0.45$, $\nu=-1.4$, $t_0=0.065$, $[w_1,w_2]=[0.64,0.93]$, $\Phi=\Phi_{0.45}$, $\pen(a)=\mu|a-q|+\nu(a-q)$ (so $\sum_i\pen(a_i)=2\mu\Delta$), and $B=2\Lstar+2\pi\lambda-4\Phi(q)\in[0.59212587,0.59212588]$.
+\end{definition}
+
+\begin{theorem}[computer-assisted]\label{thm:pen}
+Every minimizer of $F$ is $H_{\sstar}$ up to rotation and reflection.
+\end{theorem}
+Theorem~\ref{thm:main} follows: $F$ has a minimizer (Lemma~\ref{lem:penbasic}), equal to $H_{\sstar}$, so $\min F=\Lstar$; every equal-area $E'$ has $L(E')=F(E')\ge\Lstar$, and a least-perimeter equal-area $E$ has $F(E)=L(E)\le\Lstar$, so $E$ minimizes $F$ and equals $H_{\sstar}$.
+
+\begin{lemma}\label{lem:penbasic}
+$F$ has a minimizer; every minimizer is a least-perimeter partition for its own areas, hence stationary, with $F\le\Lstar$.
+\end{lemma}
+\begin{proof}
+By $L^1$-lower semicontinuity of perimeter, continuity of areas and compactness of partitions of bounded perimeter, a minimizer exists. As $\Delta$ depends only on areas, a minimizer of $F$ minimizes $L$ for its own areas and (\ref{C1}), (\ref{C2}) apply (empty regions dropped, counting as area $0$). And $F(H_{\sstar})=\Lstar$.
+\end{proof}
+
+\noindent\textbf{The explicit inequalities.} All numerical input to \S\ref{sec:pen} is the following list; each compares closed-form numbers ($\Phi$, $I$ via Proposition~\ref{prop:cap}, one monotone root of $\tau$ per value), checked in interval arithmetic (margins in brackets).
+\begin{enumerate}[label={},leftmargin=0pt,itemsep=0pt,parsep=0pt,topsep=2pt]\footnotesize
+\item (S1) $(\mu-\nu)q>\Phi(q)$ [margin $0.2958$]; (S2) $2\pi\lambda+3(\mu+\nu)q>\Phi(q)$ [$2.1807$]; (S3) $(\mu-\nu)(q-t_0)+2\Phi(t_0/2)-\Phi(q)>B$ [$0.5822$]; (S4) $(\mu-\nu)(q-2t_0)+2\Phi(t_0)-\Phi(q)>B$ [$0.8002$]; (S5) $\Phi(q-t_0)+\Phi(t_0)-\Phi(q)>B$ [$0.0975$]; (S6) $3(\mu+\nu)q+\Phi(\pi-t_0)+\Phi(t_0)-\Phi(q)>B$ [$2.7510$]; (M) $I(t_0)/(4t_0)>\mu$ [$0.1419$]; (W) 112 vertex sums, Lemma~\ref{lem:window} [$0.0161$]; (L1)--(L8) layouts, Proposition~\ref{prop:layout} [$0.0977$]; (H1)--(H3) outer H family, Proposition~\ref{prop:H} [$0.0232$].
+\end{enumerate}
+
+\noindent\textbf{5.1. Stray area.} For each region choose a component of largest area, its \emph{main component}; the others are \emph{stray}, and $T_i$ is the stray area of $E_i$.
+
+\begin{proposition}[proven from (S1)--(S6)]\label{prop:stray}
+Every minimizer of $F$ has total stray area $\sum_iT_i<t_0$.
+\end{proposition}
+\begin{proof}
+Let $x_i$, $c_{ij}$ be the main and stray component areas, $a_i=x_i+T_i$. By Lemmas~\ref{lem:dual}, \ref{lem:penbasic}, $\sum_i\rho_i\le B$ with $\rho_i=\pen(a_i)+\Phi(x_i)+\sum_j\Phi(c_{ij})-\Phi(q)$.
+
+\emph{Step 1.} For a region $(a,x,T)$ let $\hat T=\min(T,a/2)$; then $\Phi(x)+\sum_j\Phi(c_j)\ge\Phi(a-\hat T)+\Phi(\hat T)$. If $T\le x$, subadditivity gives $\sum_j\Phi(c_j)\ge\Phi(T)$. If $T>x$, then $x<a/2$, every $c_j\le x$, $\Phi(c_j)\ge(c_j/x)\Phi(x)$, and the sum is at least $(a/x)\Phi(x)\ge2\Phi(a/2)$ as $\Phi(t)/t$ is nonincreasing.
+
+\emph{Step 2.} $\psi=\pen+\Phi$ is concave on $[0,q]$ and $[q,\pi]$, equals $\Phi(q)$ at $q$ and exceeds it at $0,\pi$ by (S1), (S2), so $\psi\ge\Phi(q)$. We show, for $0<T\le a\le\pi$,
+\begin{equation}\label{eq:rho}
+\rho(a,T):=\pen(a)+\Phi(a-\hat T)+\Phi(\hat T)-\Phi(q)>\tfrac B{t_0}\min(T,t_0).
+\end{equation}
+$T\mapsto\Phi(a-T)+\Phi(T)$ is concave, symmetric about $a/2$, hence nondecreasing on $[0,a/2]$; all functions below are concave on their intervals, so endpoints suffice.
+\emph{Case $a\ge2t_0$.} $f(a)=\pen(a)+\Phi(a-t_0)+\Phi(t_0)-\Phi(q)-B$ is concave on $[2t_0,q]$, $[q,\pi]$, with $f(2t_0),f(q),f(\pi)>0$ by (S4), (S5), (S6). If $T\ge t_0$, monotonicity gives $\rho\ge f(a)+B>B$; if $T<t_0$, $\varepsilon(T)=\rho-(B/t_0)T$ is concave with $\varepsilon(0)=\psi(a)-\Phi(q)\ge0$, $\varepsilon(t_0)=f(a)>0$.
+\emph{Case $a<2t_0$} ($a\le q$). Let $p(a)=\pen(a)+2\Phi(a/2)-\Phi(q)$. $p-(B/t_0)a$ on $[0,t_0]$ and $p-B$ on $[t_0,2t_0]$ are concave with positive endpoint values by (S1), (S3), (S4); so $p(a)>(B/t_0)\min(a,t_0)$. If $T\le a/2$, $\varepsilon$ is concave on $[0,a/2]$ with $\varepsilon(0)\ge0$, $\varepsilon(a/2)=p(a)-(B/t_0)a/2>0$ as $\min(a,t_0)\ge a/2$. If $T>a/2$, $\rho=p(a)>(B/t_0)\min(a,t_0)\ge(B/t_0)\min(T,t_0)$.
+
+\emph{Step 3.} So $\rho_i\ge(B/t_0)\min(T_i,t_0)$, strictly if $T_i>0$. If $\sum T_i\ge t_0$, some $T_i>0$ and $\sum\min(T_i,t_0)\ge t_0$ and $\sum\rho_i>B$, a contradiction.
+\end{proof}
+
+\begin{lemma}[merging; proven]\label{lem:merge}
+Let $E$ be stationary with total stray area $T$. Group the stray components into \emph{clusters} (connected unions of adjacent stray components) and merge each cluster into the main component with which it shares the longest wall. The result $E'$ has connected regions, $\Delta(E')\le\Delta(E)+T$ and $L(E')\le L(E)-\tfrac14I(T)$.
+\end{lemma}
+\begin{proof}
+A cluster $G$ of area $g$ is bounded by walls to main components only (clusters are maximal), at most four of them, so one shares at least $\tfrac14P(G;\D)\ge\tfrac14I(g)$ (Proposition~\ref{prop:cap}, for $\operatorname{int}\overline G$). Merging removes this wall and those inside $G$, adds none, and keeps connectedness; sum over clusters by subadditivity. Moved area leaves one region and enters another: $\sum|a_i'-a_i|\le2T$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.7]
+\tikzset{wall/.style={very thick,blue!60!black},gone/.style={thick,dashed,gray}}
+\foreach \xs/\lab in {0/before,3/after}{
+\begin{scope}[xshift=\xs cm]
+\fill[blue!6] (0,0) circle (1); \draw[thick] (0,0) circle (1);
+\draw[wall] (-0.15,0) -- (0.15,0);
+\foreach \sx in {1,-1}{\foreach \sy in {1,-1}{\draw[wall] (\sx*0.15,0) -- (\sx*0.62,\sy*0.785);}}
+\node at (0,0.7) {$E_1$}; \node at (0.62,-0.12) {$E_2$}; \node at (0,-0.7) {$E_3$}; \node at (-0.7,0) {$E_4$};
+\node at (0,-1.22) {\small \lab};
+\end{scope}}
+% before: piece of E1 touching the circle inside E2, and a piece of E1 on the E2|E3 wall
+\begin{scope}
+\fill[orange!35] (40:1) arc (40:12:1) .. controls (0.62,0.3) .. cycle;
+\draw[wall] (40:1) .. controls (0.62,0.3) .. (12:1);
+\fill[orange!35] (0.40,-0.48) circle (0.14);
+\draw[wall] (0.40,-0.48) circle (0.14);
+\end{scope}
+% after: both pieces joined to E2; removed walls dashed
+\begin{scope}[xshift=3cm]
+\draw[gone] (40:1) .. controls (0.62,0.3) .. (12:1);
+\fill[blue!6] (0.40,-0.48) circle (0.15);
+\draw[gone] (0.40,-0.48) circle (0.14);
+\draw[wall] (0.40,-0.48) ++(-51:0.14) arc (-51:-231:0.14);
+\end{scope}
+\end{tikzpicture}
+\caption{The merge argument (schematic). Left: a hypothetical partition with two stray pieces of $E_1$ (shaded), one touching the circle inside $E_2$ and one sitting on the wall between $E_2$ and $E_3$. Right: each piece is merged into $E_2$, the main component it shares the most wall with; the removed walls are dashed. The areas change by at most $T$.}\label{fig:merge}
+\end{figure}
+
+\begin{corollary}[proven from (S1)--(S6), (M)]\label{cor:conn}
+Minimizers of $F$ are connected.
+\end{corollary}
+\begin{proof}
+If $T>0$ then $T<t_0$ (Proposition~\ref{prop:stray}), so $I(T)\ge(T/t_0)I(t_0)>4\mu T$ by concavity and (M), and Lemma~\ref{lem:merge} gives $F(E')\le F(E)-\tfrac14I(T)+\mu T<F(E)$.
+\end{proof}
+
+\noindent\textbf{5.2. Area window and layouts.}
+
+\begin{lemma}[computer-assisted (explicit)]\label{lem:window}
+Minimizer regions have area in $[w_1,w_2]$.
+\end{lemma}
+\begin{proof}
+Regions are connected (Corollary~\ref{cor:conn}), so $\sum_i\chi(a_i)\le B$ with $\chi(a)=\Phi(a)+\mu|a-q|-\Phi(q)$. Suppose $a_1\le w_1$ (or $\ge w_2$). Each $a_i$, $i\ge2$, lies in $[0,q]$ or $[q,\pi]$; for each of the $8$ choices $\sum\chi(a_i)$ is concave on the polytope cut from the product of the four intervals by $\sum a_i=\pi$, so its minimum is at a vertex, where at least three coordinates are interval endpoints. These are integer combinations of $q,w_1,w_2$; exact enumeration gives 63 vertices for $a_1\le w_1$ and 49 for $a_1\ge w_2$, with $\chi(0)=\mu q-\Phi(q)$, $\chi(\pi)=2\pi\lambda+3\mu q-\Phi(q)$. At every vertex $\sum\chi>B$; smallest margins $0.0193$ at $(w_1,q,q,2q-w_1)$ and $0.0161$ at $(w_2,2q-w_2,q,q)$.
+\end{proof}
+
+\begin{lemma}[geodesic walls; proven]\label{lem:geod}
+If two of the three walls at a $120^\circ$ junction of a stationary partition are hyperbolic geodesics, so is the third. Hence for a forest with leaves on the circle all walls are geodesics.
+\end{lemma}
+\begin{proof}
+The Euclidean curvature of the geodesic through $x$ with unit normal $n$ is $2x\cdot n/(1-|x|^2)$, linear in $n$. At a junction the normals sum to $0$, and by (\ref{C2}) so do the signed curvatures. If two walls have the curvature of the geodesic tangent to them, so does the third. Induct from the leaves, which meet $\partial\D$ at $90^\circ$ by (\ref{C1}).
+\end{proof}
+
+\begin{lemma}[layout count; proven]\label{lem:topo}
+Let $E$ be stationary with connected regions and $n_\partial$ the number of regions of positive trace. Then $n_\partial\le2$; or $n_\partial=3$ and one region misses the circle; or $n_\partial=4$ and the walls form a forest with leaves on the circle, of one of four kinds: one tree with two junctions (the H), a tree with one junction and a chord (``Y plus a chord''), or three chords with star or path dual graph.
+\end{lemma}
+\begin{proof}
+If $n_\partial=4$ the walls contain no cycle (it would enclose a region missing the circle); interior vertices have degree $3$ and a tree with $\ell$ endpoints on the circle adds $\ell-1$ regions, so $\sum_k(\ell_k-1)=3$, leaving four kinds.
+\end{proof}
+
+\begin{proposition}[computer-assisted (explicit)]\label{prop:layout}
+A minimizer of $F$ has all four regions on the circle and the H layout.
+\end{proposition}
+\begin{proof}
+Let $a_i\in[w_1,w_2]$. A region missing the circle has perimeter at least $2\sqrt{\pi a}$ (Lemma~\ref{lem:K}, $\theta=0$); a region or union of adjacent regions of area $a$ at least $I(a)$, and $I$ is concave, so at least $I_{\min}=\min(I(w_1),I(w_2))$ on $[w_1,w_2]$ and $I_2=\min(I(2w_1),I(2w_2))$ on $[2w_1,2w_2]$. With $2L=\sum_iP(E_i;\D)$:
+\emph{(L1) $n_\partial\le2$:} $2L\ge2\cdot2\sqrt{\pi w_1}+2I_{\min}>2\Lstar$ (for $n_\partial=1$ use $2\sqrt{\pi w_1}=2.835\ldots>I_{\min}$). \emph{(L2) star:} $L\ge3I_{\min}>\Lstar$. \emph{(L3) path:} $L\ge2I_{\min}+I_2>\Lstar$. \emph{(L4) Y plus a chord:} the chord cuts off $A$, length $\ge I(a_A)$; the Y separates $B$ (next to $A$), $C$, $D$ with arms $y_{BC},y_{BD},y_{CD}$, and $y_{BC}+y_{BD}\ge I(a_A+a_B)$, $y_{BC}+y_{CD}\ge I(a_C)$, $y_{BD}+y_{CD}\ge I(a_D)$; adding, $L\ge I_{\min}+\tfrac12(I_2+2I_{\min})>\Lstar$. \emph{(L5)--(L8) $n_\partial=3$, island $i$:} $2F\ge(2\sqrt{\pi a_i}+\mu|a_i-q|)+\sum_{j\ne i}(I(a_j)+\mu|a_j-q|)$. If $f$ is concave with chord slopes from $q$ to $w_1$, $w_2$ in $[-\mu,\mu]$, then $f(a)+\mu|a-q|\ge f(q)$ on $[w_1,w_2]$ (concave on each side of $q$). This holds for $2\sqrt{\pi a}$ (L5) and $I$ ((L6), (L7)), so $2F\ge2\sqrt{\pi q}+3I(q)>2\Lstar$ (L8).
+
+Margins of (L1)--(L8): $1.0524$, $0.9623$, $1.2943$, $0.3103$, $0.0977$, $1.4148$, $2.8090$, $0.5007$. Since $\mu\Delta\ge0$, every other layout has $F>\Lstar$, contradicting Lemma~\ref{lem:penbasic}.
+\end{proof}
+
+\noindent\textbf{5.3. The H family at unequal areas.} By Lemma~\ref{lem:geod}, a minimizer of $F$ is $e^{i\alpha}M_b(H_s)$ with $u,v\ge0$.
+
+\begin{lemma}[proven]\label{lem:hcap}
+Let $R$ be an end region of a stationary H, bounded by two walls from one junction and an arc of $\partial\D$ of angle $\theta\le2\pi/3$. Then $|R|\le\hcap(\theta)$, the area of the lens bounded by that arc and the circular arc through its endpoints meeting $\partial\D$ at interior angle $120^\circ$:
+$\hcap(\theta)=\frac{\theta-\sin\theta}2+\rho^2\frac{\psi-\sin\psi}2$, $\psi=\frac{4\pi}3-\theta$, $\rho=\frac{\sin(\theta/2)}{\sin(\psi/2)}$, increasing in $\theta$.
+\end{lemma}
+\begin{proof}
+Let $q_\pm$ be the endpoints of the arc, $J$ the junction, $\gamma$ the geodesic joining $q_\pm$. The perpendicular from $J$ to $\gamma$ splits the triangle $Jq_+q_-$ into two right triangles with an ideal vertex and angle $60^\circ$ at $J$, so $\cosh d=1/\sin60^\circ$, $d$ the distance from $J$ to $\gamma$. Distance to $\gamma$ is convex along geodesics and $\to0$ at $q_\pm$, so $R$ lies in the cap of $\gamma$ plus the points beyond within $d$ of $\gamma$, bounded by a hypercycle meeting $\gamma$ at angle $\varphi$, $\cos\varphi=1/\cosh d$, i.e.\ $30^\circ$, hence meeting $\partial\D$ at interior angle $120^\circ$. The chord meets $\partial\D$ at $\theta/2$, so the hypercycle meets the chord at $2\pi/3-\theta/2$, giving $\psi,\rho$; the lenses are nested.
+\end{proof}
+
+\begin{proposition}\label{prop:H}
+Let $H=e^{i\alpha}M_b(H_s)$, $u,v\ge0$, with all four areas in $[w_1,w_2]$. Then $F(H)\ge\Lstar$, with equality only for $s=\sstar$, $b=0$.
+\end{proposition}
+\begin{proof}
+$M_b$ maps an arc $J$ of $\partial\D$ to one of angle $\int_JP_r(t-\phi)\,dt$, $P_r(x)=\frac{1-r^2}{1+r^2-2r\cos x}$, $b=re^{i\phi}$, $0\le\phi\le\pi/2$.
+
+\emph{Outer part, $s\ge0.4$ (proven from (H1)).} For $t\in[\pi-g,\pi+g]$, $\cos(t-\phi)\le\sin g$, so $|e^{it}-b|^2\ge1+r^2-2r\sin g\ge(1-r^2)\cos^2g$ (difference $(\sin g-r)^2+r^2\cos^2g$); the left end arc has angle at most $2g/\cos^2g$, $g\le\gamma(0.4)$. (H1): $\hcap(2\gamma(0.4)/\cos^2\gamma(0.4))<w_1$ (margin $0.0232$; argument $1.2399<2\pi/3$), so by Lemma~\ref{lem:hcap} that end region is below the window.
+
+\emph{Outer part, $|b|\ge0.65$ (proven from (H2), (H3)).} The left end arc has angle $G(\pi-\phi)$, $G(\psi)=\int_{\psi-g}^{\psi+g}P_r$. As $P_r$ is even, periodic and decreasing on $[0,\pi]$, $G'(\psi)=P_r(\psi+g)-P_r(\psi-g)\le0$ on $[0,\pi]$, so the angle is at most $\theta_B(r,g)=\int_{\pi/2-g}^{\pi/2+g}P_r$, increasing in $g\le\pi/3$ and, as $\partial_rP_r$ has the sign of $(1+r^2)\cos x-2r$, decreasing in $r$ when $\cos(\pi/6)<2r/(1+r^2)$ (H2, margin $0.0479$; true for $r\ge0.65$). So the angle is at most $\theta_B(0.65,\pi/3)=2[\arctan(k\tan\frac{5\pi}{12})-\arctan(k\tan\frac{\pi}{12})]=1.22570\ldots$, $k=1.65/0.35$, and (H3): $\hcap(\theta_B(0.65,\pi/3))<w_1$ (margin $0.0332$).
+
+\emph{Near $H_{\sstar}$ (computer-assisted (explicit)).} Let $N=[\sstar-0.01,\sstar+0.01]\times[0,0.01]^2\ni x=(s,u,v)$, $x^*=(\sstar,0,0)$, $\varpi=0.21452126$, weights $\tilde p_i=\varpi$ on the two end regions and $0$ on the middle ones, $G=L-\sum_i\tilde p_ia_i$. As $\sum(a_i-q)=0$ and $\tilde p_i\in[0,\varpi]$,
+$F-\Lstar=(G(x)-G(x^*))+\sum_i\tilde p_i(a_i-q)+\mu\Delta\ge(\mu-\varpi)\Delta-|G(x)-G(x^*)|$.
+Now $|G(x)-G(x^*)|\le\kappa|x-x^*|_\infty$, $\kappa=\sum_j\sup_N|\partial_jG|$, and $a(x)-a(x^*)=M(x-x^*)$ with $M$ in the interval hull over $N$ of the Jacobian of three areas (both ends, upper middle). If $R_0$ approximately inverts the midpoint matrix and $\|I-R_0M\|_\infty\le\delta<1$ for all such $M$, then $|x-x^*|_\infty\le\|R_0\|_\infty\max_i|a_i-q|/(1-\delta)\le\|R_0\|_\infty\Delta/(1-\delta)$. Enclosing derivatives on $8^3$ sub-boxes gives $\kappa\le0.4676$, $\|R_0\|_\infty\le1.1094$, $\delta\le0.1795$, so $F-\Lstar\ge1.3532\,\Delta$ on $N$, and $\Delta=0$ forces $x=x^*$.
+
+\emph{Inner part (computer-assisted (search)).} On the rest of $s\in[0,0.4]$, $u,v\in[0,0.65]$, a branch and bound (lengths and areas enclosed directly and in mean-value form) discards a box if an area enclosure leaves $[w_1,w_2]$, or $L+\mu\Delta>\Lstar$, or $(G-G(x^*))+(\mu-\varpi)\Delta>0$, or it lies in $N$ or in $|b|\ge0.65$. From $8^3$ boxes it resolves everything with 702 boxes (531 by the window, 66 by $F$, 8 by $G$, 96 outer, 1 in $N$), none unresolved (\texttt{hfam.log}).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pen}]
+For a minimizer $E$, Corollary~\ref{cor:conn}, Lemma~\ref{lem:window}, Proposition~\ref{prop:layout} and Lemma~\ref{lem:geod} give $E=e^{i\alpha}M_b(H_s)$ with areas in $[w_1,w_2]$; then Proposition~\ref{prop:H} and Lemma~\ref{lem:penbasic} give $\Lstar\ge F(E)\ge\Lstar$, so $E=H_{\sstar}$ up to symmetry.
+\end{proof}
+
+\section{What is cited, computed and formalized}
+\footnotesize
+
+\emph{Cited:} (\ref{C1})--(\ref{C3}); the rest is proved here. \emph{Computer-assisted (explicit):} $\sstar$, $\Lstar$, (S1)--(S6), (M), (W), (L1)--(L8), (H1)--(H3), the near-$H_{\sstar}$ estimate. \emph{Computer-assisted (search):} the inner H family. Certificates and logs (\texttt{constants.py}, \texttt{explicit.py}, \texttt{hfam.py}) are in \texttt{code/disk4/v2/} of \cite{Repo} (Python~3, \texttt{mpmath.iv} \cite{mpmath}), written from the formulas here. \emph{Lean~4} (\texttt{lean/DiskProof/}; no \texttt{sorry}, \texttt{native\_decide} or extra axioms): the derivative identities of Proposition~\ref{prop:cap}, the Poisson-kernel identities of Proposition~\ref{prop:H}, and, with $\Phi$, $I$ abstract concave functions and the inequalities as hypotheses, Steps~1--3 of Proposition~\ref{prop:stray}, Corollary~\ref{cor:conn}, the linearization for (L5)--(L8) and the arithmetic near $H_{\sstar}$. Not formalized: symmetrization, the isoperimetric inequality, (\ref{C1}), (\ref{C2}), the layout count, the numerics.
+
+\noindent\textbf{Authorship.} Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; every computer-assisted step ships with its code and logs so that it can be checked independently. This note is licensed under CC BY 4.0.
+
+\begingroup\footnotesize\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}
+\begin{thebibliography}{10}
+
+\bibitem{CR}
+A.~Ca\~nete and M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904. \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
+
+\bibitem{CoxFlikkema}
+S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45. \href{https://doi.org/10.37236/317}{doi:10.37236/317}.
+
+\bibitem{mpmath}
+The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic}, version 1.3.0, 2023, \url{https://mpmath.org}.
+
+\bibitem{Three}
+R.~Liu and Claude, \emph{The least-perimeter partition of the square into three equal areas}, \texttt{papers/square3.pdf} in \cite{Repo}.
+
+\bibitem{Four}
+R.~Liu and Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, \texttt{papers/square4.pdf} in \cite{Repo}.
+
+\bibitem{Repo}
+R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
+
+\bibitem{CanThesis}
+A.~Ca\~nete, \emph{Problemas isoperim\'etricos en superficies}, PhD thesis, Universidad de Granada, 2007, \S7.6.
+
+\bibitem{Finn}
+R.~Finn, \emph{Equilibrium Capillary Surfaces}, Springer, New York, 1986.
+
+\bibitem{Maggi}
+F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge University Press, 2012, Chapter~19.
+
+\bibitem{Morgan94}
+F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361.
+
+\bibitem{Osserman}
+R.~Osserman, \emph{The isoperimetric inequality}, Bull. AMS \textbf{84} (1978), 1182--1238.
+
+\bibitem{PaoliniTamagnini}
+E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1303--1331.
+
+\end{thebibliography}
+\endgroup
+
+\end{document}

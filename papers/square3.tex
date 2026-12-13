@@ -276,12 +276,12 @@ By the number of corners of $Q$ inside the arc:
 \toprule
 Corners in the arc & One region (area $1/3$) & Two regions (area $2/3$)\\
 \midrule
-0 & $1.4472$ (\ref{lem:C}, one side) & $2.0467$ (\ref{lem:C}, one side)\\
+0 & $1.4472$ (\ref{lem:C}, one side) & $2.0466$ (\ref{lem:C}, one side)\\
 1 & $1.0233$ (\ref{lem:C}, two sides) & $1.4472$ (\ref{lem:C}, two sides)\\
 2 & $1$ (\ref{lem:D}) & $1$ (\ref{lem:D})\\
 3 & $1.4472$ (\ref{lem:C}, complement) & $1.0233$ (\ref{lem:C}, complement)\\
-4 & $2.0467$ (\ref{lem:C}, complement) & $1.4472$ (\ref{lem:C}, complement)\\
-point or empty & $2.0467$ (\ref{lem:C}, finite trace) & $2.8944$ (\ref{lem:C}, finite trace)\\
+4 & $2.0466$ (\ref{lem:C}, complement) & $1.4472$ (\ref{lem:C}, complement)\\
+point or empty & $2.0466$ (\ref{lem:C}, finite trace) & $2.8944$ (\ref{lem:C}, finite trace)\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -289,7 +289,7 @@ The arc is closed, and corners at its ends count as corners of the arc. The numb
 \end{proof}
 
 \begin{lemma}[Islands]\label{lem:F}
-If the closure of some region misses $\partial Q$, then $L\ge2\sqrt{\pi/3}=2.0467$, which exceeds~$\Lstar$.
+If the closure of some region misses $\partial Q$, then $L\ge2\sqrt{\pi/3}=2.0466\ldots$, which exceeds~$\Lstar$.
 \end{lemma}
 
 \begin{proof}
@@ -407,7 +407,7 @@ Every split in class $\cA$ has $L\ge1.7236>\Lstar$ unless it is a Y whose three 
 \idea{In every remaining layout each region has a one-arc trace, so it pays at least $1$ by Lemma~\ref{lem:E}. If two ends of a Y lie on one side, the region between them touches only that side, and unfolding it across that side shows that it pays at least $1.447$.}
 
 \begin{proof}
-Islands give $L\ge2.0467$ by Lemma~\ref{lem:F}.
+Islands give $L\ge2.0466$ by Lemma~\ref{lem:F}.
 
 \emph{Two cross-walls.} Each cross-wall is an arc across $Q$ (possibly with coinciding ends) and cuts it in two. The second cross-wall lies in the closure of one of the two components of $Q$ minus the first, since the two are disjoint in $\intQ$; the other component is then a face adjacent to the first wall only. So, with three faces, the faces form a path $A$--$B$--$C$, and the walls of $A$ are exactly one cross-wall. (Cross-walls sharing one or both ends are included.) The trace of $A$ is one arc (a point if both ends coincide), so that cross-wall has length at least $1$ by Lemma~\ref{lem:E}. The same holds for $C$, so $L\ge2$.
 
