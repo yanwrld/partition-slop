@@ -39,10 +39,10 @@ import Sq3Proof
 #print axioms Sq3Proof.dido
 #print axioms Sq3Proof.dido_eq
 #print axioms Sq3Proof.reflect_half
-#print axioms Sq3Proof.reflect_corner_gen
+#print axioms Sq3Proof.reflect_corner
 #print axioms Sq3Proof.reflect_half_eq
-#print axioms Sq3Proof.main_geom_Lstar_gen
-#print axioms Sq3Proof.main_geom_alpha_gen
+#print axioms Sq3Proof.main_geom_Lstar
+#print axioms Sq3Proof.main_geom_alpha
 #print axioms Sq3Proof.theorem_7_2_hand
 #print axioms Sq3Proof.theorem_9_1_hand
 #print axioms Sq3Proof.theorem_1_1_geometric

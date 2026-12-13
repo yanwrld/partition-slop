@@ -101,7 +101,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`.
 `Sq3AxiomsCheck.lean` prints, for each of the 47 main theorems, exactly
-`[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`). The library has 17 files and about 5,000 lines;
+`[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`). The library has 17 files and about 5,500 lines;
 the other lemmas are helpers and are not listed. This covers the arithmetic layers and, by a computer-free
 argument (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`), Lemma 7.1 and Theorem 9.1; of the geometry, the
 isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc and the two-direction projection bound are in Lean (see below).
@@ -132,12 +132,11 @@ isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc 
 | IsoperimetricGeneral | `isoperimetric_general_eVariationOn` | the same for C¹ closed curves with nonvanishing speed, with ℓ the curve's variation (`eVariationOn`; also `isoperimetric_general`, `eVariationOn_eq_integral`) |
 | Dido | `isoperimetric_const_speed_eq` | **equality case** of the isoperimetric inequality: a constant-speed C¹ closed curve with 4πA = ℓ² is a circle traversed once (Lemma 4.1 with equality) |
 | Dido | `isoperimetric_pw` | the inequality for piecewise-C¹ closed curves with an explicit defect term (also `concat_defect`, `concat_isoperimetric` for a C¹ arc closed by a second one) |
-| Dido | `dido` | **Dido's inequality** (Lemma 4.2): ℓ ≥ φ(c, \|A\|) for C¹ constant-speed arcs, A the area enclosed with the chord |
 | DidoEq | `dido_eq` | **equality clause of Dido's inequality**: a C¹ constant-speed arc with positive chord and area attaining ℓ = φ is a circular arc |
-| Reflect, ReflectGen | `reflect_half`, `reflect_corner_gen` | Reflection (Lemma 4.3) for one C¹ constant-speed arc: ends on a line ⇒ 2π\|A\| ≤ ℓ²; arc from one axis to the other ⇒ π\|A\| ≤ ℓ² (no angle condition). One arc, not a union of regions |
+| Reflect | `reflect_half`, `reflect_corner` | Reflection (Lemma 4.3) for one C¹ constant-speed arc: ends on a line ⇒ 2π\|A\| ≤ ℓ²; arc from one axis to the other ⇒ π\|A\| ≤ ℓ² (no angle condition). One arc, not a union of regions |
 | DidoEq | `reflect_half_eq` | equality in the half-plane reflection bound |
-| DidoChain, DidoPW | `chain_isoperimetric_abs`, `dido_pw` | Isoperimetric inequality for closed chains of finitely many C¹ arcs (corners allowed), and Dido for an arc with one corner |
-| MainGeom, MainGeomGen | `main_geom_Lstar_gen`, `main_geom_alpha_gen` | **Section 7 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides (any angles at the sides), unfolding by reflection and Dido give length ≥ Φ(x,y,b) ≥ L₃, and the unequal-area version |
+| DidoChain, DidoPW | `chain_isoperimetric_abs`, `dido`, `dido_pw` | Isoperimetric inequality for closed chains of finitely many C¹ arcs (corners allowed); **Dido's inequality** (Lemma 4.2): ℓ ≥ φ(c, \|A\|) for a C¹ constant-speed arc, A the area enclosed with the chord, and its version for an arc with one corner |
+| MainGeom | `main_geom_Lstar`, `main_geom_alpha` | **Section 7 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides (any angles at the sides), unfolding by reflection and Dido give length ≥ Φ(x,y,b) ≥ L₃, and the unequal-area version |
 | Assembly | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
 
 Helpers (`Pressure.lean`: `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem`; `Bracket.lean`: `phi_ge_chord`, `sideF_ge_Fmin`, `sideF_eq_Fmin_iff`) and `Identity.lean` (F_min, the side bracket) are helpers and are not listed in the axiom check.
@@ -153,7 +152,7 @@ These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,59
 | `region_perimeter_bound`, `stray_area_small_regions` | Lemma 10.2 (Lemma H) per region, and 2L ≥ 3 + c·A_S |
 | `prop_conn_arith` | "each moved piece shares at least ½√(πb) of wall with one neighbor" (Lemma 10.2) and Theorem 9.1 for the merged split |
 | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | the combinatorial `Layout`/`LayoutA` fields (consequences of Lemmas 4.3–4.5, Euler count, unfolding), existence and regularity of a minimizer, and the Section 10 absorption data |
-| `main_geom_Lstar_gen`, `main_geom_alpha_gen` | the area link (eq:areas) and the wall/region incidence |
+| `main_geom_Lstar`, `main_geom_alpha` | the area link (eq:areas) and the wall/region incidence |
 | `lemmaH_opposite`, `lemmaH_adjacent` | the projection/area inputs of Lemma H (the case split and the full-line measure argument are hand-proved only) |
 
 ## Not formalized
