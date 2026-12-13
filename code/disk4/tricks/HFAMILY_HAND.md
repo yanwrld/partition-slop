@@ -132,3 +132,34 @@ With `theta = 0.4`, `sigma = 0.63`: bracket `= 0.35 > 0`, `2 mu theta - kappa0 =
 `hfloat.py` (float port), `land.py`/`nowin.py` (landscape, with and without window), `crude.py` (Lipschitz constants),
 `jac.py` (Jacobian, pressures), `moments.py` (first-moment formula check), `hand_checks.py` (curvature = pressure jump, `k(s)`, 1-D facts),
 `consts.py`/`consts2.py` (derivative ranges), `chain.py`/`chain2.py` (the pressure-path inequality). Logs: `hfamily_*.log`.
+
+## 8. Update (continuation session): status of (iii), (iv), (v)
+
+All numbers are floats (hfloat.py) unless stated; **no interval arithmetic was run in this session**, so numerical items are [numerical], not rigorous.
+
+### 8.1 New exact reduction, replaces the sigma/TV argument [proven by hand, checked numerically]
+Pressure differences are closed-form Poisson-arc cotangents: for a wall whose ideal endpoints bound the arc A on the side of region X,
+`p_X - p_Y = cot(Theta'(A)/2)`, `Theta'([a,c]) = int P_r(t-phi) dt = 2[atan(K tan((c-phi)/2)) - atan(K tan((a-phi)/2))]` (branch-unwrapped), `K=(1+r)/(1-r)`.
+Arcs at b=0 (`g=gamma(s)`, `g'=psi-atan(rho)`, `psi=-atan((1-s^2)/(sqrt3(1+s^2)))`, `rho=(1-s^2)/(sqrt3 s)`): R|T `[g',g]`, R|B `[-g,-g']`, L|T `[pi-g,pi-g']`, L|B `[pi+g',pi+g]`, T|B `[0,pi]`.
+`pdiff.py` reproduces the pressures obtained from the Jacobian to 1e-9 (`hfamily_pdiff.log`). With `P_e=p_R+p_L-p_T-p_B`, `P_1=p_R-p_L`, `P_2=p_T-p_B`,
+`dL/dtau = e' P_e + d1' P_1 + d2' P_2` exactly along any path, and `P_1=P_2=0` at b=0 (symmetry). Also `|P_2| = |cot(Theta'[0,pi]/2)| <= tan(2 artanh r)` [by hand: `|Theta'-pi| <= 4 artanh r`].
+So the spread sigma (and the 1.4 hand bound, and ray monotonicity/TV) is not needed: only `|P_e|,|P_1|,|P_2|` (P_1, P_2 are O(r)) and upper bounds of |partials|.
+Sufficient condition (theta in (0,1), `2 mu theta >= kappa0`): coefficient of u
+`mu(1-theta)c1 - 2 mu theta E_u - Pe E_u - P1 D1u - P2 D2u > 0`, same for v with `c2,E_v,D1v,D2v`.
+Numerics (`chain3.py`, `hfamily_chain3.log`; sup constants on grids; kappa0=2k(s_hi)): s in [0.04,0.21], box |b|-box 0.11: coefficients 1.40 / 1.66 (theta 0.18); box 0.15: 0.73 / 1.17; box 0.2 (s in [0.02,0.25]): negative with crude sup constants (needs sub-boxes or the fact that P_1 grows linearly along the ray). Sup values on box 0.11: Pe 0.80, P1 0.43, P2 0.23. [numerical]
+
+### 8.2 (iii) one-variable facts [closed by hand]
+* `k(s)=sqrt3 s/(1-s^2)`, increasing [proven by hand: the leg circle passes through s with tangent direction 60 degrees and is orthogonal to the unit circle, so `rho=(1-s^2)/(sqrt3 s)`]. Equals the old formula to 3e-16 (`closed_forms.py`, `hfamily_closed_forms.log`).
+* `g(s)=atan(rho)-atan((1-s^2)/(sqrt3(1+s^2)))`, `f(s)=g - s sin g + rho^2(psi - sin psi)`, `psi=2(pi/3-arg(e^{ig}-s))`; agrees with hfloat to 3e-15 [numerical check of the closed form].
+* `f' <= 0` [proven by hand]: R_s is the hyperbolic sector of angle 120 degrees at J=s opening along the real geodesic. For s'>s the boundary rays from s' cannot meet those from s (that would give a triangle with angles 60 and 120 degrees, impossible in H^2), so R_{s'} is contained in R_s and f is strictly decreasing. Hence dL/ds=2k f' <= 0: L(s)>=L* for s<=s*, and `L(s)-L* >= -2k(s)|e0(s)|`, i.e. kappa0 <= 2k(s_hi) = 0.76 at s_hi=0.21.
+
+### 8.3 (iv) moment constants [open as a hand proof; numerical values only]
+Worked-out plan, not implemented: moments `int_{R_i^0(s)} w^m conj(w)^n dA` are elementary in s by Green (legs: circle centre `s+rho e^{-i pi/6}`, radius rho; unit arcs; central segment). With
+`g=(1-r^2)^2 sum (m+1)(n+1) conj(b)^m b^n w^m conj(w)^n`, `d1=int_{R^0} g_odd`, `d2=(1/2) int_{T^0}[g(w,b)-g(w,conj b)]`, the constants are a polynomial of degree N in (u,v) with moment coefficients plus a tail `<= Area * sum_{k>N} k C(k+3,3) r^{k-1}` (about 0.15 at N=3, r=0.11; 0.01 at N=5). Since the margin in 8.1 is large (coefficient 1.4), N=3 suffices. Numerical values on s in [0.04,0.21], box 0.11 (not rigorous): c1=1.622, c2=1.464, E_u=0.355, E_v=0.306, D1u=2.2, D1v=0.07, D2u=0.083, D2v=2.073.
+Not done: arb moment tables, tail bookkeeping, s-subdivision.
+
+### 8.4 (v) localisation [open]
+No complete argument. Observations: (a) the window gives |d1|,|d2|,|e| <= 0.1454; with `d1>=c1 u`, `d2>=c2 v` a bootstrap gives u,v <= 0.1454/c, and then |e0(s)| <= 0.145 + E_u u + E_v v bounds s; this needs c1,c2>0 on the whole inner box (numerically c1>=0.22, c2>=0.34 for |b|<=0.65, unproven). (b) M_b is a hyperbolic isometry, so each region's shape is fixed and its Euclidean area is at most a lens-area function of its image arc angle Theta' (end regions: the paper's hcap; for T, B one would need the hypercycle width at b=0, a one-variable function of s); this should give a coarse localisation (|b| of order 0.3), not carried out. (c) The reduction works numerically up to box 0.15; the window preimage is s in [0.0525,0.1975], |b|<=0.106 only numerically.
+
+### 8.5 Verdict
+The 702-box search cannot yet be removed: (iii) closed by hand; (iv) reduced to explicit one-variable moment tables with ample margin but not implemented (numerical only); (v) open. No HFAMILY_SECTION.tex was drafted since not everything closes. New files: `pdiff.py`, `chain3.py`, `closed_forms.py`, logs `hfamily_pdiff.log`, `hfamily_chain3.log`, `hfamily_closed_forms.log`.

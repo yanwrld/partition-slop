@@ -1,0 +1,3 @@
+max|g-gamma| 3.3306690738754696e-16  max|f-aR| 3.1086244689504383e-15
+k closed vs 2s sin g/(1-2s cos g+s^2): 3.3306690738754696e-16
+f strictly decreasing on grid: True  max f'  -1.2295580506480353
