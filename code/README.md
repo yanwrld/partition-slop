@@ -41,17 +41,17 @@ Since revision 4 of `papers/square3.pdf` (Lemma 6.1 and Theorem 8.1 in the conde
 
 ## Square into 4 (`n4/`)
 
-The condensed paper (revision 4) uses the checks of Lemma 6.2 (two parts) and of Theorem 8.1 (`alpha_cases.py` for every layout
-except the main case, `verify_alpha.py` for the main case). The long version (git commit `6ca82d6~1`) had a shorter route (its
-Section 10) that handled the main case of Theorem 8.1 by calibration with no computer, leaving only `alpha_cases.py`; that route is
-not in the condensed paper, so `verify_alpha.py` is needed there.
+The condensed paper (revision 4) proves the main case by calibration (Lemma 6.2 and Corollary 6.3, from aishvar's note; Section 10
+of the long version, git commit `6ca82d6~1`) with no computer, for equal and unequal areas. The only computer check the proof needs is
+`alpha_cases.py` (Theorem 8.1, every layout except the main case). The Dido-route checks of the main case (Lemma 6.4, two parts, and
+`verify_alpha.py`) are independent alternatives, not needed.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
-| Lemma 6.2, part 1 (original route) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
-| Lemma 6.2, part 2 (original route) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
+| Lemma 6.4, part 1 (alternative, not needed) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
+| Lemma 6.4, part 2 (alternative, not needed) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
 | Theorem 8.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,549 boxes | 2 min |
-| Theorem 8.1, main case (needed in the condensed paper) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
+| Theorem 8.1, main case (alternative to Corollary 6.3, not needed) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
 | Symbolic identities | `python3 symcheck.py` | the four lines with a minus sign print `0` | seconds |
 
 Logs: `final_run.log`, `local4_run.log`, `alpha_cases.log`, `verify_alpha_run.log` (`alpha_run.log` is an

@@ -76,7 +76,7 @@ of $L=\tfrac12\sum_i\Per(R_i;\intQ)$ is
 and $\Lstar$ is transcendental.
 \end{theorem}
 
-The inequality is computer-assisted (Lemma~\ref{lem:nine}, Theorem~\ref{thm:alpha}). Transcendence (Proposition~\ref{prop:transc}) is not new: see OEIS A307235 \cite{OEIS}.
+The inequality is computer-assisted only through Theorem~\ref{thm:alpha}, cases (1)--(5): the main case is proved by hand (Lemma~\ref{lem:calib}, Corollary~\ref{cor:calib}), and the computer check of Lemma~\ref{lem:nine} is an independent alternative. Transcendence (Proposition~\ref{prop:transc}) is not new: see OEIS A307235 \cite{OEIS}.
 
 \begin{figure}[ht]
 \centering
@@ -118,7 +118,7 @@ second proof of the minimum value and does not prove uniqueness. It rests on an 
 classification of connected layouts, a corner estimate from Dido's problem by
 reflection, and an unequal-area theorem with explicit loss $L\ge\Lstar-0.79\sum|\delta_i|$ for disconnected
 regions. Each claim is \emph{proven} (by hand) or \emph{computer-assisted}
-(a rigorous ball-arithmetic check; code and logs in the repository \cite{Repo}). The calibration of \cite[\S1]{FourRegion} would replace the computer in the main case (Section~\ref{sec:mainred}); we do not use it. Internal review only.
+(a rigorous ball-arithmetic check; code and logs in the repository \cite{Repo}). The main case is proved by the calibration of \cite[\S1]{FourRegion} (Section~\ref{sec:mainred}), which needs no computer; our Dido-route proof of it, which does, is kept as an independent check. What remains computer-assisted is one small check over the area deviations of the other layouts. Internal review only.
 
 \section{Statement and the candidate}\label{sec:statement}
 
@@ -332,76 +332,147 @@ the case $J_1=J_2$.}
 \label{fig:H}
 \end{figure}
 
+\emph{Calibration route (aishvar \cite[\S1]{FourRegion}).} The reduction of Sections~\ref{sec:count}--\ref{sec:cases} leaves exactly one configuration, an H or X in which each region holds one corner. This is precisely what the calibration of \cite[\S1]{FourRegion} handles, for arbitrary areas, in half a page and without a computer. We give that argument in our setting; it is the proof of the main case, and the Dido route that we found first is kept afterwards as an independent computer-assisted check.
+
+\idea Give each region a constant vector of length $\frac12$ pointing to its corner. Across a wall the jump has length at most $1$, so the wall is at least as long as the flux of the jump through it, and the total flux is $\sqrt2$ whatever the walls are. What is left on the walls of the diagonal regions is an anisotropic perimeter, bounded by their areas through the Wulff inequality; equality holds because the candidate's diagonal regions are quarters of scaled copies of the Wulff shape (Figure~\ref{fig:calib}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=1.7]
+\def\R{1.7813267}
+\draw[thick] (0,0) rectangle (1,1);
+\draw[very thick] (0.5217385,1) arc[start angle=0,end angle=-15,radius=\R];
+\draw[very thick] (0,0.4782615) arc[start angle=-90,end angle=-75,radius=\R];
+\draw[very thick] (0.4782615,0) arc[start angle=180,end angle=165,radius=\R];
+\draw[very thick] (1,0.5217385) arc[start angle=90,end angle=105,radius=\R];
+\draw[very thick] (0.4610413,0.5389587) -- (0.5389587,0.4610413);
+\foreach \x/\y/\dx/\dy/\lab in {0.25/0.75/-1/1/v_1,0.75/0.25/1/-1/v_2,0.75/0.75/1/1/v_3,0.25/0.25/-1/-1/v_4}
+  {\draw[-{Stealth[length=2mm]},thick,red!70!black] (\x,\y) -- ++(0.12*\dx,0.12*\dy);
+   \node[red!70!black] at (\x-0.06*\dx,\y-0.06*\dy) {\small $\lab$};}
+\begin{scope}[xshift=2.1cm,yshift=0.5cm,scale=1.0]
+\def\c{0.70710678}
+\fill[blue!15] \Wpath;
+\draw[gray!70,dashed] (-0.2588190,0.2588190) arc[start angle=105,end angle=117,radius=1];
+\draw[gray!70,dashed] (-0.2588190,-0.2588190) arc[start angle=-105,end angle=-117,radius=1];
+\draw[gray!70,dashed] (0.2588190,0.2588190) arc[start angle=75,end angle=63,radius=1];
+\draw[gray!70,dashed] (0.2588190,-0.2588190) arc[start angle=-75,end angle=-63,radius=1];
+\draw[gray!70,dashed] (0.2588190,0.2588190) arc[start angle=15,end angle=27,radius=1];
+\draw[gray!70,dashed] (0.2588190,-0.2588190) arc[start angle=-15,end angle=-27,radius=1];
+\draw[gray!70,dashed] (-0.2588190,0.2588190) arc[start angle=165,end angle=153,radius=1];
+\draw[gray!70,dashed] (-0.2588190,-0.2588190) arc[start angle=195,end angle=207,radius=1];
+\foreach \px/\py in {\c/0,-\c/0,0/\c,0/-\c} \fill (\px,\py) circle[radius=0.018];
+\node[font=\scriptsize,below] at (\c,0) {$(c,0)$};
+\node[font=\scriptsize,right] at (0,\c) {$(0,c)$};
+\draw[gray] (-0.85,0) -- (0.85,0); \draw[gray] (0,-0.85) -- (0,0.85);
+\draw[very thick] (0.2588190,0.2588190) arc[start angle=15,end angle=-15,radius=1];
+\draw[very thick] (0.2588190,-0.2588190) arc[start angle=-75,end angle=-105,radius=1];
+\draw[very thick] (-0.2588190,-0.2588190) arc[start angle=-165,end angle=-195,radius=1];
+\draw[very thick] (-0.2588190,0.2588190) arc[start angle=105,end angle=75,radius=1];
+\node at (0.12,0.12) {\small $W$};
+\end{scope}
+\end{tikzpicture}
+\caption{Left: the constant vectors $v_i$, of length $\tfrac12$, each pointing to its region's corner.
+Right: the convex set $W$, the intersection of the four unit disks centered at $(\pm c,0)$ and
+$(0,\pm c)$ (dots), $c=1/\sqrt2$; each boundary arc of $W$ is drawn extended (dashed). It has area $k^2$.
+The shaded diagonal regions of Figure~\ref{fig:layout} are quarters of $W/k=RW$, placed at their corners.}
+\label{fig:calib}
+\end{figure}
+
+Let $c=1/\sqrt2$ and let $W$ be the intersection of the closed unit disks centered at $(\pm c,0)$ and
+$(0,\pm c)$. It is convex and symmetric under both coordinate reflections. Let $h_W(\nu)=\max_{w\in W}w\cdot\nu$
+be its support function, and for a set $E$ of finite perimeter and an open set $V$ let
+$\Per_W(E;V)=\int_{\partial^*E\cap V}h_W(\nu_E)\,d\mathcal H^1$ be its $W$-perimeter.
+
+\begin{lemma}[area of $W$]\label{lem:Warea}
+$|W|=\frac\pi3-\sqrt3+1=k^2$.
+\end{lemma}
+\begin{proof}
+In the quadrant $x,y\ge0$ the boundary of $W$ consists of the arc $x=\sqrt{1-y^2}-c$, $0\le y\le\sin\theta_0$, of
+the disk centered at $(-c,0)$, and its mirror image in the diagonal; they meet on the diagonal at
+$(\sin\theta_0,\sin\theta_0)$ because $\cos\theta_0=\sin\theta_0+c$. With $\sigma=\sin\theta_0$,
+\[
+\tfrac14|W|=2\int_0^{\sigma}\bigl(\sqrt{1-y^2}-c\bigr)\,dy-\sigma^2=\theta_0+\sigma\cos\theta_0-2c\sigma-\sigma^2=\theta_0-c\sigma ,
+\]
+and $4(\theta_0-c\sigma)=\frac\pi3-2\sqrt2\sin\frac\pi{12}=\frac\pi3-(\sqrt3-1)$.
+\end{proof}
+
+\begin{lemma}[calibration, after {\cite[\S1]{FourRegion}}]\label{lem:calib}
+Let a split in $\cA$, with any areas, be an H or X in which each region holds exactly one corner of $Q$,
+with $R_1$ at the top-left and $R_2$ at the bottom-right corner (Figure~\ref{fig:H}). Then
+\[
+L\ \ge\ \sqrt2+k\bigl(\sqrt{|R_1|}+\sqrt{|R_2|}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+\emph{Vectors.} Let $v_1=\frac c2(-1,1)$, $v_2=\frac c2(1,-1)$, $v_3=\frac c2(1,1)$, $v_4=\frac c2(-1,-1)$, so
+$v_i$ points from the center to the corner of $R_i$. Since $R_i$ holds one corner and its trace is a
+single arc, the trace lies in the two sides at that corner, and there $v_i\cdot\nu_Q=c/2$, where $\nu_Q$ is
+the outer normal of $Q$.
+
+\emph{Flux.} Each region is bounded by a closed rectifiable Jordan curve: in the main case there are no
+islands, each region is connected and holds one corner, and its boundary is its trace (an arc of
+$\partial Q$ through that corner) followed by its two or three walls, which are rectifiable simple arcs
+meeting one another only at their end points. For a constant vector $v$ and a
+closed rectifiable curve oriented counterclockwise, $\oint v\cdot\nu\,ds=\oint(v_1\,dy-v_2\,dx)=0$. Hence
+$\int_{\partial R_i\cap\operatorname{int}Q}v_i\cdot\nu_i\,ds=-\frac c2\,|{\rm trace}(R_i)|$, with $\nu_i$ the outer
+normal of $R_i$. For a wall $w$ between $R_i$ and $R_j$ let $\nu$ be its normal pointing from $R_i$ into
+$R_j$ and $z_w=v_j-v_i$; this does not depend on the order of $i,j$. Since $\nu=\nu_i=-\nu_j$ on $w$,
+\[
+\sum_w\int_w z_w\cdot\nu\,ds=-\sum_{i=1}^4\int_{\partial R_i\cap\operatorname{int}Q}v_i\cdot\nu_i\,ds
+=\frac c2\sum_{i=1}^4|{\rm trace}(R_i)|=\frac c2\cdot4=\sqrt2 .
+\]
+
+\emph{Pointwise bound.} $R_1$ and $R_2$ share no wall (in an H they are separated by $s$; in an X they are
+opposite). A wall between $R_3$ and $R_4$ has $|z_w|=|v_4-v_3|=1$, so $1\ge z_w\cdot\nu$. Every other wall
+borders exactly one of $R_1,R_2$ and one of $R_3,R_4$, so $z_w\in\{\pm c\,\mathbf e_1,\pm c\,\mathbf e_2\}$, where $\mathbf e_1,\mathbf e_2$ are the
+standard basis vectors. Since $W$ lies in
+the unit disk centered at $-z_w$, $W+z_w$ lies in the unit disk centered at $0$, and so
+$z_w\cdot\nu+h_W(\nu)\le1$ for every unit vector $\nu$. As $h_W$ is even, we may take $\nu$ to be the outer
+normal of whichever of $R_1,R_2$ the wall borders. Integrating over all walls,
+\[
+L\ \ge\ \sqrt2+\Per_W(R_1;\operatorname{int}Q)+\Per_W(R_2;\operatorname{int}Q).
+\]
+
+
+\emph{Wulff.} Reflect $R_1$ across the left and top sides of $Q$. The four copies form a set $D$ of area
+$4|R_1|$ whose reduced boundary lies in the four copies of the walls of $R_1$, with normals that are
+reflections of $\pm\nu_1$; since $W$ is symmetric under both reflections and $h_W$ is even,
+$\Per_W(D;\mathbb R^2)\le4\Per_W(R_1;\operatorname{int}Q)$. The Wulff inequality of Figalli, Maggi and
+Pratelli \cite[Thm.~2.3]{FMP} is stated for an open bounded convex set containing the origin; we apply
+it to $\operatorname{int}W$, which has the same support function $h_W$ and the same area as $W$. In the
+plane it reads $\Per_W(D;\mathbb R^2)\ge2\sqrt{|W|\,|D|}$, and with Lemma~\ref{lem:Warea} it gives
+$\Per_W(R_1;\operatorname{int}Q)\ge\tfrac14\cdot2\sqrt{k^2\cdot4|R_1|}=k\sqrt{|R_1|}$. The same holds for $R_2$.
+\end{proof}
+
+\begin{corollary}\label{cor:calib}
+In the main case, $L\ge\sqrt2+k=\Lstar$ when all areas are $\frac14$; and with areas $\frac14+\delta_i$,
+$\delta_i\ge-0.13835$, $L\ge \Lstar-0.674\,(|\delta_1|+|\delta_2|)\ge \Lstar-0.79\sum|\delta_i|$.
+\end{corollary}
+\begin{proof}
+The first claim is Lemma~\ref{lem:calib} with \eqref{eq:k}. For the second,
+$\frac12-\sqrt{\frac14+\delta}\le\frac{|\delta|}{\frac12+\sqrt{0.11165}}$ for $-0.13835\le\delta<0$ and is
+negative for $\delta>0$, and $k/(\frac12+\sqrt{0.11165})=0.6730\ldots<0.674$.
+\end{proof}
+
+Thus Lemma~\ref{lem:calib} proves the main case of Theorem~\ref{thm:A}, and with Corollary~\ref{cor:calib} the main case of Theorem~\ref{thm:alpha}, with no computer. With Proposition~\ref{prop:easy} (every other split in $\cA$ has $L\ge\Lstar+0.037$) it proves Theorem~\ref{thm:A}.
+
+\begingroup\footnotesize
+\paragraph{An independent check: the Dido route (computer-assisted).} The following was our original proof of the main case. It is not needed given Lemma~\ref{lem:calib}; we keep it as a second, independent verification of the same inequality.
+
 By symmetry $R_1$ holds the top-left corner and $R_2$ the bottom-right. Write $J_1=(d_1,1-d_2)$ and
 $J_2=(1-d_3,d_4)$ with $d\in[0,1]^4$. Since $s\ge|J_1J_2|$,
 \begin{equation}\label{eq:Lsplit}
 L\ge \Per(R_1)+\Per(R_2)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}.
 \end{equation}
-For $\alpha$ the area of a region put $G(\alpha)=\min\{\sqrt{\pi\alpha},1\}$; for $p,q\in[0,1]$ and $r>0$ put
-$S=2(\alpha-pq)$ and
-\[
-\begin{gathered}m_r(x)=r\arcsin\frac xr+x\sqrt{1-\frac{x^2}{r^2}},\quad
-B_r(p,q)=\frac{|S|}{2r}+\frac{m_r(p)+m_r(q)}2,\\
-\beta_r(p,q)=\max\bigl\{G(\alpha),\;p+q,\;B_r(p,q)\bigr\}.\end{gathered}
-\]
-Call $r$ \emph{admissible} for $(p,q)$ if $r\ge\max(p,q)$ and $\pi r^2/2\ge|S|$, and let $\beta(p,q)$ be
-the supremum of $\beta_r(p,q)$ over admissible $r$ (all depend on $\alpha$).
+Here $\Per(R_1)\ge\beta^{(\alpha)}(d_1,d_2)$ and $\Per(R_2)\ge\beta^{(\alpha)}(d_3,d_4)$, where $\beta^{(\alpha)}(p,q)$ is the corner-region bound of the long version (\texttt{6ca82d6\string~1}, Lemma~6.1): the maximum of $\min\{\sqrt{\pi\alpha},1\}$, $p+q$ and $\sup_r\bigl[\frac{|S|}{2r}+\frac{m_r(p)+m_r(q)}2\bigr]$, with $S=2(\alpha-pq)$ and $m_r(x)=r\arcsin\frac xr+x\sqrt{1-x^2/r^2}$, obtained by reflecting the region across its two sides and applying Dido's problem (Lemmas~\ref{lem:dido}, \ref{lem:dual}) to the four caps. Write $\beta=\beta^{(1/4)}$.
 
-\begin{lemma}[corner region]\label{lem:corner}
-Let $\Omega$ be a region of area $\alpha$ bounded by the left and top sides of $Q$ and two walls from an
-interior point $J$ at distances $p$ (from the left side) and $q$ (from the top side). Then
-$\Per(\Omega)\ge\beta_r(p,q)$ for every admissible $r$, hence $\Per(\Omega)\ge\beta(p,q)$.
-\end{lemma}
-\begin{proof}
-The trace is a single arc with one corner inside, so Lemma~\ref{lem:onearc} ($n=1$) gives $\Per(\Omega)\ge\sqrt{\pi\alpha}\ge G(\alpha)$. The bound $p+q$ holds because the two walls join $J$ to the two
-sides. For $B_r$, reflect $\Omega$ across both sides: the four copies form a Jordan domain of area $4\alpha$
-whose boundary has length $4\Per(\Omega)$ and passes through the corners of a $2p\times2q$ rectangle. By the
-shoelace formula $4\alpha=4pq+2s_A+2s_B$, where $s_A,s_B$ are the signed areas of the caps over the chords of
-length $2p$ and $2q$, so $s_A+s_B=S$. Choose $t_A,t_B\ge0$ with $t_A+t_B=|S|$, $t_A\le|s_A|$, $t_B\le|s_B|$
-(possible since either both have the sign of $S$, or one has $|\cdot|\ge|S|$). Lemmas~\ref{lem:dido}
-and~\ref{lem:dual} give $2\Per(\Omega)\ge\varphi(2p,t_A)+\varphi(2q,t_B)\ge|S|/r+M_r(2p)+M_r(2q)$, and
-$M_r(2x)=m_r(x)$.
-\end{proof}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2.4]
-\def\wall{(0,0.62) .. controls (0.2,0.6) and (0.38,0.52) .. (0.5,0.42)
-  .. controls (0.58,0.3) and (0.6,0.15) .. (0.62,0)}
-\fill[blue!6] (0,0) -- \wall -- cycle;
-\foreach \sx/\sy in {-1/1,-1/-1,1/-1}
-  {\begin{scope}[xscale=\sx,yscale=\sy]\draw[thick,gray] \wall;\end{scope}}
-\draw[very thick] \wall;
-\draw[dashed] (-0.5,-0.42) rectangle (0.5,0.42);
-\draw[thick] (-0.9,0) -- (0.9,0) node[above] {\small side};
-\draw[thick] (0,-0.8) -- (0,0.8) node[above] {\small side};
-\fill (0.5,0.42) circle[radius=0.02] node[above right=-1pt] {\small $J$};
-\fill (0,0) circle[radius=0.02];
-\node[below left] at (0,0) {\small $O$};
-\node at (0.27,0.2) {$\Omega$};
-\node at (-0.25,0.5) {\scriptsize $s_A$}; \node at (0.25,-0.5) {\scriptsize $s_A$};
-\draw[thin] (-0.56,0.2) -- (-0.78,0.32) node[left=-2pt] {\scriptsize $s_B$};
-\draw[thin] (0.56,-0.2) -- (0.78,-0.32) node[right=-2pt] {\scriptsize $s_B$};
-\draw[gray,<->] (-0.5,-0.92) -- node[below=-1pt] {\small $2p$} (0.5,-0.92);
-\draw[gray,<->] (1.18,-0.42) -- node[right=-1pt] {\small $2q$} (1.18,0.42);
-\end{tikzpicture}
-\caption{A region $\Omega$ at a corner $O$ of $Q$ (shaded; drawn after a rotation, with its sides along
-the axes) and its three mirror images across the two sides at $O$. Their union is a set with four times
-the area of $\Omega$ and four times its wall length. Its boundary passes through the corners of a
-$2p\times2q$ rectangle (dashed), where $J$ is at distance $p$ and $q$ from the two sides;
-Lemma~\ref{lem:corner} applies Dido's problem to the four caps over the sides of that rectangle, two of
-signed area $s_A$ and two of signed area $s_B$.}
-\label{fig:reflect}
-\end{figure}
-
-\begin{lemma}[four-variable inequality; computer-assisted]\label{lem:nine}
+\begin{lemma}[four-variable inequality; computer-assisted, alternative to Lemma~\ref{lem:calib}]\label{lem:nine}
 For every $d\in[0,1]^4$, with $\alpha=1/4$,
 \[
 \Phi(d)=\beta(d_1,d_2)+\beta(d_3,d_4)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}\ \ge\ \Lstar .
 \]
 \end{lemma}
 
-\begingroup\small
 \emph{The check} (no slack: $\Phi(d^\star)=\Lstar$ at $d^\star=(u,u,u,u)$ with $r=R$, with vanishing gradient). All certified quantities are Arb balls \cite{Arb} (python-flint \cite{FLINT}, 80-bit precision); floating point only \emph{chooses} an
 admissible $r$, whose admissibility is certified. Outside $\mathcal N=[u-0.02,u+0.02]^4$ the cube is
 split adaptively into $393{,}175$ boxes on each of which a certified lower bound for $\Phi$ exceeds $\Lstar$ (smallest margin
@@ -410,10 +481,9 @@ $\lambda=-8.408520572008673$; the program certifies admissibility and positive d
 $B_{1/\kappa}$ on $35{,}544$ sub-squares, so the lower bound for $\Phi$ is convex on $\mathcal N$ with zero gradient and
 value $\Lstar$ at $d^\star$. Code and
 logs: \texttt{code/n4/} of \cite{Repo}, \texttt{verify.py} (outside $\mathcal N$) and \texttt{local4.py} (inside).
-\endgroup
 
-Lemma~\ref{lem:nine} with Proposition~\ref{prop:easy} proves Theorem~\ref{thm:A}: an H or X with one corner in each
-region has $L\ge\Phi(d)\ge\Lstar$ by \eqref{eq:Lsplit} and Lemma~\ref{lem:corner}; every other split in $\cA$ has $L\ge\Lstar+0.037$.
+Lemma~\ref{lem:nine} gives the main case again: an H or X with one corner in each region has $L\ge\Phi(d)\ge\Lstar$ by \eqref{eq:Lsplit} and the bound $\beta$. (This route does not depend on \cite{FourRegion}, but it is not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:main}.)
+\endgroup
 
 \section{Existence, and no walls at the corners}\label{sec:reg}
 \begingroup\small
@@ -466,7 +536,7 @@ A region may fall apart into several pieces. A small stray piece of area $b$ nee
 $\sqrt{\pi b}$, much more than $b$; moving it to a neighbor saves that wall and changes the areas a little,
 and an unequal-area version of Theorem~\ref{thm:A} shows that the saving wins.
 
-\begin{theorem}[unequal areas; computer-assisted]\label{thm:alpha}
+\begin{theorem}[unequal areas; computer-assisted for cases (1)--(5)]\label{thm:alpha}
 Every split in $\cA$ with areas $\frac14+\delta_i$, $|\delta_i|\le0.13835$ and $\sum|\delta_i|\le0.2767$, has
 $L\ge \Lstar-0.79\sum|\delta_i|$.
 \end{theorem}
@@ -480,9 +550,9 @@ $L\ge\frac{2\sqrt{\pi m}}{3}+\min\bigl\{\tfrac12\sum_iF(y_i),\ \min_{i<j}(F(y_i)
 \item \emph{Three cross-walls:} $L\ge F(x_a)+F(x_b)+F(x_c)$ (star, leaves $a,b,c$); $L\ge F(x_a)+F(x_d)+F(x_a+x_b)$ (path $a$--$b$--$c$--$d$).
 \item \emph{Y and a cross-wall} cutting off $d$: $L\ge F(x_d)+\frac12\bigl(F(x_a)+F(x_b)+F(x_c+x_d)\bigr)$.
 \item \emph{H or X, pattern not $(1,1,1,1)$:} with $P_i=b_{n_i}(x_i)$, an H has $L\ge\max\{P_1+P_2,\frac12\sum_iP_i\}$, an X has $L\ge\max\{P_1+P_2,P_3+P_4\}$.
-\item \emph{Main case.} By \eqref{eq:Lsplit} and Lemma~\ref{lem:corner} with $\alpha=x_1,x_2$: $L+0.79(|\delta_1|+|\delta_2|)\ge\tilde\beta(d_1,d_2)+\tilde\beta(d_3,d_4)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}$, with $\tilde\beta(p,q)=\min_{|\delta|\le0.13835}[\beta^{(1/4+\delta)}(p,q)+0.79|\delta|]$, $\beta^{(\alpha)}$ being $\beta$ for area $\alpha$.
+\item \emph{Main case:} $L\ge\Lstar-0.79\sum|\delta_i|$ by Corollary~\ref{cor:calib}, with no computer.
 \end{enumerate}
-\emph{The check.} Each bound is certified in ball arithmetic to be $\ge\Lstar-0.79\sum|\delta_i|$ over $\sum\delta_i=0$, $|\delta_i|\le0.1384$, $\sum|\delta_i|\le0.2768$ (slightly more than needed). Cases (1)--(5): $23{,}549$ boxes in $\delta$, smallest margin $9.3\cdot10^{-6}$ (\texttt{alpha\_cases.py}). Case (6): outside $[u-0.01,u+0.01]^4$, $713{,}621$ boxes, smallest margin $1.36\cdot10^{-9}$ (\texttt{verify\_alpha.py}); inside, with $r=1/\kappa$ as above, the program certifies $0.393\le\kappa\le0.730<0.79$ and admissibility for all areas in range, and as changing the area by $\delta$ changes $B_{1/\kappa}$ by at most $\kappa|\delta|$, the penalized bound dominates the area-$\frac14$ bound, to which the convexity argument applies.
+\emph{The check} (cases (1)--(5)). Each bound is certified in ball arithmetic to be $\ge\Lstar-0.79\sum|\delta_i|$ over $\sum\delta_i=0$, $|\delta_i|\le0.1384$, $\sum|\delta_i|\le0.2768$ (slightly more than needed): $23{,}549$ boxes in $\delta$, smallest margin $9.3\cdot10^{-6}$ (\texttt{alpha\_cases.py}). \emph{Alternative for case (6)} (not needed): the Dido-route bound with $\tilde\beta(p,q)=\min_{|\delta|\le0.13835}[\beta^{(1/4+\delta)}(p,q)+0.79|\delta|]$ is certified with $713{,}621$ boxes outside $[u-0.01,u+0.01]^4$ (smallest margin $1.36\cdot10^{-9}$) and by $r=1/\kappa$ inside (\texttt{verify\_alpha.py}).
 \end{proof}
 
 A \emph{cell} is a connected component of a region; the \emph{main cell} of a region is a cell of largest area and
@@ -510,7 +580,7 @@ $L\ge \Lstar-0.79\sum|\delta_i|+\sum_k\frac{\sqrt{\pi b_k}}3\ge \Lstar+\sum_k\bi
 since $b_k\le A_S<\pi/(36\cdot0.79^2)=0.13983$. If all regions are connected, Theorem~\ref{thm:A} applies. Either way $L\ge \Lstar$, which with Section~\ref{sec:reg} and the candidate proves Theorem~\ref{thm:main}.
 
 \endgroup
-\paragraph{What is cited, computed and checked.} \emph{Cited:} the isoperimetric inequality \cite{Hurwitz,Osserman}, the Jordan curve theorem, Euler's formula, Lindemann's theorem; \cite[Ch.~12, 15, 29, Props.~17.1, 17.8]{Maggi}, \cite[Thm.~5.2]{CLM}, \cite[\S7]{HHM}. \emph{Computer-assisted} (Arb \cite{Arb}): Lemma~\ref{lem:nine} and the two items of Theorem~\ref{thm:alpha}; scripts and logs in \texttt{code/n4/} of \cite{Repo}; the arguments of Sections~\ref{sec:reg} and~\ref{sec:conn} are ours. \emph{Checked in Lean~4} with Mathlib \cite{Mathlib} (\texttt{lean/}, see \texttt{lean/README.md}): the closed form, the numerical comparisons of Section~\ref{sec:cases} (the margin $0.037$ of Proposition~\ref{prop:easy} by hand, not in Lean), the algebra of Stages~A--C with the geometric inputs as explicit hypotheses, transcendence of $\Lstar$ and Lemma~\ref{lem:dual} (not the isoperimetric lemmas, Lemma~\ref{lem:cell}, regularity or the ball-arithmetic checks, so Lean does not by itself prove the theorems). Section and lemma numbers in \texttt{lean/README.md} refer to this version. A longer version of this paper with more discussion is in the repository history (git commit \texttt{6ca82d6\string~1} of \cite{Repo}); its numbering differs. Uniqueness is not claimed; \cite{FourRegion} proves it.
+\paragraph{What is cited, computed and checked.} \emph{Cited:} the isoperimetric inequality \cite{Hurwitz,Osserman}, the Jordan curve theorem, Euler's formula, Lindemann's theorem; \cite[Ch.~12, 15, 29, Props.~17.1, 17.8]{Maggi}, \cite[Thm.~5.2]{CLM}, \cite[\S7]{HHM}. \emph{Computer-assisted} (Arb \cite{Arb}): only cases (1)--(5) of Theorem~\ref{thm:alpha} (\texttt{alpha\_cases.py}); the main case is by hand (Lemma~\ref{lem:calib}, Corollary~\ref{cor:calib}, from \cite{FourRegion}, using the Wulff inequality \cite[Thm.~2.3]{FMP}), and Lemma~\ref{lem:nine} with case (6) (\texttt{verify.py}, \texttt{local4.py}, \texttt{verify\_alpha.py}) is an independent alternative check; scripts and logs in \texttt{code/n4/} of \cite{Repo}; the arguments of Sections~\ref{sec:reg} and~\ref{sec:conn} are ours. \emph{Checked in Lean~4} with Mathlib \cite{Mathlib} (\texttt{lean/}, see \texttt{lean/README.md}): the closed form, the numerical comparisons of Section~\ref{sec:cases} (the margin $0.037$ of Proposition~\ref{prop:easy} by hand, not in Lean), the algebra of Stages~A--C with the geometric inputs as explicit hypotheses, transcendence of $\Lstar$ and Lemma~\ref{lem:dual} the arithmetic of Corollary~\ref{cor:calib} and the identities behind Lemma~\ref{lem:Warea} (not the isoperimetric lemmas, the Wulff inequality, Lemma~\ref{lem:cell}, regularity or the ball-arithmetic checks, so Lean does not by itself prove the theorems). Section and lemma numbers in \texttt{lean/README.md} refer to this version. A longer version of this paper with more discussion is in the repository history (git commit \texttt{6ca82d6\string~1} of \cite{Repo}); its numbering differs. Uniqueness is not claimed; \cite{FourRegion} proves it.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors

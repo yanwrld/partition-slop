@@ -4,22 +4,21 @@ Numbering is that of the condensed `papers/square4.pdf` (revision 4, condensed).
 Commands, expected outputs and timings are tabulated in `../README.md`; this file says what each script
 certifies.
 
-- `verify.py`: Lemma 6.2, part 1. Rigorous branch and bound of Phi >= L* on [0,1]^4 outside
+- `verify.py`: Lemma 6.4, part 1 (the Dido-route check of the main case, an independent alternative to the calibration Lemma 6.2; not needed). Rigorous branch and bound of Phi >= L* on [0,1]^4 outside
   N = [u-0.02, u+0.02]^4.
   Run: `python3 -c "import verify; verify.run(0.02)"`. Log: `final_run.log` (RESULT True, 393,175 boxes,
   smallest margin 1.39e-8).
-- `local3.py`, `local4.py` (and `local2.py`, used only by a cross-check in `local3.py`): Lemma 6.2, part 2.
+- `local3.py`, `local4.py` (and `local2.py`, used only by a cross-check in `local3.py`): Lemma 6.4, part 2 (alternative, not needed).
   The Hessian of beta_loc is positive definite on [u-0.02, u+0.02]^2.
   Run: `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"`. Log: `local4_run.log`
   (True, 35,544 sub-squares, det >= 0.0035).
 - `alpha_cases.py`: Theorem 8.1, cases (1)-(5) (every layout except the main case). Branch and bound over
-  delta in [-0.1384, 0.1384]^3 with delta_4 = -sum, sum |delta_i| <= 0.2768. In the long version (git commit `6ca82d6~1`) this was the one
-  check the final proof needed, with its Section 10 handling the main case by calibration; the condensed paper does not use that route,
-  so `verify_alpha.py` is needed as well.
+  delta in [-0.1384, 0.1384]^3 with delta_4 = -sum, sum |delta_i| <= 0.2768. This is the one
+  check the proof needs: the main case is handled by calibration (Lemma 6.2, Corollary 6.3; Section 10 of the long version, git commit `6ca82d6~1`).
   Run: `python3 alpha_cases.py`. Log: `alpha_cases.log` (RESULT True, 23,549 boxes, margin 9.3e-6).
 - `verify_alpha.py`: Theorem 8.1, case (6), the main case, by the original route: area penalty
   0.79*|delta| outside [u-0.01, u+0.01]^4; it also checks kappa <= 0.79 and admissibility on
-  [u-0.01, u+0.01]^2. The long version's Section 10 (calibration) made this unnecessary; the condensed paper uses this check.
+  [u-0.01, u+0.01]^2. Corollary 6.3 (calibration) makes this unnecessary; it is kept as an independent alternative.
   Run: `python3 verify_alpha.py 0.01`. Log: `verify_alpha_run.log` (RESULT True, 713,621 boxes,
   margin 1.357e-9, 1759 s; an independent referee rerun with the exact-endpoint code). `alpha_run.log` is an
   earlier run with the same counts and margin (2059 s), started about when `verify.py` was last changed, so

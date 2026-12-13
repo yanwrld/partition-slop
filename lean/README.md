@@ -28,7 +28,7 @@ Result of `lake build`: success, no `sorry`, no `axiom` declarations, no `native
 | NoteChecks | `note_cos_eq`, `note_area`, `note_fit` | that note's construction identities: cos θ = a + c, θ − ca = k²/4, k² − 4a² = π/3 − 1 > 0 |
 | NoteChecks | `note_target`, `note_small_piece`, `note_separating`, `note_opposite`, `note_six` | every numerical cutoff in that note's table (page 7) |
 | NoteChecks | `note_bracket`, `note_opposite_all`, `note_ratio` | that note's one-variable inequalities on [0.49, 1] (Sections 3 and the step to (6)) |
-| Hybrid | `hybrid_equal`, `hybrid_loss` | the arithmetic of the shorter route through the main case (Section 10 of the long version, not in the condensed paper): the calibration bound equals P0 at equal areas, and a corner region of area 1/4 + δ, δ ≥ −0.13835, loses at most 0.674·|δ| (Corollary 10.3 of the long version) |
+| Hybrid | `hybrid_equal`, `hybrid_loss` | the arithmetic of the calibration route through the main case (Lemma 6.2 and Corollary 6.3 of the condensed paper; Section 10 of the long version): the calibration bound equals P0 at equal areas, and a corner region of area 1/4 + δ, δ ≥ −0.13835, loses at most 0.674·|δ| |
 
 ## Theorems whose geometric inputs are explicit hypotheses
 
@@ -46,7 +46,7 @@ Result of `lake build`: success, no `sorry`, no `axiom` declarations, no `native
 - The Jordan curve theorem and Euler's formula for plane graphs (Section 4). Mathlib has neither.
 - Existence and regularity (Section 7: Maggi; Cicalese–Leonardi–Maggi) and the flat-torus
   isoperimetric profile (Howards–Hutchings–Morgan) behind Lemma 8.2.
-- The ball-arithmetic checks (Lemma 6.2 and both items of Theorem 8.1; the long version's Appendix A.2 is not in the condensed paper), about 1.1 million boxes
+- The ball-arithmetic checks: Theorem 8.1, cases (1)-(5) (23,549 boxes, `alpha_cases.py`), is the only one the proof needs; the alternative Dido-route checks (Lemma 6.4: 393,175 boxes plus 35,544 Hessian sub-squares; case (6): 713,621 boxes) are not needed. None is formalized: they use arcsin and square roots, and `native_decide` would add trust in the compiler, so it is not used.
   plus 35,544 Hessian sub-squares, with arcsin and square roots. `native_decide` would add trust in the compiler, so it is not used.
 
 So these files do not prove Theorems 2.1 or 1.1 by themselves.
