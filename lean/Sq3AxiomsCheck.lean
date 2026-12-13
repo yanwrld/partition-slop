@@ -150,3 +150,13 @@ import Sq3Proof
 #print axioms Sq3Proof.lemmaG_eq_iff
 #print axioms Sq3Proof.volume_image_Icc_le_eVariationOn
 #print axioms Sq3Proof.crossing
+#print axioms Sq3Proof.full_lines_bound
+#print axioms Sq3Proof.two_direction_bound
+#print axioms Sq3Proof.lemmaH_opposite
+#print axioms Sq3Proof.lemmaH_adjacent
+#print axioms Sq3Proof.eArc_lipschitz2
+#print axioms Sq3Proof.alpha_Y_one_side_K1
+#print axioms Sq3Proof.alpha_Y_all_one_side_K1
+#print axioms Sq3Proof.step3_K1
+#print axioms Sq3Proof.step3_K1_pi16
+#print axioms Sq3Proof.pi16_gt
