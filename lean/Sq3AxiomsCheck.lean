@@ -48,3 +48,15 @@ import Sq3Proof
 #print axioms Sq3Proof.theorem_1_1_geometric
 #print axioms Sq3Proof.dido_pw
 #print axioms Sq3Proof.chain_isoperimetric_abs
+#print axioms Sq3Proof.reflect_half_chain
+#print axioms Sq3Proof.reflect_corner_chain
+#print axioms Sq3Proof.HalfTrace.bound
+#print axioms Sq3Proof.CornerTrace.bound
+#print axioms Sq3Proof.ClosedTrace.bound
+#print axioms Sq3Proof.CoverOne.bound
+#print axioms Sq3Proof.CoverTwo.bound
+#print axioms Sq3Proof.OneArcTrace.bound
+#print axioms Sq3Proof.StrayCell.bound
+#print axioms Sq3Proof.WallConfig.layout
+#print axioms Sq3Proof.WallConfig.layoutA
+#print axioms Sq3Proof.theorem_1_1_walls

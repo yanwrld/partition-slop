@@ -99,8 +99,8 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to the condensed `papers/square3.pdf` (revision 5, condensed); items of the longer version (git commit `6ca82d6~1`) are marked as such. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`.
-`Sq3AxiomsCheck.lean` prints, for each of the 47 main theorems, exactly
-`[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`). The library has 17 files and about 5,500 lines;
+`Sq3AxiomsCheck.lean` prints, for each of the 59 main theorems, exactly
+`[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`). The library has 21 files and about 6,100 lines;
 the other lemmas are helpers and are not listed. This covers the arithmetic layers and, by a computer-free
 argument (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`), Lemma 6.1 and Theorem 8.1; of the geometry, the
 isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc and the two-direction projection bound are in Lean (see below).
@@ -123,7 +123,8 @@ isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc 
 | Stray | `region_perimeter_bound`, `stray_area_small_regions` | Section 9, Proposition 9.2, Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1), so (2L₃ − 3)/c < 0.0919 and the stray area is below 0.0919 |
 | Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
 | Stray | `prop_conn_arith` | Step 3 and the contradiction proving Proposition 9.2 (arithmetic; ½√(πb) > 2.8b for 0 < b ≤ 0.0919 is `sqrt_gain_pos`) |
-| LemmaHArith | `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 9.1 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
+| LemmaHArith | `theorem_1_1_walls` | `hY`; existence/regularity of a minimizer in 𝒜' (Section 7: BV compactness, Lemma 7.1, Prop. 7.2, cited Thm 7.3 of Cicalese–Leonardi–Maggi, Prop. 7.4); `hconnA`; `hwalls`: every tidy split has a `WallConfig` (the output of Prop. 4.1 (Jordan curve theorem, Euler) and Prop. 5.1: island / two cross-walls / Y with two or three ends on one side, given by chains of C¹ constant-speed arcs with the incidence of the boundary chains, the enclosed areas (eq. (2), Jordan domains) and the topological dichotomy of Lemma 3.4, or the main case given by three C¹ walls and eq. (2)); `hdisc`: the Section 9 absorption data (Step 1 `3 + cA_S ≤ 2L`, Step 2 area bookkeeping, a `WallConfig` of the merged split, and for each moved cell `StrayCell`: Lemma 9.1's boundary input for the cell plus the pigeonhole `P(C) ≤ 2ℓ`). Replaces `hlayout` and the numerical fields of `Layout`/`LayoutA` and the bare `½√(πb) ≤ ℓ` of `theorem_1_1_geometric` |
+| `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 9.1 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
 | LemmaHArith | `alpha_Y_one_side_K1`, `alpha_Y_all_one_side_K1`, `step3_K1` | the easy cases of Theorem 8.1 and Proposition 9.2, Step 3 with penalty K = 1 (a side result of the notes) |
 | GeomProj | `crossing` | **Lemma 4.4 (Crossing) of the long version (git commit `6ca82d6~1`; not in the condensed paper)**, for curves of bounded variation: if 1-Lipschitz projections of finitely many curves cover [0,1], their lengths sum to at least 1 |
 | GeomProj | `length_ge_two_projections`, `two_direction_length_ge_one` | the geometric core of Lemma 9.1 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 (also `crossing_measure`, `two_direction_crossing`) |
@@ -136,6 +137,10 @@ isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc 
 | DidoEq | `reflect_half_eq` | equality in the half-plane reflection bound |
 | DidoChain, DidoPW | `chain_isoperimetric_abs`, `dido`, `dido_pw` | Isoperimetric inequality for closed chains of finitely many C¹ arcs (corners allowed); **Dido's inequality** (Lemma 3.2): ℓ ≥ φ(c, \|A\|) for a C¹ constant-speed arc, A the area enclosed with the chord, and its version for an arc with one corner |
 | MainGeom | `main_geom_Lstar`, `main_geom_alpha` | **Section 6 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides (any angles at the sides), unfolding by reflection and Dido give length ≥ Φ(x,y,b) ≥ L₃, and the unequal-area version |
+| ReflectChain | `reflect_half_chain`, `reflect_corner_chain` | Reflection (Lemma 3.3) for a *chain* of C¹ constant-speed arcs (corners allowed, e.g. two walls of a Y meeting at the junction): ends on a line ⇒ 2π\|A\| ≤ ℓ²; line to adjacent line ⇒ π\|A\| ≤ ℓ² |
+| TopWalls | `HalfTrace.bound`, `CornerTrace.bound`, `ClosedTrace.bound`, `CoverOne.bound`, `CoverTwo.bound`, `OneArcTrace.bound`, `StrayCell.bound` | the numerical consequences of Lemmas 3.1, 3.3, 3.4 and 9.1 derived from curves: √(2πm) ≤ P, √(πm) ≤ P, 2√(πm) ≤ P (isoperimetric, finitely many closed chains), 1 ≤ P (projection cover, via `crossing` / `two_direction_length_ge_one`), e(α) ≤ P, and ½√(πb) ≤ ℓ for an absorbed stray cell |
+| TopWalls | `WallConfig.layout`, `WallConfig.layoutA` | a configuration of C¹ walls (island / two cross-walls / Y with ends on a side / main case with the area equations eq. (2)) yields the `Layout` (equal areas) and `LayoutA` (unequal areas) of `Assembly.lean`, using `main_geom_alpha` for the main case |
+| TopWalls | `theorem_1_1_walls` | **Theorem 1.1 with curve-level inputs** (see the table below and the header of `TopWalls.lean`) |
 | Assembly | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 6.2, 8.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 9 absorption data; the Lean names keep the old numbers `theorem_7_2_hand`, `theorem_9_1_hand`) |
 
 Helpers (`Pressure.lean`: `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem`; `Bracket.lean`: `phi_ge_chord`, `sideF_ge_Fmin`, `sideF_eq_Fmin_iff`) and `Identity.lean` (F_min, the side bracket) are helpers and are not listed in the axiom check.

@@ -17,3 +17,5 @@ import Sq3Proof.DidoEq
 import Sq3Proof.MainGeom
 import Sq3Proof.DidoChain
 import Sq3Proof.DidoPW
+import Sq3Proof.ReflectChain
+import Sq3Proof.TopWalls
