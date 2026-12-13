@@ -188,3 +188,9 @@ import Sq3Proof
 #print axioms Sq3Proof.reflect_half
 #print axioms Sq3Proof.reflect_half_chord
 #print axioms Sq3Proof.reflect_corner
+#print axioms Sq3Proof.concat_defect
+#print axioms Sq3Proof.const_dist
+#print axioms Sq3Proof.circle_of_rel
+#print axioms Sq3Proof.dido_eq
+#print axioms Sq3Proof.reflect_half_eq_signed
+#print axioms Sq3Proof.reflect_half_eq

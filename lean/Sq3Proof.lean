@@ -17,3 +17,4 @@ import Sq3Proof.Isoperimetric
 import Sq3Proof.IsoperimetricGeneral
 import Sq3Proof.Dido
 import Sq3Proof.Reflect
+import Sq3Proof.DidoEq
