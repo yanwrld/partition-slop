@@ -159,7 +159,7 @@ These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,59
 
 ## Not formalized
 
-- The isoperimetric and Dido inequalities for curves, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the torus profile behind Lemma H.
+- The isoperimetric and Dido inequalities for general rectifiable curves (only C¹ curves are done, in `Isoperimetric`, `IsoperimetricGeneral` and `Dido`), the equality clause of Lemma 4.2, the reflection Lemma 4.3, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the full Lemma H (only its arithmetic and projection core are in Lean).
 - The remark F(0.98, 1.5) < F_min(0.98) after Proposition 12.1 (true numerically, margin ≈ 0.018).
 
 So these files check everything in the proof of Theorem 1.1 except the geometry, which enters `theorem_1_1_geometric` as hypotheses.
