@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 147 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 149 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -143,6 +143,8 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 | LemmaGEq | `lemmaG_eq`, `lemmaG_eq_iff` | equality case: Φ(x,y,b) = L₃ iff (x,y,b) = (1/2, y*, 0) |
 | LemmaG | `alpha_main` | **main case of Theorem 9.1** for all δ and any penalty K ≥ 1 |
 | Assembly, Final | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
+
+| GeomPilot | `volume_image_Icc_le_eVariationOn`, `crossing` | **Lemma 4.4 (Crossing)**, for curves of bounded variation: if 1-Lipschitz projections of finitely many curves cover [0,1], their lengths sum to at least 1 |
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
 

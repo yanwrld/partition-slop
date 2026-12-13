@@ -10,3 +10,4 @@ import Sq3Proof.LemmaG
 import Sq3Proof.Assembly
 import Sq3Proof.Final
 import Sq3Proof.LemmaGEq
+import Sq3Proof.GeomPilot

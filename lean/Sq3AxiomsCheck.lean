@@ -148,3 +148,5 @@ import Sq3Proof
 #print axioms Sq3Proof.theorem_1_1_geometric
 #print axioms Sq3Proof.lemmaG_eq
 #print axioms Sq3Proof.lemmaG_eq_iff
+#print axioms Sq3Proof.volume_image_Icc_le_eVariationOn
+#print axioms Sq3Proof.crossing

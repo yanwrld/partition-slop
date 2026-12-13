@@ -30,7 +30,7 @@ theorem volume_image_Icc_le_eVariationOn {f : ℝ → ℝ} {a b : ℝ} (hab : a 
     _ = ENNReal.ofReal (f y - f x) := Real.volume_Icc
     _ ≤ edist (f y) (f x) := by
         rw [edist_dist, Real.dist_eq]
-        exact ENNReal.ofReal_le_ofReal (le_trans (le_abs_self _) (by rw [abs_sub_comm]; exact le_rfl))
+        exact ENNReal.ofReal_le_ofReal (le_abs_self _)
     _ ≤ eVariationOn f (Icc a b) := eVariationOn.edist_le f hy hx
 
 /-- **Crossing (Lemma 4.4), concrete model.**  If finitely many curves, continuous on `[0,1]`,
@@ -46,13 +46,13 @@ theorem crossing {E : Type*} [PseudoEMetricSpace E] {ι : Type*} (s : Finset ι)
     have hcont : ContinuousOn (π ∘ γ i) (Icc 0 1) := hπ.continuous.comp_continuousOn (hγ i hi)
     rw [← image_comp]
     refine (volume_image_Icc_le_eVariationOn zero_le_one hcont).trans ?_
-    simpa using (hπ.comp_eVariationOn_le (t := univ) (f := π) |>.trans (le_refl _) |> fun _ => by
-      have := LipschitzOnWith.comp_eVariationOn_le (f := π) (C := 1) (t := univ)
-        (hπ.lipschitzOnWith) (g := γ i) (s := Icc 0 1) (by intro x _; trivial)
-      simpa using this)
+    have := LipschitzOnWith.comp_eVariationOn_le (f := π) (C := 1) (t := univ)
+      hπ.lipschitzOnWith (g := γ i) (s := Icc 0 1) (mapsTo_univ _ _)
+    simpa using this
   calc (1 : ℝ≥0∞) = volume (Icc (0:ℝ) 1) := by simp
     _ ≤ volume (⋃ i ∈ s, π '' (γ i '' Icc 0 1)) := measure_mono hcover
     _ ≤ ∑ i ∈ s, volume (π '' (γ i '' Icc 0 1)) := measure_biUnion_finset_le _ _
     _ ≤ _ := Finset.sum_le_sum h1
 
 end Sq3Proof
+
