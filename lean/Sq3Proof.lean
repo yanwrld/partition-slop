@@ -15,3 +15,4 @@ import Sq3Proof.LemmaHArith
 import Sq3Proof.GeomProj
 import Sq3Proof.Isoperimetric
 import Sq3Proof.IsoperimetricGeneral
+import Sq3Proof.Dido

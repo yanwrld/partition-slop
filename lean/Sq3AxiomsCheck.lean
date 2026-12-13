@@ -175,3 +175,12 @@ import Sq3Proof
 #print axioms Sq3Proof.isoperimetric_general_abs
 #print axioms Sq3Proof.eVariationOn_eq_integral
 #print axioms Sq3Proof.isoperimetric_general_eVariationOn
+#print axioms Sq3Proof.isoperimetric_energy_eq
+#print axioms Sq3Proof.isoperimetric_const_speed_eq
+#print axioms Sq3Proof.isoperimetric_abs_Icc
+#print axioms Sq3Proof.isoperimetric_pw
+#print axioms Sq3Proof.isoperimetric_pw_le
+#print axioms Sq3Proof.concat_isoperimetric
+#print axioms Sq3Proof.chord_le_length
+#print axioms Sq3Proof.dido_pos
+#print axioms Sq3Proof.dido

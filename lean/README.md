@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 174 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 183 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -153,6 +153,7 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 
 | Isoperimetric | `wirtinger`, `isoperimetric_energy`, `isoperimetric_const_speed`, `isoperimetric_const_speed_abs` | Wirtinger's inequality, and **the isoperimetric inequality** 4π\|A\| ≤ ℓ² for C¹ closed curves of constant speed (Hurwitz's Fourier proof); Lemma 4.1 for C¹ curves, without the equality case |
 | IsoperimetricGeneral | `isoperimetric_general`, `isoperimetric_general_abs`, `eVariationOn_eq_integral`, `isoperimetric_general_eVariationOn` | The isoperimetric inequality 4π\|A\| ≤ ℓ² for C¹ closed curves with nonvanishing speed (reparametrised by arc length), and length = `eVariationOn` for C¹ curves, so ℓ is the curve's variation; Lemma 4.1 for C¹ regular curves, without the equality case |
+| Dido | `isoperimetric_energy_eq`, `isoperimetric_const_speed_eq`, `isoperimetric_pw`, `concat_isoperimetric`, `chord_le_length`, `dido` | **Equality case** of the isoperimetric inequality (a constant-speed C¹ closed curve with 4πA = ℓ² is a circle traversed once: Lemma 4.1 with equality), the inequality for piecewise-C¹ curves with an explicit defect term, and **Dido's inequality** (Lemma 4.2) ℓ ≥ φ(c, \|A\|) for C¹ constant-speed arcs, A the area enclosed with the chord; equality clause of Lemma 4.2 not formalized |
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
 
