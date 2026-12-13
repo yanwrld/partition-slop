@@ -39,26 +39,27 @@ Result of `lake build`: success, no `sorry`, no `axiom` declarations, no `native
 | `stray_area_small` | 2L ≥ Σ(√π/2 + h(s_i)) (from Lemma 8.2) and L ≤ P0 |
 | `merging_contradiction` | the merged split satisfies Theorem 8.1; each merge saves √(πb_k)/3 (Lemma 8.2) |
 
+### Explicit inequalities (files `Taylor`, `Iv`, `Profile`, `Eval`, `Sites`, `HFam`, `Const`, `Explicit`)
+
+No `native_decide`: rational interval arithmetic (`Iv`) with enclosure lemmas, Taylor bounds for sin/cos with remainder (`Taylor`), and rational comparisons by kernel evaluation (`decide +kernel`, no extra axioms). The profile is specified by its parametrization (`CapSpec`: `Φ(τ a) = V a`, `Φ 0 = 0`, `Φ π = 2πλ`); `Profile` proves τ and V strictly monotone on (0,β) and (β,π) and the bracketing principle `phi_bracket`.
+
+| Item | Theorem | Margin proved (paper's Python margin) |
+|---|---|---|
+| s*, L* | `const_exists`: s* in [s1,s2], s2-s1=1e-20 (0.12201015667671759164..), a_end(s*)=π/4, L* in [3.945702967267185713, 3.945702967267185715] | |
+| (S1) | `S1` | 0.2958 |
+| (S2) | `S2` | 2.1807 |
+| (S3)-(S6) | `S3`..`S6` (B = 2L*+2πλ-4Φ(q)) | 0.5822, 0.8002, 0.0975, 2.7510 |
+| (M) | `M` | 0.1419 (in I(t0)/(4t0)) |
+| (L1)-(L4) | `L1`..`L4` | 1.0524, 0.9623, 1.2943, 0.3103 |
+| (L5)-(L8) | `L5a`,`L5b`,`L6`,`L7`,`L8` | chord form; L5a margin about 0.014 absolute |
+
+All hypotheses are `CapP Φ` / `CapI I` (the parametrization of Φ_0.45 and of I) and `LstarOK L*`.
+
 ## Not formalized
 
-- The isoperimetric inequality for rectifiable curves and Lemmas 3.1, 3.2 and 3.4–3.6 built on it, and the
-  geometric part of Lemma 6.1. Mathlib has no isoperimetric inequality.
-- The Jordan curve theorem and Euler's formula for plane graphs (Section 4). Mathlib has neither.
-- Existence and regularity (Section 7: Maggi; Cicalese–Leonardi–Maggi) and the flat-torus
-  isoperimetric profile (Howards–Hutchings–Morgan) behind Lemma 8.2.
-- The ball-arithmetic checks: Theorem 8.1, cases (1)-(5) (23,549 boxes, `alpha_cases.py`), is the only one the proof needs; the alternative Dido-route checks (Lemma 6.4: 393,175 boxes plus 35,544 Hessian sub-squares; case (6): 713,621 boxes) are not needed. None is formalized: they use arcsin and square roots, and `native_decide` would add trust in the compiler, so it is not used.
-
-So these files do not prove Theorems 2.1 or 1.1 by themselves.
-
-## The research note by aishvar
-
-"The least perimeter of four equal-area regions in a square", Revision 3, December 2026,
-github.com/aishvar/square-partition (commit 07d84f2), gives a separate, shorter proof of the same
-minimum by a calibration with constant vector fields and the Wulff inequality. Its value equals ours
-exactly (`P0_eq_note`). `NoteChecks.lean` checks its constants and numerical cutoffs. Its geometric and
-measure-theoretic steps (divergence theorem on triangulations, the Wulff and isoperimetric
-inequalities, the Jordan curve theorem, polygonal density of Braides–Conti–Garroni, and the
-Figalli–Maggi–Pratelli equality case) are not formalized here.
+- Circular symmetrization, the isoperimetric inequality for cycles, existence and regularity (C1, C2), the topological layout count, concavity of Φ (only its parametrization and monotonicity pieces).
+- Numerics still checked only in Python interval arithmetic (`code/disk4/v2`): (W) (112 vertex sums, needs the vertex-enumeration argument and more Φ values), (H1)-(H3) (hcap, arctan values), the near-H local lemma estimates and the branch and bound over the H family.
+- The corollary feeding `S1`-`S6`, `M`, `L*` into `region_stray`/`merge` is not stated separately; the theorems match the hypotheses of `region_stray` (`P = π`, `q = π/4`, `t₀ = 13/200`, `μ = 11/5`, `ν = -7/5`, `B = Bconst`).
 
 ---
 

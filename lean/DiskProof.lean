@@ -1,2 +1,10 @@
 import DiskProof.Trig
 import DiskProof.Concave
+import DiskProof.Taylor
+import DiskProof.Iv
+import DiskProof.Profile
+import DiskProof.Eval
+import DiskProof.Sites
+import DiskProof.HFam
+import DiskProof.Const
+import DiskProof.Explicit
