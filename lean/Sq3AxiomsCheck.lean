@@ -166,3 +166,8 @@ import Sq3Proof
 #print axioms Sq3Proof.two_direction_crossing
 #print axioms Sq3Proof.sigma_sum_le
 #print axioms Sq3Proof.two_direction_length_ge_one
+#print axioms Sq3Proof.wirtinger
+#print axioms Sq3Proof.isoperimetric_energy
+#print axioms Sq3Proof.isoperimetric_const_speed
+#print axioms Sq3Proof.isoperimetric_length
+#print axioms Sq3Proof.isoperimetric_const_speed_abs

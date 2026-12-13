@@ -163,3 +163,8 @@
 'Sq3Proof.two_direction_crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.sigma_sum_le' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.two_direction_length_ge_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.wirtinger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_const_speed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_length' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.isoperimetric_const_speed_abs' depends on axioms: [propext, Classical.choice, Quot.sound]
