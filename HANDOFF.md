@@ -17,12 +17,12 @@ Written by Claude for the next session or agent picking up this project. Read `R
 
 ## Status by problem
 
-### Square into 3 equal areas: done, independently refereed
-- Result: the Y split is optimal, $L_3 = \tfrac23 + \tfrac\pi6 + \tfrac{\sqrt3}4 \approx 1.6232781$ (computer-assisted).
-- Paper: `papers/square3.tex` (22 pages, with overview, idea paragraphs, figures, and computer checks in an appendix). The regularity argument, including reflection at corners, is written out in Section 8.
-- Review: two referees found no error that changes a result; all fixes are in, and the final version passed a second independent pass. Reports are in `reviews/`.
-- Simpler-proof work: an exact identity explains why the Y wins and is the most promising route to a hand proof, but the far-from-Y region still needs computer checks.
-- **New (2026-12-13): pressure duality** (`code/n3/tricks/PRESSURE_DUAL.md`). Splitting Φ with two pressures p₁ = 2(1−x), p₂ = 1/(2(1−x)) instead of (1,1) gives an explicit lower bound that is concave in y, so Lemma 7.1 reduces to two one-variable inequalities in x (**numerical**; the reduction is **sketched**). The same bound gives the main case of Theorem 9.1 with K ≥ 1 and no search. If the two inequalities are proved, n = 3 needs no computer checks. Next: prove them (derivative signs), then Lean. Calibration by constant vectors fails here because the top region is not convex.
+### Square into 3 equal areas: proven, conditional on cited geometric results; new argument checked in Lean, not yet independently refereed
+- Result: the Y split is optimal, $L_3 = \tfrac23 + \tfrac\pi6 + \tfrac{\sqrt3}4 \approx 1.6232781$ (proven, computer-free since revision 4 of 2026-12-13).
+- Paper: `papers/square3.tex` (24 pages, revision 4: overview, idea paragraphs, figures, short appendix remark on the earlier ball-arithmetic checks). Lemma 7.1 and Theorem 9.1 are proved by pressure duality (new Lemmas 4.7-4.8); Lemma 10.2 (one cell) is now proved by reflection and projection, no HHM citation. The regularity argument, including reflection at corners, is written out in Section 8.
+- Review: revisions 1-3 (computer-assisted) passed two independent referee passes (reports in `reviews/`). Revision 4 replaces the proofs of Lemma 7.1, Theorem 9.1 (main case) and Lemma 10.2 (one cell) by new hand arguments. Lemma 7.1 and Theorem 9.1 are checked in Lean (`lean/Sq3Proof/LemmaG.lean`: `lemmaG_hand`, `alpha_main`) and had one adversarial AI referee pass; Lemma 10.2 (elementary projection proof, `code/n3/tricks/CONNECTEDNESS_NOTES.md`) is not in Lean (the Lean Stray file still assumes the HHM profile as a hypothesis). All **not yet independently refereed by a human**. Cited geometric results (isoperimetric inequality, Maggi, CLM regularity) remain cited.
+- The exact identity (Prop. 12.1) is the p1 = p2 = 1 case of the pressure splitting; Section 12.2 explains why unequal pressures remove its deficit Theta(x). The old ball-arithmetic checks (`code/n3/cert_far.py`, `cert_local.py`, `conn/cert_alpha.py`) are kept only as numerical confirmation.
+- **Pressure duality** (2026-12-13, `code/n3/tricks/PRESSURE_DUAL.md`): now written into the paper as a hand proof (**proven**, Lean-checked, see above). Calibration by constant vectors still fails (the top region is not convex).
 
 ### Square into 4 equal areas: done, independently refereed
 - Result: $L^* = \sqrt2 + \sqrt{1 + \pi/3 - \sqrt3} \approx 1.9755929$ (computer-assisted), and $L^*$ is transcendental (via Lindemann, proven).

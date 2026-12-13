@@ -6,7 +6,7 @@ cross-checks or explorations.
 
 | Folder | Problem | Paper | Status |
 |---|---|---|---|
-| `n3/` | square into 3 equal areas | `papers/square3.pdf` | computer-assisted proof |
+| `n3/` | square into 3 equal areas | `papers/square3.pdf` | proven without computer (pressure duality, Lean-checked, not yet independently refereed); checks below are optional numerical confirmation |
 | `n4/` | square into 4 equal areas | `papers/square4.pdf` | computer-assisted proof (second proof) |
 | `n5to10/` | square into 5 to 10 equal areas | none (see `n5to10/README.md`) | numerical |
 | `disk4/` | disk into 4 equal areas | `papers/disk4.pdf` | computer-assisted proof (not yet independently refereed) |
@@ -27,6 +27,8 @@ that log.
 
 ## Square into 3 (`n3/`)
 
+Since revision 4 of `papers/square3.pdf`, Lemma 7.1 and Theorem 9.1 are proved by hand (pressure duality); the three checks below are **not required**. They are kept as an independent numerical confirmation (ball arithmetic) of the same inequalities.
+
 | Check | Command | Expected | Time |
 |---|---|---|---|
 | Lemma 7.1 away from the Y | `python3 cert_far.py 0.02 far_run.log` | `'fail': 0` | 2 s |
@@ -34,7 +36,7 @@ that log.
 | Constants of the connectedness section | `cd conn && python3 constants.py` | all `True` | seconds |
 | Unequal areas, main case (Theorem 9.1) | `cd conn && python3 cert_alpha.py 1.4 0.092 alpha_run.log` | `'fail': 0` | 50 s |
 
-`dido.py` holds the certified Dido bounds used by all three. Not part of the proof: `sanity_far.py`,
+`dido.py` holds the certified Dido bounds used by all three; `conn/constants.py` is a numerical print-out of the constants of the connectedness section. Not part of the proof: `sanity_far.py`,
 `relax.py`, `hess_num.py`, `conn/explore_alpha.py`, `tricks/`.
 
 ## Square into 4 (`n4/`)

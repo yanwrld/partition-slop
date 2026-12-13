@@ -29,9 +29,9 @@
 \title[Three equal areas in a square]{The least-perimeter partition of the square\\ into three equal areas}
 \author{Ryan Liu}
 \author{Claude}
-\date{December 12, 2026 (revision 3)}
+\date{December 13, 2026 (revision 4)}
 \subjclass[2020]{49Q10 (primary); 52A40, 65G30}
-\keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, interval arithmetic}
+\keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, pressure duality}
 
 \begin{document}
 
@@ -40,7 +40,7 @@ We prove that among all partitions of the unit square into three sets of finite 
 \[
 \Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814415718486\ldots,
 \]
-and that it is attained only by a ``Y'' configuration (a vertical segment from the bottom side to a triple junction, and two unit-radius circular arcs to the left and right sides) and its images under the rotations of the square. This configuration was previously known as the best candidate; to our knowledge this is the first complete proof that it is optimal. Outside two inequalities in three and five real variables, which are checked by computer in rigorous ball arithmetic, the argument uses only the isoperimetric inequality, reflections, Euler's formula, and standard existence and regularity theory for minimal clusters. Connectedness of the regions of a minimizer is proved, not assumed. We also give an exact identity that explains why the Y wins and why a pure pressure (Lagrange-multiplier) argument cannot work.
+and that it is attained only by a ``Y'' configuration (a vertical segment from the bottom side to a triple junction, and two unit-radius circular arcs to the left and right sides) and its images under the rotations of the square. This configuration was previously known as the best candidate; to our knowledge this is the first complete proof that it is optimal. The argument uses only the isoperimetric inequality, reflections, Euler's formula, and standard existence and regularity theory for minimal clusters, together with a short pressure-duality estimate in three real variables that is proved by hand and needs no computer. Connectedness of the regions of a minimizer is proved, not assumed. The pressure-duality estimate and its arithmetic are also checked in the Lean proof assistant; the paper has not yet been refereed independently. We also explain why the Y wins: an exact identity shows that a single common pressure for the two bottom regions cannot work, and that two different pressures do.
 \end{abstract}
 
 \maketitle
@@ -61,7 +61,7 @@ L(E)\ \ge\ \Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814415718486\ldo
 with equality if and only if $E$ is, up to null sets, the Y configuration of Figure~\ref{fig:Y} or its image under a rotation of $Q$ by $90^\circ$, $180^\circ$ or $270^\circ$.
 \end{theorem}
 
-The proof is computer-assisted: Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} are verified in rigorous ball arithmetic (Appendix~\ref{app:computer}); everything else is proved by hand or cited.
+The proof needs no computer. The key estimates, Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha}, are proved by hand by splitting the lower bound with two different pressures (Section~\ref{sec:main}); their arithmetic is also checked in Lean (Section~\ref{sec:status}). Everything else is proved by hand or cited.
 
 \begin{figure}[ht]
 \centering
@@ -92,7 +92,7 @@ Partitions of the square into $N$ regions of equal area with least perimeter wer
 The case of four regions was recently treated in an AI-assisted research note by aishvar \cite{FourRegion}, by a calibration with constant vector fields. That calibration does not transfer directly to three regions (Section~\ref{sec:other}). Our argument is different, a reflection and Dido-inequality argument, but we borrow from \cite{FourRegion} the plan for proving connectedness and the idea of reflecting at the corners for regularity; we write the reflection and corner steps out in full (Sections~\ref{sec:refl} and following).
 
 \subsection*{Status of each claim}
-We use these four labels throughout the three companion papers (the disk note adds a fifth, \emph{sketched}, for an argument whose outline is given but not every estimate). \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted} means a proof in which finitely many inequalities are checked in rigorous ball arithmetic (Arb \cite{Arb} through python-flint, part of FLINT \cite{FLINT}); the code and logs are public \cite{Repo}. \emph{Numerical only} means floating-point evidence, not a proof. \emph{Open} means not proved. In this paper Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} are computer-assisted, everything else is proven. Section~\ref{sec:other} is not needed for the proof; Proposition~\ref{prop:identity} there is proven, and the rest of that section is numerical only. Section~\ref{sec:status} lists what is cited.
+We use these four labels throughout the three companion papers (the disk note adds a fifth, \emph{sketched}, for an argument whose outline is given but not every estimate). \emph{Proven} means a complete argument given here or cited. \emph{Computer-assisted} means a proof in which finitely many inequalities are checked in rigorous ball arithmetic (Arb \cite{Arb} through python-flint, part of FLINT \cite{FLINT}). \emph{Numerical only} means floating-point evidence, not a proof. \emph{Open} means not proved. In this paper everything is proven, conditional on the cited geometric results listed in Section~\ref{sec:status}; nothing is computer-assisted. Earlier revisions proved Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} by ball arithmetic; those checks are kept as numerical confirmation (Appendix~\ref{app:computer}). The new hand proof is checked in Lean, but has not yet been independently refereed by a human. Section~\ref{sec:other} is not needed for the proof; Proposition~\ref{prop:identity} there is proven, and the rest of that section is numerical only.
 
 \section{Overview of the proof}\label{sec:overview}
 
@@ -102,15 +102,15 @@ The proof has two halves.
 \begin{enumerate}
 \item \emph{Counting} (Section~\ref{sec:count}). Euler's formula leaves only two shapes: two walls that each cross the square, or a single triple junction with three walls running to $\partial Q$.
 \item \emph{Easy cases} (Section~\ref{sec:ruleout}). Reflecting a region across a side of the square and applying the isoperimetric inequality shows that two cross-walls cost at least $2$, and that a Y with two ends on the same side costs at least $1.72$. Both exceed $\Lstar\approx1.623$.
-\item \emph{Main case} (Section~\ref{sec:main}). A Y whose ends lie on three different sides, say left, bottom and right. Reflect each wall across its own side. Each wall together with its mirror image is a curve with a known chord and a known enclosed area, so Dido's inequality bounds its length from below. The three areas are tied together by the two area constraints, and the result is a lower bound $L\ge\Phi(x,y,b)$ by an explicit function of three numbers: the junction $(x,y)$ and one area $b$. The inequality $\Phi\ge\Lstar$, with equality only at the Y, is checked in rigorous ball arithmetic: by branch and bound away from the Y and by a certified Hessian bound near it (Lemma~\ref{lem:G}).
+\item \emph{Main case} (Section~\ref{sec:main}). A Y whose ends lie on three different sides, say left, bottom and right. Reflect each wall across its own side. Each wall together with its mirror image is a curve with a known chord and a known enclosed area, so Dido's inequality bounds its length from below. The three areas are tied together by the two area constraints, and the result is a lower bound $L\ge\Phi(x,y,b)$ by an explicit function of three numbers: the junction $(x,y)$ and one area $b$. The inequality $\Phi\ge\Lstar$, with equality only at the Y, is proved by hand (Lemma~\ref{lem:G}). Subtract from each wall a pressure times its signed area. The area constraints make the sum of these terms linear in $y$ and the three pressures can be chosen freely, so each wall is then bounded below on its own, without regard to $b$. The right choice of the two bottom pressures, different from each other when the junction is off center, gives the bound.
 \end{enumerate}
 
 \emph{Second half: every split.} 
 \begin{enumerate}\setcounter{enumi}{3}
 \item \emph{Existence and regularity} (Section~\ref{sec:existence}). A minimizer exists by compactness. To apply the regularity theory of minimal clusters we need almost-minimality, which needs a way to correct areas by small local deformations inside the square (Lemma~\ref{lem:V}). Regularity then shows that a minimizer has finitely many smooth walls meeting at $120^\circ$, away from the corners.
-\item \emph{Connectedness} (Sections~\ref{sec:unequal} and~\ref{sec:conn}). If a split with $L\le\Lstar$ had a stray piece, the stray pieces would be small (an isoperimetric count), and absorbing each piece into a neighbor saves wall length of order $\sqrt{\text{area}}$, while the resulting slightly unequal areas cost at most linearly in the area (a five-variable computer check). For small pieces the square root wins.
+\item \emph{Connectedness} (Sections~\ref{sec:unequal} and~\ref{sec:conn}). If a split with $L\le\Lstar$ had a stray piece, the stray pieces would be small (an isoperimetric count), and absorbing each piece into a neighbor saves wall length of order $\sqrt{\text{area}}$, while the resulting slightly unequal areas cost at most linearly in the area (the same pressure estimate, Theorem~\ref{thm:alpha}). For small pieces the square root wins.
 \end{enumerate}
-Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} records which shortcuts we tried and why they fail, including an exact identity (Proposition~\ref{prop:identity}) that explains the shape of the Y. Section~\ref{sec:status} lists what is cited and what is computer-assisted, and Appendix~\ref{app:computer} describes the computer checks and how to rerun them. Figure~\ref{fig:roadmap} shows how the parts depend on each other.
+Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} records which shortcuts we tried and why they fail, including an exact identity (Proposition~\ref{prop:identity}) that explains the shape of the Y. Section~\ref{sec:status} lists what is cited and what is checked in Lean, and Appendix~\ref{app:computer} remarks on the earlier ball-arithmetic checks. Figure~\ref{fig:roadmap} shows how the parts depend on each other.
 
 \begin{figure}[ht]
 \centering
@@ -118,7 +118,7 @@ Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} re
   bx/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.8cm},
   ca/.style={bx,fill=orange!15},
   ar/.style={->,thick,>=stealth}]
-\node[bx] (tools) at (0,2.4) {Lemmas \ref{lem:A}--\ref{lem:F}\\ tools};
+\node[bx] (tools) at (0,2.4) {Lemmas \ref{lem:A}--\ref{lem:bracket}\\ tools};
 \node[bx] (count) at (3,2.4) {Prop.~\ref{prop:count}\\ counting};
 \node[bx] (easy) at (6,3.1) {Prop.~\ref{prop:ruleout}\\ easy cases};
 \node[ca] (G) at (6,1.7) {Lemma~\ref{lem:G}$^\star$\\ main case};
@@ -137,7 +137,7 @@ Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} re
 \draw[ar] (conn) -- (main);
 \draw[ar] (exist.east) -- (main.south west);
 \end{tikzpicture}
-\caption{How the proof fits together. Shaded boxes marked $\star$ are computer-assisted; all others are proved by hand or cited.}
+\caption{How the proof fits together. Shaded boxes marked $\star$ use pressure duality (checked in Lean); all boxes are proved by hand or cited, and none needs a computer.}
 \label{fig:roadmap}
 \end{figure}
 
@@ -288,6 +288,45 @@ If the closure of some region misses $\partial Q$, then $L\ge2\sqrt{\pi/3}=2.046
 
 \begin{proof}
 Its whole boundary consists of walls; apply Lemma~\ref{lem:A}.
+\end{proof}
+
+\subsection{Side-wall brackets}\label{sec:brackets}
+A wall that runs from the junction to a side of the square has, after unfolding, a Dido lower bound $\varphi(c,|a|/2)$ in terms of its chord $c$ and the signed area $a$ that it cuts off (Section~\ref{sec:main}). The bracket of a wall is this bound minus a \emph{pressure} $p$ times $a$. Brackets are the building blocks of the proof of Lemma~\ref{lem:G}.
+
+\idea{Scale to pressure $1$. Then the bracket has one local minimum, at the arc of radius $\tfrac12$ in the unfolded picture, and it is the global minimum unless the wall is very long.}
+
+For $0\le t\le1$ put
+\[
+\mathcal F_{\min}(t)=\int_0^t\sqrt{1-s^2}\,ds=\tfrac12\bigl(\arcsin t+t\sqrt{1-t^2}\bigr),
+\]
+and for $c>0$ and real $a$ put $\mathcal F(c,a)=\varphi(c,\tfrac12|a|)-a$.
+
+\begin{lemma}[Facts about $\mathcal F_{\min}$]\label{lem:Fmin}
+\begin{enumerate}
+\item $\mathcal F_{\min}$ is increasing and strictly concave, with $\mathcal F_{\min}(0)=0$ and $\mathcal F_{\min}(t)<t$ for $t>0$. Also $\mathcal F_{\min}(\tfrac12)=\tfrac{\pi}{12}+\tfrac{\sqrt3}{8}$, so $\Lstar=\tfrac23+2\mathcal F_{\min}(\tfrac12)$.
+\item (Chord bound) $\mathcal F_{\min}(t)\ge2t\,\mathcal F_{\min}(\tfrac12)$ for $0\le t\le\tfrac12$.
+\item (Cubic bound) $\mathcal F_{\min}(s)\ge s-s^3/3$ for $0\le s\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The derivative is $\mathcal F_{\min}'(t)=\sqrt{1-t^2}$, which is positive on $[0,1)$ and strictly decreasing, and is less than $1$ for $t>0$; this gives (1) except the closed form and the value at $\tfrac12$, which follow by differentiating $\tfrac12(\arcsin t+t\sqrt{1-t^2})$ and from $\arcsin\tfrac12=\tfrac\pi6$. For (2), a concave function that vanishes at $0$ lies above its chord to $(\tfrac12,\mathcal F_{\min}(\tfrac12))$. For (3), $\sqrt{1-r^2}\ge1-r^2$ on $[0,1]$; integrate.
+\end{proof}
+
+\begin{lemma}[One wall, one pressure]\label{lem:bracket}
+Let $c>0$, $p>0$ with $pc\le1$, let $a$ be real, and let $\ell=\varphi(c,\tfrac12|a|)$. Then at least one of the following holds.
+\begin{enumerate}
+\item[(a)] $\ell-p\,a\ \ge\ \mathcal F_{\min}(pc)/p$. Equality holds only if $p^2a=2A^*(pc)$, where $A^*(t)=(2\vartheta-\sin2\vartheta)/8$ and $\vartheta=\arcsin t$; that is, only if $\ell$ is the arc of radius $\tfrac1{2p}$ on the chord $c$.
+\item[(b)] $\ell\ \ge\ \bigl(\pi-\arcsin(pc)\bigr)/p$ (the wall is long).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{Scale to $p=1$.} Put $c'=pc$ and $a'=p^2a$. By $\varphi(\lambda c,\lambda^2A)=\lambda\varphi(c,A)$ we get $\ell-pa=\tfrac1p\mathcal F(c',a')$ and $\ell=\tfrac1p\varphi(c',\tfrac12|a'|)$. So it suffices to take $p=1$, $c=c'\in(0,1]$.
+
+\emph{$a\le0$.} Then $\mathcal F(c,a)=\varphi(c,\tfrac12|a|)+|a|\ge c>\mathcal F_{\min}(c)$.
+
+\emph{$a>0$.} Let $\theta\in(0,\pi)$ be the half-angle of the arc, which increases with $a$, and let $\vartheta=\arcsin c\in(0,\tfrac\pi2]$. By \eqref{eq:phider}, $\partial_a\mathcal F=\sin\theta/c-1$. This is negative for $\theta<\vartheta$, positive for $\vartheta<\theta<\pi-\vartheta$, and negative for $\theta>\pi-\vartheta$. (If $c=1$ the middle range is empty.) So on the range $\theta\le\pi-\vartheta$ the function $\mathcal F$ decreases strictly from $\mathcal F(c,0)=c$ to its value at $\theta=\vartheta$ and then increases strictly; hence there $\mathcal F\ge\mathcal F(c,a_\vartheta)$, with equality only at $\theta=\vartheta$, where $a_\vartheta$ is the corresponding area. The arc with $\theta=\vartheta$ has radius $c/(2\sin\vartheta)=\tfrac12$, length $\vartheta$ and segment area $A^*=(2\vartheta-\sin2\vartheta)/8$; as $\varphi$ is evaluated at $\tfrac12a$, this is $a_\vartheta=2A^*$. Its value is $\mathcal F=\vartheta-2A^*=\tfrac12(\vartheta+\sin\vartheta\cos\vartheta)=\mathcal F_{\min}(c)$. This is (a). If instead $\theta>\pi-\vartheta$, then since $\theta/\sin\theta$ increases on $(0,\pi)$, $\ell=c\,\theta/\sin\theta\ge c\,(\pi-\vartheta)/\sin\vartheta=\pi-\vartheta$, which is (b).
 \end{proof}
 
 \section{Counting: only two layouts}\label{sec:count}
@@ -463,28 +502,68 @@ L\ \ge\ \Phi(x,y,b):=\varphi\Bigl(x,\tfrac12\bigl|\tfrac13-xy-b\bigr|\Bigr)+\var
 \end{equation}
 
 \subsection{The three-variable inequality}
+In Section~\ref{sec:unequal} the areas of the two bottom regions are $\alpha_1=\tfrac13+\delta_1$ and $\alpha_2=\tfrac13+\delta_2$. The same unfolding gives $L\ge\Phi_\delta$, where
+\begin{equation}\label{eq:Phidelta}
+\Phi_\delta(x,y,b)=\varphi\Bigl(x,\tfrac12\bigl|\alpha_1-xy-b\bigr|\Bigr)+\varphi\Bigl(1-x,\tfrac12\bigl|\alpha_2-(1-x)y+b\bigr|\Bigr)+\varphi\Bigl(y,\tfrac12|b|\Bigr),
+\end{equation}
+and $\Phi=\Phi_0$. Put $Y_0=\Lstar-1=0.6232781\ldots$ and, for $0<x\le\tfrac12$, $u=1-x\in[\tfrac12,1)$,
+\[
+p_1=2u,\qquad p_2=\frac1{2u},\qquad q=p_1-p_2=\frac{(2u-1)(2u+1)}{2u}\in[0,\tfrac32).
+\]
 
-\begin{lemma}[Three-variable inequality; computer-assisted]\label{lem:G}
-For $0\le x\le1$, $0\le y\le1$ and all real $b$, $\Phi(x,y,b)\ge\Lstar$, with equality only at $v^*=(1/2,\ystar,0)$.
+\begin{lemma}[Three-variable inequality]\label{lem:G}
+\begin{enumerate}
+\item For $0<x<1$, $0<y<1$ and all real $b$, $\Phi(x,y,b)\ge\Lstar$, with equality only at $v^*=(1/2,\ystar,0)$.
+\item (Pressure bound) Let $0<x\le\tfrac12$ and $0<y\le Y_0$, and let $\delta_1,\delta_2$ be real. For every real $b$,
+\[
+\Phi_\delta(x,y,b)\ \ge\ \min\Bigl\{\,1.8,\ \Lstar+(1-2x)^2B(x,y)+p_1\delta_1+p_2\delta_2\Bigr\},
+\]
+where $B(x,y)=\dfrac1{6u}+\dfrac y2-\dfrac{(2u+1)^2y^3}{12u^2}>0$.
+\end{enumerate}
 \end{lemma}
 
-\idea{Far from $v^*$ the bound has room to spare and a branch-and-bound search in ball arithmetic proves it. Near $v^*$ the function is smooth and strictly convex, and $v^*$ is a critical point, which can be checked by hand.}
+\idea{Split $\Phi$ exactly into three brackets, one for each wall, plus a linear term. The pressures $p_1,p_2$ and $q=p_1-p_2$ that multiply the signed areas in the brackets are free; the area constraints cancel the dependence on $b$ and make the linear term simple. Each bracket is bounded below by Lemma~\ref{lem:bracket} without knowing its area. For $p_1=p_2=1$ (the pressure of the Y) this loses an amount $\Theta(x)$ (Section~\ref{sec:other}); for the pressures above the loss turns into a gain of order $(1-2x)^2$.}
 
 \begin{proof}
-\emph{Large $b$.} If $|b|>1.1$, then $\varphi(y,|b|/2)\ge2\sqrt{\pi|b|/2}-y\ge\sqrt{2.2\pi}-1>1.6289>\Lstar$.
+\emph{Step 0: reductions.} Since $\varphi(c,A)\ge c$, we have $\Phi_\delta\ge x+(1-x)+y=1+y$. So if $y>Y_0$, then $\Phi>\Lstar$ (take $\delta=0$). By the symmetry $\Phi_{\delta}(1-x,y,-b)=\Phi_{\delta'}(x,y,b)$, with $\delta'=(\delta_2,\delta_1)$, which swaps the first two terms, $x\le\tfrac12$ suffices. This is why part~(2) is stated for $x\le\tfrac12$, $y\le Y_0$ only.
 
-\emph{Symmetry.} $\Phi(1-x,y,-b)=\Phi(x,y,b)$, since the substitution swaps the first two terms. So $x\le1/2$ suffices.
-
-\emph{Away from $v^*$.} Let $N=[\tfrac12-0.02,\tfrac12+0.02]\times[\ystar-0.02,\ystar+0.02]\times[-0.02,0.02]$. On $[0,\tfrac12]\times[0,1]\times[-1.1,1.1]\setminus N$, a rigorous branch and bound in ball arithmetic shows $\Phi>\Lstar$ (Appendix~\ref{app:computer}).
-
-\emph{Near $v^*$.} On $N$ the first two area arguments stay positive, and $\varphi(c,A)$ is an even real-analytic function of $A$ for $c>0$, so $\Phi$ is smooth on $N$. A ball-arithmetic computation shows that its Hessian is positive definite at every point of $N$ (Appendix~\ref{app:computer}), so $\Phi$ is strictly convex on $N$.
-
-\emph{The critical point.} At $v^*$ both side terms have chord $1/2$ and area $\tfrac12(\pi/12-\sqrt3/8)$; this is an arc of radius $1/2$ with half-angle $\theta=30^\circ$, the Y's arc scaled by $1/2$. The stem term has $\theta=0$. By \eqref{eq:phider}, the side terms have $\partial_c\varphi=\sqrt3/2$ and $\partial_A\varphi=2$, and the stem term has $\partial_c\varphi=1$ and $\partial_A\varphi=0$. Hence $\partial_x\Phi=0$ and $\partial_b\Phi=0$ by symmetry. The area arguments of the two side terms have $y$-derivatives $-x/2=-\tfrac14$ and $-(1-x)/2=-\tfrac14$, and the stem's chord is $y$, so
+\emph{Step 1: splitting identity.} Let $a_l=\alpha_1-xy-b$ and $a_r=\alpha_2-(1-x)y+b$. For any $p_1,p_2$,
 \[
-\partial_y\Phi=\partial_A\varphi\cdot\bigl(-\tfrac x2\bigr)+\partial_A\varphi\cdot\bigl(-\tfrac{1-x}2\bigr)+\partial_c\varphi\big|_{\text{stem}}=2\cdot\bigl(-\tfrac14\bigr)+2\cdot\bigl(-\tfrac14\bigr)+1=0.
+p_1a_l+p_2a_r=p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)\,y-(p_1-p_2)\,b,
 \]
-Also $\Phi(v^*)=2\cdot\pi/6+\ystar=\Lstar$. A strictly convex function on a convex box with a critical point attains its minimum only there, so $\Phi>\Lstar$ on $N\setminus\{v^*\}$.
+so with $\ell_l=\varphi(x,\tfrac12|a_l|)$ and so on,
+\begin{equation}\label{eq:split}
+\Phi_\delta=\bigl[\ell_l-p_1a_l\bigr]+\bigl[\ell_r-p_2a_r\bigr]+\bigl[\varphi(y,\tfrac12|b|)-q\,b\bigr]+p_1\alpha_1+p_2\alpha_2-(p_1x+p_2u)\,y .
+\end{equation}
+The brackets depend on the areas only through the single signed area of their own wall, and the last terms are linear in $y$ and in $\delta$.
+
+\emph{Step 2: the brackets.} (Here $\ell_r=\varphi(u,\tfrac12|a_r|)$ and $\ell_l=\varphi(x,\tfrac12|a_l|)$.) With $p_1=2u$, $p_2=\tfrac1{2u}$ we have $p_1x=2u(1-u)\le\tfrac12$ and $p_2u=\tfrac12$. Also $q\le\tfrac32$, so $qy\le\tfrac32Y_0<0.94\le1$ when $q>0$. So Lemma~\ref{lem:bracket} applies to the left wall (chord $x$, pressure $p_1$), to the right wall (chord $u$, pressure $p_2$) and, if $q>0$, to the stem (chord $y$, pressure $q$). We examine the case in which alternative~(b) holds for one of them.
+\begin{itemize}
+\item Left wall long: $\ell_l\ge(\pi-\arcsin(p_1x))/p_1\ge\tfrac{5\pi/6}{2}=\tfrac{5\pi}{12}$, since $\arcsin(p_1x)\le\tfrac\pi6$ and $p_1<2$. The other two terms are at least $u\ge\tfrac12$ and $y>0$. So $\Phi_\delta\ge\tfrac{5\pi}{12}+\tfrac12=1.809>1.8$.
+\item Right wall long: $\ell_r\ge(\pi-\tfrac\pi6)/p_2\ge\tfrac{5\pi}6$ since $p_2\le1$. So $\Phi_\delta>2.6$.
+\item Stem long (only if $q>0$): $\varphi(y,\tfrac12|b|)\ge(\pi-\arcsin(qy))/q\ge\tfrac{\pi/2}{3/2}=\tfrac\pi3$, and the first two terms are at least $x+u=1$. So $\Phi_\delta\ge1+\tfrac\pi3>2.04$.
+\end{itemize}
+In each of these cases the bound in~(2) holds, because the minimum is at most $1.8$. In the remaining case the three brackets satisfy~(a); for the stem with $q=0$ we use $\varphi(y,\tfrac12|b|)\ge y$ instead, which is the limit of $\mathcal F_{\min}(qy)/q$ as $q\to0$. By Lemma~\ref{lem:Fmin}(2) with $t=p_1x\le\tfrac12$ (left), $\mathcal F_{\min}(p_2u)/p_2=2u\,\mathcal F_{\min}(\tfrac12)$ (right) and Lemma~\ref{lem:Fmin}(3) with $s=qy\le1$ (stem),
+\[
+\ell_l-p_1a_l\ge2(1-u)\mathcal F_{\min}(\tfrac12),\qquad
+\ell_r-p_2a_r\ge2u\,\mathcal F_{\min}(\tfrac12),\qquad
+\varphi(y,\tfrac12|b|)-qb\ge y-\tfrac{q^2y^3}{3}.
+\]
+
+\emph{Step 3: the estimate.} Insert these into \eqref{eq:split}. Use $2\mathcal F_{\min}(\tfrac12)+\tfrac23=\Lstar$, $p_1+p_2=2u+\tfrac1{2u}$ and $p_1x+p_2u=2u(1-u)+\tfrac12$, and the identities $2u+\tfrac1{2u}-2=\tfrac{(2u-1)^2}{2u}$, $\tfrac12-2u(1-u)=\tfrac{(2u-1)^2}2$ and $q^2=\tfrac{(2u-1)^2(2u+1)^2}{4u^2}$. With $2u-1=1-2x$ this gives
+\[
+\Phi_\delta-\Lstar-p_1\delta_1-p_2\delta_2\ \ge\ \frac{p_1+p_2-2}{3}+y\Bigl(\tfrac12-2u(1-u)\Bigr)-\frac{q^2y^3}3=(1-2x)^2B(x,y).
+\]
+It remains to show $B>0$ for $\tfrac12\le u<1$ and $0<y\le Y_0$. Now $12u^2B=2u+6u^2y-(2u+1)^2y^3$, and its derivative in $u$ is $(2-4y^3)+u(12y-8y^3)$, which is positive for $y\le0.79$. So $12u^2B\ge$ its value at $u=\tfrac12$, which is $1+\tfrac32y-4y^3$. This is concave in $y\ge0$, equals $1$ at $y=0$ and is $>0.96$ at $y=Y_0$, hence positive on $[0,Y_0]$. This proves~(2).
+
+\emph{Step 4: part~(1).} Take $\delta=0$. By Step~0 and part~(2), for $y\le Y_0$ and $x\le\tfrac12$ we get $\Phi\ge\min\{1.8,\Lstar+(1-2x)^2B\}$, and $1.8>\Lstar$; so $\Phi\ge\Lstar$, with strict inequality if $x\ne\tfrac12$ (and also if $y>Y_0$). Now let $x=\tfrac12$, so $p_1=p_2=1$, $q=0$ and \eqref{eq:split} reads
+\[
+\Phi-\Lstar=\bigl[\mathcal F(\tfrac12,a_l)-\mathcal F_{\min}(\tfrac12)\bigr]+\bigl[\mathcal F(\tfrac12,a_r)-\mathcal F_{\min}(\tfrac12)\bigr]+\bigl[\varphi(y,\tfrac12|b|)-y\bigr],
+\]
+because $\tfrac23-y+2\mathcal F_{\min}(\tfrac12)=\Lstar-y$. If $\Phi=\Lstar$ then no wall is long (these cases give $\Phi>\Lstar$), so by Lemma~\ref{lem:bracket}(a) each of the three brackets is $\ge0$, hence all vanish. The equality in the stem bracket gives $b=0$, since $\varphi(y,A)=y$ only for $A=0$. The equality in the side brackets gives $a_l=a_r=2A^*(\tfrac12)=\tfrac\pi{12}-\tfrac{\sqrt3}8$, where $A^*(\tfrac12)=\bigl(\tfrac\pi3-\tfrac{\sqrt3}2\bigr)/8$. Then $y=\tfrac23-a_l-a_r=\tfrac23-\tfrac\pi6+\tfrac{\sqrt3}4=\ystar$. So $(x,y,b)=v^*$; conversely $\Phi(v^*)=\ystar+2\cdot\tfrac\pi6=\Lstar$ by Section~\ref{sec:Y}.
 \end{proof}
+
+At $x=\tfrac12$ each bracket sits at its strict minimum: the two side walls are arcs of radius $1$ in the square, meeting the stem at $120^\circ$. This is the Y.
 
 \begin{theorem}[Tidy splits]\label{thm:classA}
 Every split in class $\cA$ has $L\ge\Lstar$, with equality only for the Y and its three rotations.
@@ -700,11 +779,11 @@ Class $\cA'$ with connected regions is contained in class $\cA$.
 
 The connectedness argument of Section~\ref{sec:conn} produces splits whose areas are slightly off $1/3$. This section extends Theorem~\ref{thm:classA} to them, with a linear loss.
 
-\begin{theorem}[Unequal areas; computer-assisted]\label{thm:alpha}
+\begin{theorem}[Unequal areas]\label{thm:alpha}
 Every split in class $\cA$ whose areas are $1/3+\delta_i$ with $|\delta_i|\le0.0919$ $(i=1,2,3)$ satisfies $L\ge\Lstar-1.4\sum_i|\delta_i|$.
 \end{theorem}
 
-\idea{Run the whole first half again with perturbed areas. The easy cases had slack of at least $0.1$, which absorbs a linear loss. In the main case the bound $\Phi$ changes by at most about $1\cdot|\delta|$ near the Y, because the side walls' pressure is $1$, so a penalty slope $1.4>1$ is enough; a five-variable computer search confirms it everywhere.}
+\idea{Run the whole first half again with perturbed areas. The easy cases had slack of at least $0.1$, which absorbs a linear loss. In the main case the brackets of Lemma~\ref{lem:G} do not see the areas, so the areas enter only through the linear term $p_1\delta_1+p_2\delta_2$, and the pressures are at most $2$. A penalty slope $K\ge1$ pays for that, for every $\delta$ and with no search.}
 
 \begin{proof}
 Section~\ref{sec:count} is unchanged, since it never uses areas. Every area now lies in $[0.2413,0.4253]$ (since $|\delta_i|\le0.0919$). Put $K=1.4$ and $S_\delta=|\delta_1|+|\delta_2|+|\delta_3|$.
@@ -721,11 +800,15 @@ Section~\ref{sec:count} is unchanged, since it never uses areas. Every area now 
 \]
 in the first sub-case, and $3.8944-2.8\,S_\delta$ in the second. Since $3.4472>2\Lstar=3.2466$, this gives $L>\Lstar-1.4\,S_\delta$.
 
-\emph{Main case.} The unfolding of Section~\ref{sec:main} with areas $\alpha_1=1/3+\delta_1$ and $\alpha_2=1/3+\delta_2$ gives $L\ge\Phi_\delta(x,y,b)$, the function $\Phi$ with $1/3$ replaced by $\alpha_1$ and $\alpha_2$ in the two side terms. Since $\delta_3=-\delta_1-\delta_2$, it remains to show
+\emph{Main case.} The unfolding of Section~\ref{sec:main} with areas $\alpha_1=1/3+\delta_1$ and $\alpha_2=1/3+\delta_2$ gives $L\ge\Phi_\delta(x,y,b)$ of \eqref{eq:Phidelta}. Since $\delta_3=-\delta_1-\delta_2$, we must show
 \[
-\Psi:=\Phi_\delta+K\bigl(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|\bigr)\ \ge\ \Lstar\quad\text{for }|\delta_1|,|\delta_2|,|\delta_1+\delta_2|\le0.092.
+\Psi:=\Phi_\delta+K\bigl(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|\bigr)\ \ge\ \Lstar .
 \]
-Large $|b|$ and the symmetry $(x,b,\delta_1,\delta_2)\mapsto(1-x,-b,\delta_2,\delta_1)$ are handled as in Lemma~\ref{lem:G}. The rest is a five-variable branch and bound in ball arithmetic, described in Appendix~\ref{app:alpha}.
+If $y>Y_0$, then $\Phi_\delta\ge1+y>\Lstar$ and the penalty is nonnegative. By the symmetry $(x,b,\delta_1,\delta_2)\mapsto(1-x,-b,\delta_2,\delta_1)$ we may take $x\le\tfrac12$. For $y\le Y_0$, Lemma~\ref{lem:G}(2) gives $\Phi_\delta\ge\min\{1.8,\Lstar+p_1\delta_1+p_2\delta_2\}$ (we drop the nonnegative term $(1-2x)^2B$), with $0<p_1<2$ and $0<p_2\le1$. The first term of the minimum already exceeds $\Lstar$, so it remains to show
+\[
+p_1\delta_1+p_2\delta_2+K\bigl(|\delta_1|+|\delta_2|+|\delta_1+\delta_2|\bigr)\ \ge\ 0\qquad\text{for all real }\delta_1,\delta_2\text{ when }K\ge1.
+\]
+Four sign cases. If $\delta_1,\delta_2\ge0$ every term is nonnegative. If $\delta_1,\delta_2\le0$, then $|\delta_1|+|\delta_2|+|\delta_1+\delta_2|=2(|\delta_1|+|\delta_2|)$ and $p_1\delta_1+p_2\delta_2\ge-2(|\delta_1|+|\delta_2|)$. If $\delta_1\ge0>\delta_2$, then $p_1\delta_1+p_2\delta_2\ge-p_2|\delta_2|\ge-|\delta_2|$, while the penalty is at least $K\bigl(|\delta_1|+|\delta_2|+\bigl||\delta_1|-|\delta_2|\bigr|\bigr)=2K\max(|\delta_1|,|\delta_2|)\ge2|\delta_2|$. The case $\delta_2\ge0>\delta_1$ is the same with $p_1<2$: $p_1\delta_1\ge-2|\delta_1|$ and the penalty is at least $2K|\delta_1|$. So the main case holds for every $K\ge1$ and every $\delta$; no search is needed. (The proof of Proposition~\ref{prop:conn} below uses $K=1.4$, as in the easy cases.)
 \end{proof}
 
 \section{Regions of a minimizer are connected}\label{sec:conn}
@@ -773,9 +856,31 @@ A \emph{cell} is a connected component of a region. Each region's \emph{main cel
 A connected set $C\subseteq Q$ of finite perimeter and area $b\le1/2$ satisfies $P(C;\intQ)\ge I(b):=\min(\sqrt{\pi b},1)$. In particular this holds for $P(C)$ when $C$ is a cell of a split in class $\cA'$.
 \end{lemma}
 
+\idea{If the trace of the cell stays in two adjacent sides, unfold it (Lemma~\ref{lem:C}). Otherwise it reaches two opposite sides, so every line across the square meets it; project its walls onto the side. Lines that lie wholly inside the cell cost no wall but use up area.}
+
 \begin{proof}
-Reflecting $C$ across the sides gives a set of area $4b$ and perimeter $4P(C)$ on the flat torus $\mathbb R^2/2\mathbb Z^2$. On a flat square torus with shortest closed geodesic of length $\ell$, the least perimeter enclosing area $A$ up to half the torus is $\min(2\sqrt{\pi A},2\ell)$, attained by disks or bands \cite[Section~7]{HHM}. With $\ell=2$ this gives $4P(C)\ge\min(4\sqrt{\pi b},4)$.
+We prove it for a cell $C$ of a split in class $\cA'$: an open connected set whose boundary points in $\intQ$ lie on walls. (A boundary point of $C$ in $\intQ$ cannot lie in the region containing $C$, since that region is open and $C$ is a component of it; so it lies on a wall.) The set $\Gamma=\partial C\cap\intQ$ is a finite union of rectifiable arcs of total length $P(C)$. Let $T$ be the trace of $C$ on $\partial Q$, a finite union of arcs and points; points play no role.
+
+\emph{Case 1: $T$ lies in two adjacent closed sides, apart from finitely many points.} The proof of Lemma~\ref{lem:C} used only that the boundary of $U$ in $\intQ$ consists of walls, so it applies to $C$ and gives $P(C)\ge\sqrt{\pi b}$ (one side: $\sqrt{2\pi b}$; finite trace: $2\sqrt{\pi b}$).
+
+\emph{Case 2: otherwise.} Then $T$ has positive length in at least two sides that are not adjacent, so, after a symmetry of $Q$, in the left and right sides. We show $P(C)\ge1$. Let $\pi_x(s,t)=s$ and $\pi_y(s,t)=t$; both are $1$-Lipschitz.
+
+\emph{Vertical lines.} Since $C$ is connected and has points arbitrarily close to $x=0$ and to $x=1$, its projection $\pi_x(C)$ is an interval that contains $(0,1)$. So every open vertical segment $\ell_s=\{s\}\times(0,1)$, $0<s<1$, meets $C$. Call $s$ \emph{full} if $\ell_s\subseteq C$, and let $\sigma_v$ be the measure of the set of full $s$; this set is measurable, being the complement in $(0,1)$ of the projection of the relatively closed set $\intQ\setminus C$, and $\sigma_v\le b$ by Fubini. If $s$ is not full, then $\ell_s$ contains a point of $C$ and a point outside $C$, and since $\ell_s$ is connected it contains a point of $\Gamma$. Hence $\pi_x(\Gamma)\supseteq\{s\in(0,1):s\text{ not full}\}$, which has measure $1-\sigma_v$. More precisely, if $N_v(s)\ge0$ is the number of points of $\Gamma$ on $\ell_s$, then $N_v\ge1$ for $s$ not full, and
+\[
+\int_0^1N_v(s)\,ds\ \ge\ 1-\sigma_v .
+\]
+\emph{If $\sigma_v=0$,} then $\int N_v\ge1$. Because $\pi_x$ is $1$-Lipschitz and $\Gamma$ is a finite union of rectifiable arcs, the length of $\Gamma$ is at least $\int N_v$ (Banach's indicatrix formula for each arc, with $|x'|\le1$). So $P(C)\ge1$.
+
+\emph{If $\sigma_v>0$,} then $C$ contains full vertical segments $\ell_s$ for a set of $s$ of positive measure, so $C$ has points arbitrarily close to the top and bottom sides, and $\pi_y(C)\supseteq(0,1)$. The same argument with horizontal segments defines $\sigma_h$ and $N_h$ and gives $\int_0^1N_h\ge1-\sigma_h$. If $\sigma_h=0$, then $P(C)\ge1$ as before. If both are positive, then $C$ contains the union of the full vertical and full horizontal segments, whose area is $\sigma_v+\sigma_h-\sigma_v\sigma_h$ (by inclusion and exclusion; the two families overlap in a set of area $\sigma_v\sigma_h$). With $\varsigma=\sigma_v+\sigma_h$ and $\sigma_v\sigma_h\le\varsigma^2/4$ this gives $\varsigma-\varsigma^2/4\le b\le\tfrac12$. As $\varsigma\le2$, $\varsigma\le2-\sqrt2$. Now let $\tau$ be the unit tangent of $\Gamma$, defined almost everywhere. By the area formula (Banach's indicatrix formula on each arc), $\int_\Gamma|\tau_x|\,d\mathcal H^1\ge\int N_v$ and $\int_\Gamma|\tau_y|\,d\mathcal H^1\ge\int N_h$, and $|\tau_x|+|\tau_y|\le\sqrt2$. So
+\[
+\sqrt2\,P(C)\ \ge\ \int_\Gamma(|\tau_x|+|\tau_y|)\,d\mathcal H^1\ \ge\ \int N_v+\int N_h\ \ge\ 2-\varsigma\ \ge\ \sqrt2,
+\]
+that is, $P(C)\ge1$. In all cases $P(C)\ge\min(\sqrt{\pi b},1)$.
 \end{proof}
+
+\begin{remark}
+The isoperimetric profile of the flat square torus \cite[Section~7]{HHM}, applied to the four reflected copies of $C$, also gives Lemma~\ref{lem:H}. We do not use it.
+\end{remark}
 
 \subsection{Step 1: little stray area}\label{sec:step1}
 Let region $i$ have main cell of area $m=1/3-s$ and stray cells of areas $b_k$ adding up to $s$, each $b_k\le m$. Lemma~\ref{lem:H} gives $P(R_i)\ge I(m)+\sum_kI(b_k)$. Since $I$ is concave with $I(0)=0$, $\sum_kI(b_k)\ge I(s)$, and also $I(b_k)\ge b_kI(m)/m$. So $P(R_i)\ge1+\Gamma(s)$ with
@@ -811,14 +916,10 @@ Every split $E$ has $L(E)\ge\min L$, and a split with $L(E)=\Lstar$ is a minimiz
 
 \section{Why the Y wins, and shortcuts that fail}\label{sec:other}
 
-This section is not needed for the proof. It records what we learned while looking for a proof without computer assistance.
+This section is not needed for the proof. It explains where the pressures of Lemma~\ref{lem:G} come from, and records shortcuts that fail.
 
-\subsection{An exact identity}
-For $0\le c\le1$ and real $a$ put
-\[
-\mathcal F(c,a)=\varphi\bigl(c,\tfrac12|a|\bigr)-a,\qquad \mathcal F_{\min}(c)=\int_0^c\sqrt{1-t^2}\,dt .
-\]
-Thus $\mathcal F$ is the length of a side wall minus its signed area: length minus pressure times area, with the pressure $1$ of the Y.
+\subsection{An exact identity: equal pressures}
+The notation $\mathcal F$ and $\mathcal F_{\min}$ is that of Section~\ref{sec:brackets}. Thus $\mathcal F(c,a)$ is the length of a side wall minus its signed area: length minus pressure times area, with the pressure $1$ of the Y. The splitting identity \eqref{eq:split} with $p_1=p_2=1$ and $\delta=0$ reads $\Phi=\mathcal F(x,a_l)+\mathcal F(1-x,a_r)+\varphi(y,\tfrac12|b|)+\tfrac23-y$, since $a_l+a_r=\tfrac23-y$. This gives the following.
 
 \begin{proposition}\label{prop:identity}
 \begin{enumerate}
@@ -832,11 +933,15 @@ where $\Theta(x)=2\mathcal F_{\min}(\tfrac12)-\mathcal F_{\min}(x)-\mathcal F_{\
 \end{proposition}
 
 \begin{proof}
-(1) By \eqref{eq:phider}, $\partial_a\mathcal F=\sin\theta/c-1$ for $a>0$, where $\theta$ increases with $a$. This vanishes first at $\sin\theta=c$, changing sign from $-$ to $+$. The arc on chord $c$ with $\sin\theta=c$ has radius $c/(2\sin\theta)=\tfrac12$, length $\theta$ and segment area $A^*=(2\theta-\sin2\theta)/8$. Since $\varphi$ is evaluated at $\tfrac12|a|$, this happens at $a=2A^*$, so $\mathcal F=\theta-2A^*=\tfrac12(\theta+\sin\theta\cos\theta)$ with $\theta=\arcsin c$, which is $\mathcal F_{\min}(c)$.
-(2) Since $a_l+a_r=\tfrac23-y$, we have $\Phi=\mathcal F(x,a_l)+\mathcal F(1-x,a_r)+\varphi(y,\tfrac12|b|)+\tfrac23-y$, and $2\mathcal F_{\min}(\tfrac12)+\tfrac23=\tfrac{\pi}{6}+\tfrac{\sqrt3}{4}+\tfrac23=\Lstar$. Finally $\mathcal F_{\min}$ is strictly concave, so $\Theta\ge0$ with equality only at $\tfrac12$.
+(1) This is the proof of Lemma~\ref{lem:bracket} with $p=1$. (2) We have $\Phi=\mathcal F(x,a_l)+\mathcal F(1-x,a_r)+\varphi(y,\tfrac12|b|)+\tfrac23-y$, and $2\mathcal F_{\min}(\tfrac12)+\tfrac23=\Lstar$ by Lemma~\ref{lem:Fmin}. Finally $\mathcal F_{\min}$ is strictly concave, so $\Theta\ge0$ with equality only at $\tfrac12$.
 \end{proof}
 
-The identity explains the shape of the Y. The first two brackets vanish exactly when each side wall is an arc of radius $\tfrac12$ in the unfolded picture, that is, of radius $1$ in the square: pressure $1$. The third vanishes exactly when the stem is straight with $b=0$. But the last term has the wrong sign. If $x\ne\tfrac12$, keeping both side walls at their best areas forces $b\ne0$ through the constraints, so the stem must bend, and the proof that the Y wins comes down to the stem's bending cost beating $\Theta(x)$. Numerically it does so along the curve where the first two brackets vanish, by a factor of at least about $7.9$ on the plotted range $0.02\le x\le0.48$; the factor is smallest near $x\approx0.1$ and about $10$ near $x=0.46$ (Figure~\ref{fig:identity}; script \texttt{tricks/lagrange\_identity.py} in \texttt{code/n3/}). By the symmetry $x\mapsto1-x$, the range $x\le\tfrac12$ suffices. The identity also shows why a pure ``pressure'' argument cannot work: such an argument bounds each side bracket below by its local minimum $0$ (the brackets are not nonnegative for all $a$: the first two become negative for large $|a|$, e.g.\ $\mathcal F(0.98,1.5)<\mathcal F_{\min}(0.98)$), and even granting that and dropping the stem bracket leaves only $\Phi\ge\Lstar-\Theta(x)$, which is weaker than needed at every $x\ne\tfrac12$.
+The identity explains the shape of the Y. The first two brackets vanish exactly when each side wall is an arc of radius $\tfrac12$ in the unfolded picture, that is, of radius $1$ in the square: pressure $1$. The third vanishes exactly when the stem is straight with $b=0$. But the last term is a deficit. If $x\ne\tfrac12$, keeping both side walls at their best areas forces $b\ne0$ through the constraints, so the stem must bend, and the proof that the Y wins comes down to the stem's bending cost beating $\Theta(x)$. Numerically it does so along the curve where the first two brackets vanish, by a factor of at least about $7.9$ on the plotted range $0.02\le x\le0.48$; the factor is smallest near $x\approx0.1$ and about $10$ near $x=0.46$ (Figure~\ref{fig:identity}; script \texttt{tricks/lagrange\_identity.py} in \texttt{code/n3/}). By the symmetry $x\mapsto1-x$, the range $x\le\tfrac12$ suffices.
+
+\subsection{Why unequal pressures fix the deficit}
+The identity above cannot be turned into a proof as it stands. The brackets are not nonnegative for all $a$: the first two become negative for large $|a|$, e.g.\ $\mathcal F(0.98,1.5)<\mathcal F_{\min}(0.98)$, which Lemma~\ref{lem:bracket} repairs by its long-wall alternative. More importantly, even granting that and dropping the stem bracket, the equal-pressure bound is only $\Phi\ge\Lstar-\Theta(x)$, weaker than needed at every $x\ne\tfrac12$. Equal pressures give the stem the pressure $p_1-p_2=0$, so it gets no help from the splitting, and both side walls are measured against radius-$1$ arcs although the chords $x$ and $1-x$ differ and $\mathcal F_{\min}$ is strictly concave. That is the deficit $\Theta(x)$, of order $(1-2x)^2$.
+
+Equation \eqref{eq:split} holds for \emph{every} pair of pressures, so we may choose them. Keep the Y's arc on the longer wall, $p_2(1-x)=\tfrac12$, and put $p_1=1/p_2=2(1-x)$. The two side floors $\mathcal F_{\min}(p_1x)/p_1$ and $\mathcal F_{\min}(p_2(1-x))/p_2$ are then bounded below by $2x\mathcal F_{\min}(\tfrac12)$ and $2(1-x)\mathcal F_{\min}(\tfrac12)$, which add up to exactly the Y's value $2\mathcal F_{\min}(\tfrac12)$, with no deficit. The price is that the stem now carries the pressure $q=p_1-p_2$, which is of order $1-2x$. Its floor $\mathcal F_{\min}(qy)/q$ lies below $y$ only by $O(q^2y^3)$, a cubic loss, while the linear term $(p_1+p_2)/3-(p_1x+p_2(1-x))y$ no longer equals $\tfrac23-y$ and gains $(1-2x)^2\bigl(\tfrac1{6u}+\tfrac y2\bigr)$. The gain beats the cubic loss for all $y\le Y_0$. This is the content of Lemma~\ref{lem:G}. The bound does not involve $b$ at all, which is why no search is needed.
 
 \begin{figure}[ht]
 \centering
@@ -862,86 +967,24 @@ The identity explains the shape of the Y. The first two brackets vanish exactly 
 \item \emph{Convexity in $(x,b)$.} For fixed areas, $\varphi$ is convex in the chord, since $\partial_c\varphi=\cos\theta$ and $\theta$ decreases as the chord grows. But $\varphi$ is not jointly convex in chord and area, so this does not give the symmetry $x=\tfrac12$ directly; the identity above shows exactly where convexity fails.
 \end{itemize}
 
-\section{What is cited, what is computer-assisted, what is not claimed}\label{sec:status}
+\section{What is cited, what is checked, what is not claimed}\label{sec:status}
 
-\emph{Cited.} The isoperimetric inequality in the plane with its equality case (Lemmas~\ref{lem:A} and~\ref{lem:B}). From Maggi's book \cite{Maggi}: compactness (Ch.~12), De Giorgi's blow-up theorem (Thm.~15.5), the area formula under diffeomorphisms (Prop.~17.1) and the first variation of volume (Prop.~17.8), and the interface decomposition of a cluster (Ch.~29). The regularity theorem \cite[Thm.~5.2]{CLM}. The isoperimetric profile of the flat square torus \cite[Section~7]{HHM}, disk and band cases (Lemma~\ref{lem:H}).
+\emph{Cited.} The isoperimetric inequality in the plane with its equality case (Lemmas~\ref{lem:A} and~\ref{lem:B}). From Maggi's book \cite{Maggi}: compactness (Ch.~12), De Giorgi's blow-up theorem (Thm.~15.5), the area formula under diffeomorphisms (Prop.~17.1) and the first variation of volume (Prop.~17.8), and the interface decomposition of a cluster (Ch.~29). The regularity theorem \cite[Thm.~5.2]{CLM}. Nothing else is cited: the one-cell bound of Lemma~\ref{lem:H} is proved here by reflection and projection (the torus profile of Howards, Hutchings and Morgan \cite{HHM} would also give it).
 
-\emph{Computer-assisted}, checked in Arb ball arithmetic \cite{Arb,FLINT} (python-flint 0.9.0, 80 bits): Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha}; the constants of Section~\ref{sec:conn} are checked by a short script. Every ball is built from exact float end points and every derived end point is rounded outward. These checks are rigorous up to the correctness of Arb and of our scripts; they have not been verified in a proof assistant.
+\emph{Computer.} None. Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} were computer-assisted in earlier revisions; the new proofs are by hand.
 
-\emph{Not claimed.} This paper has had internal review only and no outside refereeing. We read \cite{CLM} in the authors' accepted manuscript. We could not consult Tomonaga's notes. No formal verification was attempted.
+\emph{Checked in Lean.} The arithmetic of the new argument is formalized in Lean 4 in the folder \texttt{lean/Sq3Proof/} of the repository \cite{Repo}: the bracket lemma (\texttt{Bracket.lean}, \texttt{BracketStrict.lean}), the pressure bound and the facts about $\mathcal F_{\min}$ (\texttt{Pressure.lean}), Lemma~\ref{lem:G} (\texttt{lemmaG\_hand} and the equality case in \texttt{LemmaGEq.lean}) and the main case of Theorem~\ref{thm:alpha} (\texttt{alpha\_main}, any $K\ge1$), with no \texttt{sorry}; see the $n=3$ section of \texttt{lean/README.md}. The Lean files take the geometric inputs (the isoperimetric inequality, the unfolding bounds, the layout analysis, existence and regularity) as hypotheses.
+
+\emph{Not claimed.} The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; an earlier computer-assisted revision of this paper had two independent referee passes, and one adversarial automated review of the pressure-duality argument found no error. We read \cite{CLM} in the authors' accepted manuscript. We could not consult Tomonaga's notes. The geometric parts of the proof are not formalized.
 
 \appendix
 
-\section{The computer checks}\label{app:computer}
+\section{Earlier computer checks}\label{app:computer}
 
-Two inequalities are checked by computer: Lemma~\ref{lem:G}, in two parts, and the main case of Theorem~\ref{thm:alpha}. Everything uses Arb balls \cite{Arb} through python-flint 0.9.0 \cite{FLINT} at 80-bit precision. The code is in the folder \texttt{code/n3/} of the public repository \cite{Repo}.
-
-\subsection{How the bounds are made}
-A box $[u,v]$ becomes the union of the balls at its two floating-point end points, so the ball contains the box. Quantities formed from end points, such as $1-x$, half-widths and sums like $\delta_1+\delta_2$, are computed in ball arithmetic and rounded outward. Where an angle bound may reach $\pi$ or $\pi/2$, the code uses the float just above or below. A maximum of two balls, such as the upper bound for $\sin\theta$ at the two ends of an angle range, is taken by comparing their exact upper end points, never by comparing overlapping balls. Each script imports the helper module \texttt{dido.py} from its own folder, so a copy of the folder runs on its own.
-\begin{itemize}
-\item \emph{The angle.} The $\theta$ solving $h(\theta)=4A/c^2$ is bracketed by certified comparisons of $h$ at trial points. For small $\theta$, $h$ is evaluated by its alternating Taylor series with a certified remainder, so no $0/0$ occurs.
-\item \emph{Direct bound.} On a box with $c\in[c_0,c_1]$, $A\in[A_0,A_1]$,
-\[
-\varphi(c,A)\ge\max\bigl(c_0,\ c_0\,g(A_0/c_1^2),\ 2\sqrt{\pi A_0}-c_1\bigr),
-\]
-where $\varphi(c,A)=c\,g(A/c^2)$ and $g(s)=\theta/\sin\theta$ is increasing.
-\item \emph{Mean-value bound.} The value at the center of the box minus the interval gradient times the half-widths, with $\partial_c\varphi=\cos\theta$ and $\partial_A\varphi=2\sin\theta/c$ enclosed over the box, signs included.
-\item \emph{Hessian.} Second derivatives of each term by the chain rule, using $g'(s)=2\sin\theta$ and $g''(s)=4\cos\theta\sin^3\theta/(\sin\theta-\theta\cos\theta)$, with $A$ signed so that each term is smooth. The quotients $\sin\theta/\theta$ and $(\sin\theta-\theta\cos\theta)/\theta^3$ are enclosed by series that are checked to be decreasing in $\theta^2$ on the range used.
-\end{itemize}
-
-\subsection{Lemma~\ref{lem:G}}
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{3.9cm}>{\raggedright\arraybackslash}p{6.6cm}}
-\toprule
-Part & Region & Result\\
-\midrule
-Away from $v^*$ & $[0,\tfrac12]\times[0,1]$ ${}\times[-1.1,1.1]\setminus N$ & 1{,}901 leaf boxes: 1{,}870 proven above $\Lstar$, 31 inside $N$, no failures; least margin $2.04\times10^{-6}$; 2\,s\\
-Near $v^*$ & $N$, half-width $0.02$ & 32{,}768 boxes; all three leading principal minors positive, least values $22.66$, $167.4$, $1227.6$; 14.8\,s\\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\subsection{Theorem~\ref{thm:alpha}, main case}\label{app:alpha}
-A five-variable branch and bound in $(x,y,b,\delta_1,\delta_2)$ passes every box by one of three certified bounds:
-\begin{enumerate}
-\item \emph{Direct:} the Dido lower bounds of each term plus the least penalty on the box.
-\item \emph{Mean value:} the value at the center minus the interval gradient in all five variables times the half-widths, plus the least penalty.
-\item \emph{Anchor near the Y:} with $\Phi_0:=\Phi$ (the case $\delta=0$), $\Phi_0\ge\Lstar$ everywhere by Lemma~\ref{lem:G}, and $\Phi_\delta\ge\Phi_0-k_1|\delta_1|-k_2|\delta_2|$, where $k_i$ bounds $|\partial\Phi/\partial\alpha_i|=\sin\theta/\text{chord}$ over the box and along the whole path from $\delta=0$. The box passes when $\sum_i(K-k_i)|\delta_i|+K|\delta_1+\delta_2|\ge0$ on it. At the Y, $k_1=k_2=1$, which is why $K$ must exceed $1$.
-\end{enumerate}
-Result: 93{,}597 boxes visited, of which 46{,}799 are leaves; every leaf passes, 16{,}989 by the direct bound, 24{,}010 by the mean-value bound and 5{,}729 by the anchor, and 71 lie outside the domain because $|\delta_1+\delta_2|>0.092$ on the whole box; least margin $4.1\times10^{-7}$; 56\,s. The program rounds the bound $0.092$ up to the next double, so the boxes cover the whole domain, and runs with $K$ equal to the double nearest $1.4$, which is just below $1.4$ and so gives a slightly stronger inequality.
-
-\subsection{Controls}
-These are not part of the proof. The certified bounds never exceed sampled values on 400 random boxes. The search for Lemma~\ref{lem:G} fails as it should when the target is raised to $\Lstar+0.02$, and the search for Theorem~\ref{thm:alpha} fails on 4{,}843 boxes with $K=1.0$, as it should, because at the Y the area derivatives equal $1$. Floating-point searches from 400 starts (for $\Phi$) and 300 starts (for $\Psi$) find the global minimum only at the Y; the next local minimum of $\Phi$ is $2.1057$.
-
-\subsection{Files and how to rerun}
-The code is in the folder \texttt{code/n3/} of the repository \cite{Repo}. Paths below are relative to that folder:
-\begin{center}\small
-\begin{tabular}{>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{7cm}}
-\toprule
-File & Role\\
-\midrule
-\texttt{dido.py} & certified $\theta$, $h$ and lower bounds for $\varphi$\\
-\texttt{cert\_far.py}, \texttt{far\_run.log} & Lemma~\ref{lem:G} away from $v^*$\\
-\texttt{cert\_local.py}, \texttt{local\_run.log} & Hessian check on $N$\\
-\texttt{conn/cert\_alpha.py}, \newline\texttt{conn/alpha\_run.log} & main case of Theorem~\ref{thm:alpha}\\
-\texttt{conn/constants.py} & numerical constants of Section~\ref{sec:conn}\\
-\texttt{sanity\_far.py}, \texttt{relax.py}, \texttt{hess\_num.py}, \texttt{conn/explore\_alpha.py} & controls and exploration, not part of the proof\\
-\texttt{tricks/lagrange\_identity.py}, \newline\texttt{tricks/combined\_reflection.py} & numerics for Section~\ref{sec:other}, not part of the proof\\
-\bottomrule
-\end{tabular}
-\end{center}
-With python-flint installed:
-\begin{verbatim}
-cd code/n3
-python3 cert_far.py 0.02 far_run.log
-python3 cert_local.py 0.02 local_run.log
-cd conn
-python3 constants.py
-python3 cert_alpha.py 1.4 0.092 alpha_run.log
-\end{verbatim}
+Revisions 1 to 3 of this paper proved Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha} by rigorous ball arithmetic (Arb \cite{Arb} through python-flint \cite{FLINT}): a branch and bound in three variables away from $v^*$ together with a certified positive definite Hessian near $v^*$, and a five-variable branch and bound for the unequal-area main case with $K=1.4$. These are no longer part of the proof. The scripts and logs remain in the folder \texttt{code/n3/} of the repository \cite{Repo} (\texttt{cert\_far.py}, \texttt{cert\_local.py}, \texttt{conn/cert\_alpha.py}, with their \texttt{.log} files) as an independent numerical confirmation of the two results, with the rerun commands in \texttt{code/README.md}. They check the same inequalities by a different route and agree with the hand proof, including at the equality point. The script \texttt{conn/constants.py} prints the numerical constants of Section~\ref{sec:conn}.
 
 \subsection*{Authorship}
-Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; every computer-assisted step ships with its code and logs so that it can be checked independently. This paper is licensed under CC BY 4.0.
+Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; the Lean files and the earlier numerical checks ship with the paper so that they can be checked independently. This paper is licensed under CC BY 4.0.
 
 \begin{thebibliography}{99}
 

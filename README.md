@@ -14,7 +14,7 @@ Honey badger vibe proofs when he wants! What happened was one long session of nu
 
 Each result is labeled so nobody gets the wrong idea: **proven**, **computer-assisted** (a proof whose inequalities are checked with rigorous interval arithmetic) or **numerical** (careful search, no proof). "To our knowledge" means the literature review didn't turn up an earlier proof; see Credits.
 
-1. **Square into 3 equal areas** (computer-assisted proof, to our knowledge new). The winner is a Y, with interior wall length
+1. **Square into 3 equal areas** (proven, conditional on the cited geometric results (isoperimetric inequality, Maggi, Cicalese–Leonardi–Maggi regularity); computer-free since revision 4, December 2026; the new argument is checked in Lean but not yet independently refereed; to our knowledge new). The winner is a Y, with interior wall length
 
    $\displaystyle L_3 = \frac{2}{3} + \frac{\pi}{6} + \frac{\sqrt{3}}{4} \approx 1.6232781$
 
@@ -47,7 +47,7 @@ Each result is labeled so nobody gets the wrong idea: **proven**, **computer-ass
 
 ## Repository layout
 
-- [`papers/`](papers/): LaTeX sources and PDFs for the square into 3 and 4 (revision 3) and the disk into 4 (revision 4), December 2026
+- [`papers/`](papers/): LaTeX sources and PDFs for the square into 3 (revision 4) and 4 (revision 3) and the disk into 4 (revision 4), December 2026
 - [`code/`](code/): searches and interval-arithmetic certificates, with logs and rerun steps
 - [`lean/`](lean/): Lean 4 checks of the arithmetic in the four-region square proof and of the concavity arguments in the disk proof (no `sorry`)
 - [`reviews/`](reviews/): referee reports (two independent passes on each square paper; a first pass, a geometry check and a literature sweep on the disk paper), with rerun logs

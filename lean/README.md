@@ -130,7 +130,7 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 - `count_layouts`: the counting relations from Euler's formula and the Jordan curve theorem. It also takes "with no junction every wall is a cross-wall" (n_× = 2 + t when n_J = 0), which the paper uses implicitly.
 - `dido_alg`, `dido_arc`: the isoperimetric inequality (Lemma 4.1).
 - EasyCases layout theorems: the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ).
-- Stray: Lemma H (the torus isoperimetric profile of Howards–Hutchings–Morgan), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 9.1 (computer-assisted) in its main case.
+- Stray: Lemma 10.2 (Lemma H; now proved in the paper by reflection and projections, whose arithmetic and projection core are in LemmaHArith and GeomProj), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 9.1 (its main case is now `alpha_main`).
 
 ## Computer-free: Lemma 7.1 and Theorem 9.1 (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`)
 
