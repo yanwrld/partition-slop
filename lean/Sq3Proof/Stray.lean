@@ -6,7 +6,7 @@
   * Lemma H (`lem:H`, Howards–Hutchings–Morgan): every cell of area `b` has perimeter at least
     `I b = min (√(π b)) 1`; this enters as the hypotheses on `ℓ k`, `P` and `b`;
   * `eq:2L`: `2 L ≥ ∑ P(R_i)`;
-  * Theorem alpha (computer-assisted): `L̂ ≥ Lstar - 1.4 ∑ |δ_i|`.
+  * Theorem alpha: `L̂ ≥ Lstar - 1.4 ∑ |δ_i|`.
 -/
 import Sq3Proof.Constants
 
@@ -246,12 +246,6 @@ theorem stray_budget_conn : (2 * Lstar - 3) / cC < 0.0919 := by
   have := Lstar_lt; have := cC_bounds.1
   nlinarith
 
-/-- A sharper form of the Step 1 budget. -/
-theorem stray_budget_conn_sharp : (2 * Lstar - 3) / cC < 0.091889 := by
-  rw [div_lt_iff₀ cC_pos]
-  have := Lstar_lt; have := cC_bounds.1
-  nlinarith
-
 /-- Step 1, theorem form: `2L ≥ 3 + c A_S` and `L ≤ Lstar` give `A_S < 0.0919`. -/
 theorem stray_area_small_conn (L A : ℝ) (hL : 3 + cC * A ≤ 2 * L) (hLP : L ≤ Lstar) :
     A < 0.0919 := by
@@ -311,10 +305,6 @@ theorem delta_sum_le_moves {m : ℕ} (b : Fin m → ℝ) (src dst : Fin m → Fi
 
 /-! ### Step 3 -/
 
-/-- `0.0919 < π / (16 · 1.4²) = 0.10018…`. -/
-lemma budget_lt_threshold : (0.0919 : ℝ) < π / (16 * 1.4 ^ 2) := by
-  rw [lt_div_iff₀ (by norm_num)]; nlinarith [pi_gt_d2]
-
 /-- `sec:step3`: for `0 < b ≤ 0.0919`, `½ √(π b) - 2.8 b > 0`. -/
 theorem sqrt_gain_pos (b : ℝ) (hb0 : 0 < b) (hb1 : b ≤ 0.0919) :
     0 < 1 / 2 * √(π * b) - 2.8 * b := by
@@ -330,7 +320,7 @@ theorem sqrt_gain_pos (b : ℝ) (hb0 : 0 < b) (hb1 : b ≤ 0.0919) :
 
 /-- `sec:step3` / `prop:conn`, arithmetic core: the original length is `L = L̂ + ∑ ℓ_k` with
   `ℓ_k ≥ ½ √(π b_k)` (Lemma H, hypothesis `hℓ`), every moved area `0 < b_k ≤ 0.0919`, at least one move,
-  `L̂ ≥ Lstar - 1.4 ∑ |δ_i|` (Theorem alpha, computer-assisted; hypothesis `hLf`) and
+  `L̂ ≥ Lstar - 1.4 ∑ |δ_i|` (Theorem alpha; hypothesis `hLf`) and
   `∑|δ_i| ≤ 2 ∑ b_k` (Step 2).  Then `L > Lstar`. -/
 theorem merging_contradiction_conn {m : ℕ} (hm : 0 < m) (L Lf D : ℝ) (b ℓ : Fin m → ℝ)
     (hL : L = Lf + ∑ k, ℓ k) (hLf : Lstar - 1.4 * D ≤ Lf) (hD : D ≤ 2 * ∑ k, b k)

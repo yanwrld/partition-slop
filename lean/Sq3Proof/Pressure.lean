@@ -152,24 +152,6 @@ theorem pressure_bound
 
 end
 
-theorem pressure_lemmaG
-    {x y b Pl Pr Ps u p1 p2 q : ℝ}
-    (hx0 : 0 < x) (hx1 : x ≤ 1 / 2) (hy0 : 0 ≤ y) (hy1 : y ≤ 0.6234)
-    (hu : u = 1 - x) (hp1 : p1 = 2 * u) (hp2 : p2 = 1 / (2 * u)) (hq : q = p1 - p2)
-    (hl : Pl - p1 * (1 / 3 - x * y - b) ≥ Fmin (p1 * x) / p1)
-    (hr : Pr - p2 * (1 / 3 - (1 - x) * y + b) ≥ Fmin (p2 * (1 - x)) / p2)
-    (hs : Ps - q * b ≥ if q = 0 then y else Fmin (q * y) / q) :
-    Pl + Pr + Ps ≥ Lstar ∧ (x < 1 / 2 → Pl + Pr + Ps > Lstar) := by
-  obtain ⟨h, hR⟩ := pressure_bound (α1 := 1 / 3) (α2 := 1 / 3) hx0 hx1 hy0 hy1 hu hp1 hp2 hq hl hr hs
-  have e : (1 / 3 - 1 / 3 : ℝ) = 0 := by norm_num
-  rw [e] at h
-  have hsq : 0 ≤ (1 - 2 * x) ^ 2 := sq_nonneg _
-  refine ⟨by nlinarith [mul_nonneg hsq hR.le], fun hlt => ?_⟩
-  have : 0 < (1 - 2 * x) ^ 2 := by
-    have : 0 < 1 - 2 * x := by linarith
-    positivity
-  nlinarith [mul_pos this hR]
-
 theorem penalty {p1 p2 d1 d2 K : ℝ} (h1 : 0 ≤ p1) (h1' : p1 ≤ 2) (h2 : 0 ≤ p2) (h2' : p2 ≤ 2)
     (hK : 1 ≤ K) : 0 ≤ p1 * d1 + p2 * d2 + K * (|d1| + |d2| + |d1 + d2|) := by
   have hn : 0 ≤ |d1| + |d2| + |d1 + d2| := by positivity
@@ -230,7 +212,5 @@ theorem fail_stem {q y : ℝ} (hq0 : 0 < q) (hq1 : q ≤ 3 / 2) (hqy : q * y ≤
 
 theorem Lstar_sub_one_lt : Lstar - 1 < 0.6234 := by
   have := Lstar_lt; linarith
-
-theorem y_cap {y : ℝ} (h : Lstar - 1 ≤ y) : Lstar ≤ 1 + y := by linarith
 
 end Sq3Proof

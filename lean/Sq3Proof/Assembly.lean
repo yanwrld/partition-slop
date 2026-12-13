@@ -4,30 +4,27 @@
   No geometry is formalized here.  A class-`A` split is replaced by its *combinatorial type*
   (`Layout`, `LayoutA`), carrying exactly the numerical consequences of the geometric lemmas
   (Lemmas A, C, E, F, Euler count, the unfolding of Section 7 ...) as fields.  Everything that
-  is proved (EasyCases, Stray, MainCase) is then chained, and the two computer-assisted
-  inequalities (Lemma G, main case of Theorem alpha) enter as explicit `∀`-hypotheses.
+  is proved (EasyCases, Stray, MainCase) is then chained, and the two main-case inequalities
+  (Lemma G, main case of Theorem alpha) enter as explicit `∀`-hypotheses, discharged at the end of this
+  file by the hand proofs of `LemmaG.lean`.
 -/
 import Sq3Proof.EasyCases
 import Sq3Proof.Stray
 import Sq3Proof.MainCase
-
+import Sq3Proof.LemmaG
 open Real
 
 namespace Sq3Proof
 
-/-- The function `Φ_δ` of Theorem `thm:alpha` (`PhiA` of `LemmaG`, restated here to keep this file
-independent): `Φ` with `1/3` replaced by `α₁`, `α₂` in the two side terms. -/
-noncomputable def PhiAlpha (α1 α2 x y b : ℝ) : ℝ :=
-  phi x (1 / 2 * |α1 - x * y - b|) + phi (1 - x) (1 / 2 * |α2 - (1 - x) * y + b|)
-    + phi y (1 / 2 * |b|)
+/-- The function `Φ_δ` of Theorem `thm:alpha`: `Φ` with `1/3` replaced by `α₁`, `α₂` in the two side
+terms (an alias of `PhiA` from `LemmaG`). -/
+noncomputable def PhiAlpha (α1 α2 x y b : ℝ) : ℝ := PhiA α1 α2 x y b
 
-/-- Statement of Lemma `lem:G` (computer-assisted, Section 7): `Φ ≥ Lstar` on the open unit square.
-Hypothesis `lemmaG_hand` of the theorems below stands for this. -/
+/-- Statement of Lemma `lem:G` (Section 7): `Φ ≥ Lstar` on the open unit square. -/
 def LemmaGStmt : Prop :=
   ∀ {x y b : ℝ}, 0 < x → x < 1 → 0 < y → y < 1 → Lstar ≤ Phi x y b
 
-/-- Statement of the main case of Theorem `thm:alpha` (computer-assisted, Appendix `app:alpha`,
-`Ψ ≥ Lstar`): for `K ≥ 1`. -/
+/-- Statement of the main case of Theorem `thm:alpha` (`Ψ ≥ Lstar`) for `K ≥ 1`. -/
 def AlphaMainStmt : Prop :=
   ∀ {d1 d2 K x y b : ℝ}, 1 ≤ K → 0 < x → x < 1 → 0 < y → y < 1 →
     Lstar ≤ PhiAlpha (1 / 3 + d1) (1 / 3 + d2) x y b + K * (|d1| + |d2| + |d1 + d2|)
@@ -61,7 +58,7 @@ inductive Layout (L : ℝ) : Type
       (hL : Phi x y b ≤ L)
 
 /-- Theorem `thm:classA` (tidy splits), inequality part: every layout has `L ≥ Lstar`.
-The Lemma G hypothesis `lemmaG_hand` is the computer-assisted Lemma `lem:G`. -/
+The hypothesis `lemmaG_hand` is Lemma `lem:G`. -/
 theorem theorem_7_2 (lemmaG_hand : LemmaGStmt) {L : ℝ} (lay : Layout L) : Lstar ≤ L := by
   cases lay with
   | island hL => linarith [island_gt]
@@ -69,14 +66,6 @@ theorem theorem_7_2 (lemmaG_hand : LemmaGStmt) {L : ℝ} (lay : Layout L) : Lsta
   | yOneSide P1 P2 P3 hL h1 h2 h3 => exact (Y_one_side L P1 P2 P3 hL h1 h2 h3).2.le
   | yAllOneSide P1 P2 P3 hL h1 h2 h3 => exact (Y_all_one_side L P1 P2 P3 hL h1 h2 h3).2.le
   | yThreeSides x y b hx0 hx1 hy0 hy1 hL => exact (lemmaG_hand hx0 hx1 hy0 hy1).trans hL
-
-/-- Prop. `prop:count` as a statement on layouts: the junction/wall counts leave only two cross-walls
-or a single Y (this is `count_layouts`; the `Layout` constructors `crossWalls`, `yOneSide`,
-`yAllOneSide`, `yThreeSides` refine these two by where the ends lie, and `island` is Lemma F). -/
-theorem layout_shape (nJ t nX : ℕ) (htJ : t ≤ nJ) (ht1 : 0 < nJ → 1 ≤ t) (hX : nX ≤ 2 + t)
-    (hdeg : 3 * nJ + 2 * t + nX ≤ 2 * nJ + 2 + t) (hnoj : nJ = 0 → nX = 2 + t) :
-    (nJ = 0 ∧ t = 0 ∧ nX = 2) ∨ (nJ = 1 ∧ t = 1 ∧ nX = 0) :=
-  count_layouts nJ t nX htJ ht1 hX hdeg hnoj
 
 /-! ### Combinatorial types, unequal areas (Theorem `thm:alpha`) -/
 
@@ -106,7 +95,7 @@ inductive LayoutA (L δ1 δ2 δ3 : ℝ) : Type
       (hL : PhiAlpha (1 / 3 + δ1) (1 / 3 + δ2) x y b ≤ L)
 
 /-- Theorem `thm:alpha` (unequal areas): `L ≥ Lstar - 1.4 Σ|δᵢ|`.  Non-main layouts use the
-`alpha_*` theorems of `EasyCases`; the main case uses the computer-assisted hypothesis
+`alpha_*` theorems of `EasyCases`; the main case uses the hypothesis
 `alpha_main` with `K = 1.4`, and `δ₃ = -δ₁ - δ₂`. -/
 theorem theorem_9_1 (alpha_main : AlphaMainStmt) {L δ1 δ2 δ3 : ℝ}
     (hsum : δ1 + δ2 + δ3 = 0)
@@ -169,7 +158,7 @@ here):
   areas `1/3+δᵢ`, `|δᵢ| ≤ 0.0919`, `Σδᵢ = 0`, `Σ|δᵢ| ≤ 2 Σ bₖ` (Step 2), `L = Lf + Σ ℓₖ`, and the
   Step-1 perimeter inequality `3 + c A_S ≤ 2L` (`c = cC`, region perimeter bound).
   Here the bound `Lf ≥ Lstar - 1.4 Σ|δᵢ|` comes from `theorem_9_1` through the `LayoutA` of `Ê`.
-* `lemmaG_hand`, `alpha_main` : the two computer-assisted inequalities (Lemma `lem:G`, main case of
+* `lemmaG_hand`, `alpha_main` : the two main-case inequalities (Lemma `lem:G`, main case of
   Thm `thm:alpha`).
 
 Conclusion: every split has length `≥ Lstar` (and the Y attains it). -/
@@ -198,5 +187,45 @@ theorem theorem_1_1_skeleton (D : SplitData)
   have hge : Lstar ≤ D.len E0 :=
     theorem_7_2 lemmaG_hand (hlayout E0 (hconnA E0 hE0A' hconnE0))
   exact ⟨fun E => hge.trans (hE0min E), le_antisymm hmin_le hge⟩
+
+/-! ### Theorems 7.2, 9.1 and 1.1 without computer-assisted input -/
+
+section
+open Real
+
+/-- Lemma 7.1 (`lem:G`), proved without computer assistance. -/
+theorem lemmaG_stmt : LemmaGStmt := fun hx0 hx1 hy0 _ => (lemmaG_hand hx0 hx1 hy0).1
+
+/-- Main case of Theorem 9.1 (`thm:alpha`), proved without computer assistance. -/
+theorem alphaMain_stmt : AlphaMainStmt := fun hK hx0 hx1 hy0 _ => alpha_main hK hx0 hx1 hy0
+
+/-- Theorem 7.2 (tidy splits) with no computer-assisted input. -/
+theorem theorem_7_2_hand {L : ℝ} (lay : Layout L) : Lstar ≤ L := theorem_7_2 lemmaG_stmt lay
+
+/-- Theorem 9.1 (unequal areas) with no computer-assisted input. -/
+theorem theorem_9_1_hand {L δ1 δ2 δ3 : ℝ} (hsum : δ1 + δ2 + δ3 = 0)
+    (hδ1 : |δ1| ≤ 0.0919) (hδ2 : |δ2| ≤ 0.0919) (hδ3 : |δ3| ≤ 0.0919)
+    (lay : LayoutA L δ1 δ2 δ3) : Lstar - 1.4 * (|δ1| + |δ2| + |δ3|) ≤ L :=
+  theorem_9_1 alphaMain_stmt hsum hδ1 hδ2 hδ3 lay
+
+/-- Theorem 1.1, from geometric hypotheses only: no computer-assisted input remains. The hypotheses
+(existence and regularity of a minimizer, the layout analysis of Sections 4–7, and the absorption data
+of Section 10) are described in `theorem_1_1_skeleton`. -/
+theorem theorem_1_1_geometric (D : SplitData)
+    (Y : D.Split) (hY : D.len Y = Lstar)
+    (E0 : D.Split) (hE0A' : D.inA' E0) (hE0min : ∀ E, D.len E0 ≤ D.len E)
+    (hlayout : ∀ E, D.inA E → Layout (D.len E))
+    (hconnA : ∀ E, D.inA' E → D.conn E → D.inA E)
+    (hdisc : ∀ E, D.inA' E → ¬ D.conn E →
+      ∃ (m : ℕ) (_ : 0 < m) (Lf A δ1 δ2 δ3 : ℝ) (b ℓ : Fin m → ℝ),
+        3 + cC * A ≤ 2 * D.len E ∧ D.len E = Lf + ∑ k, ℓ k ∧
+        δ1 + δ2 + δ3 = 0 ∧ |δ1| ≤ 0.0919 ∧ |δ2| ≤ 0.0919 ∧ |δ3| ≤ 0.0919 ∧
+        Nonempty (LayoutA Lf δ1 δ2 δ3) ∧
+        |δ1| + |δ2| + |δ3| ≤ 2 * ∑ k, b k ∧
+        (∀ k, 1 / 2 * √(π * b k) ≤ ℓ k) ∧ (∀ k, 0 < b k) ∧ (∀ k, b k ≤ A)) :
+    (∀ E : D.Split, Lstar ≤ D.len E) ∧ D.len E0 = Lstar :=
+  theorem_1_1_skeleton D lemmaG_stmt alphaMain_stmt Y hY E0 hE0A' hE0min hlayout hconnA hdisc
+
+end
 
 end Sq3Proof

@@ -136,7 +136,7 @@ theorem dido_arc {c θ ℓ : ℝ} (hc : 0 < c) (h0 : 0 < θ) (h1 : θ < π) (h�
     arcLen c θ ≤ ℓ :=
   dido_alg hℓ (arcRadius_pos hc h0 h1) (arcLen_nonneg hc.le h0 h1) (arcLen_le_circ hc h0 h1) h
 
-/-! ### Derivatives (eq:phider) -/
+/-! ### Derivative of `h` -/
 
 /-- `h'(θ) = 2 (sin θ - θ cos θ)/sin³ θ`. -/
 theorem hasDerivAt_hfun {θ : ℝ} (hs : sin θ ≠ 0) :
@@ -163,30 +163,6 @@ theorem hasDerivAt_arcLen_theta (c : ℝ) {θ : ℝ} (hs : sin θ ≠ 0) :
   convert this using 1
   simp only [id]
   field_simp
-
-/-- `∂_θ arcArea c θ = c² (sin θ - θ cos θ)/(2 sin³ θ)`. -/
-theorem hasDerivAt_arcArea_theta (c : ℝ) {θ : ℝ} (hs : sin θ ≠ 0) :
-    HasDerivAt (fun t => arcArea c t) (c ^ 2 * (sin θ - θ * cos θ) / (2 * sin θ ^ 3)) θ := by
-  have := ((hasDerivAt_hfun hs).const_mul (c ^ 2)).div_const 4
-  unfold arcArea
-  convert this using 1
-  field_simp
-  ring
-
-/-- eq:phider, `∂_A φ = 2 sin θ / c` in parametric form: ratio of the θ-derivatives. -/
-theorem phi_dA_param {c θ : ℝ} (hc : c ≠ 0) (hs : sin θ ≠ 0) (hg : sin θ - θ * cos θ ≠ 0) :
-    (c * (sin θ - θ * cos θ) / sin θ ^ 2) / (c ^ 2 * (sin θ - θ * cos θ) / (2 * sin θ ^ 3))
-      = 2 * sin θ / c := by
-  field_simp
-
-/-- eq:phider, `∂_c φ = cos θ` in parametric form. With `θ(c, A)` defined by `h(θ) = 4A/c²`,
-`θ_c = -2h/(c h')`; then `∂_c φ = θ/sin θ + c·(∂_θ arcLen/c)·θ_c = cos θ`. -/
-theorem phi_dc_param {θ : ℝ} (hs : sin θ ≠ 0) (hg : sin θ - θ * cos θ ≠ 0) :
-    θ / sin θ + (sin θ - θ * cos θ) / sin θ ^ 2 *
-      (-2 * hfun θ / (2 * (sin θ - θ * cos θ) / sin θ ^ 3)) = cos θ := by
-  unfold hfun
-  field_simp
-  ring
 
 /-- Positivity of `sin θ - θ cos θ` on `(0, π)`. -/
 theorem sin_sub_mul_cos_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ < π) : 0 < sin θ - θ * cos θ := by
@@ -349,15 +325,6 @@ theorem phi_arc {c θ : ℝ} (hc : 0 < c) (hθ : θ ∈ Set.Ioo 0 π) :
 def AreaConstraints (x y a_l a_r b : ℝ) : Prop :=
   1 / 3 = x * y + a_l + b ∧ 1 / 3 = (1 - x) * y + a_r - b
 
-theorem AreaConstraints.solve {x y a_l a_r b : ℝ} (h : AreaConstraints x y a_l a_r b) :
-    a_l = 1 / 3 - x * y - b ∧ a_r = 1 / 3 - (1 - x) * y + b := by
-  obtain ⟨h1, h2⟩ := h
-  constructor <;> linarith
-
-theorem areaConstraints_of {x y b : ℝ} :
-    AreaConstraints x y (1 / 3 - x * y - b) (1 / 3 - (1 - x) * y + b) b := by
-  constructor <;> ring
-
 /-- The function `Φ(x, y, b)` of `eq:Phi`. -/
 noncomputable def Phi (x y b : ℝ) : ℝ :=
   phi x (1 / 2 * |1 / 3 - x * y - b|) + phi (1 - x) (1 / 2 * |1 / 3 - (1 - x) * y + b|)
@@ -372,12 +339,9 @@ theorem Phi_symm (x y b : ℝ) : Phi (1 - x) y (-b) = Phi x y b := by
   rw [e1, e2, e3, abs_neg]
   ring
 
-theorem sin_pi_div_six' : sin (π / 6) = 1 / 2 := Real.sin_pi_div_six
-theorem cos_pi_div_six' : cos (π / 6) = √3 / 2 := Real.cos_pi_div_six
-
 theorem hfun_pi_div_six : hfun (π / 6) = 2 * π / 3 - √3 := by
   unfold hfun
-  rw [sin_pi_div_six', cos_pi_div_six']
+  rw [Real.sin_pi_div_six, Real.cos_pi_div_six]
   field_simp
   ring
 
@@ -391,7 +355,7 @@ theorem arcArea_half : arcArea (1 / 2) (π / 6) = 1 / 2 * (π / 12 - √3 / 8) :
 /-- ... and length `π/6`. -/
 theorem arcLen_half : arcLen (1 / 2) (π / 6) = π / 6 := by
   unfold arcLen
-  rw [sin_pi_div_six']
+  rw [Real.sin_pi_div_six]
   ring
 
 /-- `π/12 > √3/8`, so the side area is positive. -/
@@ -417,31 +381,5 @@ theorem Phi_critical_value : Phi (1 / 2) ystar 0 = Lstar := by
   have e3 : 1 / 3 - 1 / 2 * ystar + 0 = π / 12 - √3 / 8 := by linarith [side_arg]
   rw [e1, e2, e3, abs_of_pos side_area_pos, abs_zero, mul_zero, phi_zero_area ystar_pos, phi_side]
   unfold Lstar ystar; ring
-
-/-- The `∂_A φ` value `2 sin θ / c` at the side terms of `v*` (`θ = π/6`, `c = 1/2`) is `2`. -/
-theorem side_dA : 2 * sin (π / 6) / (1 / 2) = 2 := by
-  rw [sin_pi_div_six']; norm_num
-
-/-- The `∂_c φ` value `cos θ` at the side terms of `v*` is `√3/2`. -/
-theorem side_dc : cos (π / 6) = √3 / 2 := cos_pi_div_six'
-
-/-- Lemma `lem:G`, critical point: `∂_yΦ = 2·(-x/2) + 2·(-(1-x)/2) + 1 = 0` at `x = 1/2`. -/
-theorem critical_dy :
-    (2 * sin (π / 6) / (1 / 2)) * (-(1 / 2 : ℝ) / 2) + (2 * sin (π / 6) / (1 / 2)) * (-(1 - 1 / 2 : ℝ) / 2)
-      + 1 = 0 := by
-  rw [side_dA]; norm_num
-
-/-- `∂_xΦ = 0` at `v*`: the two side terms contribute `cosθ·1 + ∂_Aφ·(-y/2)` and
-`cosθ·(-1) + ∂_Aφ·(y/2)`, which cancel. -/
-theorem critical_dx (y : ℝ) :
-    cos (π / 6) * 1 + (2 * sin (π / 6) / (1 / 2)) * (-y / 2)
-      + (cos (π / 6) * (-1) + (2 * sin (π / 6) / (1 / 2)) * (y / 2)) = 0 := by
-  ring
-
-/-- `∂_bΦ = 0` at `v*`: the side terms contribute `∂_Aφ·(-1/2)` and `∂_Aφ·(+1/2)`; the stem
-term is an even function of `b` (and `∂_Aφ = 0` there since `θ = 0`). -/
-theorem critical_db :
-    (2 * sin (π / 6) / (1 / 2)) * (-1 / 2) + (2 * sin (π / 6) / (1 / 2)) * (1 / 2) = 0 := by
-  ring
 
 end Sq3Proof

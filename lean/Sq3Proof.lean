@@ -4,13 +4,9 @@ import Sq3Proof.MainCase
 import Sq3Proof.Stray
 import Sq3Proof.Identity
 import Sq3Proof.Bracket
-import Sq3Proof.BracketStrict
 import Sq3Proof.Pressure
 import Sq3Proof.LemmaG
 import Sq3Proof.Assembly
-import Sq3Proof.Final
-import Sq3Proof.LemmaGEq
-import Sq3Proof.GeomPilot
 import Sq3Proof.LemmaHArith
 import Sq3Proof.GeomProj
 import Sq3Proof.Isoperimetric

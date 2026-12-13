@@ -112,46 +112,8 @@ lemma sin_sub_mul_cos_pos_half {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ π / 2) : 0
     · rw [tan_eq_sin_div_cos, lt_div_iff₀ h] at this; linarith
     · intro e; rw [e, cos_pi_div_two] at h; exact lt_irrefl _ h
 
-lemma hasDerivAt_hfun_id {θ : ℝ} (hs : sin θ ≠ 0) :
-    HasDerivAt hfun (2 * (sin θ - θ * cos θ) / sin θ ^ 3) θ := by
-  have hsin := hasDerivAt_sin θ
-  have hcos := hasDerivAt_cos θ
-  have h2 : HasDerivAt (fun θ => (θ - sin θ * cos θ) / sin θ ^ 2) _ θ :=
-    (((hasDerivAt_id θ).sub (hsin.mul hcos)).div (hsin.pow 2) (pow_ne_zero 2 hs))
-  have e : hfun = fun θ => (θ - sin θ * cos θ) / sin θ ^ 2 := rfl
-  rw [e]
-  refine h2.congr_deriv ?_
-  simp only [Pi.sub_apply, Pi.mul_apply, id]
-  have := sin_sq_add_cos_sq θ
-  field_simp
-  norm_num
-  linear_combination (sin θ ^ 2) * this
-
 lemma sin_pos_Ioc {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ π / 2) : 0 < sin θ :=
   sin_pos_of_pos_of_lt_pi h0 (by linarith [pi_pos])
-
-/-- The segment area `arcArea c θ` is strictly increasing in the half-angle `θ ∈ (0, π/2]`
-(`prop:identity`(1): `a(θ)` strictly increasing, so a strict local minimum in `θ` is one in `a`). -/
-theorem arcArea_strictMonoOn {c : ℝ} (hc : 0 < c) :
-    StrictMonoOn (arcArea c) (Ioc 0 (π / 2)) := by
-  have hd : ∀ θ ∈ Ioc (0:ℝ) (π / 2), HasDerivAt (arcArea c)
-      (c ^ 2 / 4 * (2 * (sin θ - θ * cos θ) / sin θ ^ 3)) θ := by
-    intro θ hθ
-    have := (hasDerivAt_hfun_id (sin_pos_Ioc hθ.1 hθ.2).ne').const_mul (c ^ 2 / 4)
-    have e : arcArea c = fun θ => c ^ 2 / 4 * hfun θ := by funext θ; simp [arcArea]; ring
-    rw [e]; exact this
-  apply strictMonoOn_of_deriv_pos (convex_Ioc _ _)
-  · intro θ hθ; exact (hd θ hθ).continuousAt.continuousWithinAt
-  · intro θ hθ
-    rw [interior_Ioc] at hθ
-    rw [(hd θ ⟨hθ.1, hθ.2.le⟩).deriv]
-    have := sin_sub_mul_cos_pos_half hθ.1 hθ.2.le
-    have := sin_pos_Ioc hθ.1 hθ.2.le
-    positivity
-
-/-- **`prop:identity` (1), parametric version.** The arc on chord `c = sin θ` has radius `1/2`. -/
-theorem radius_half {c θ : ℝ} (hθ : sin θ = c) (hc : 0 < c) : c / (2 * sin θ) = 1 / 2 := by
-  rw [hθ]; field_simp
 
 /-- At `θ = arcsin c` the arc length is `θ`. -/
 theorem arcLen_arcsin {c : ℝ} (hc : 0 < c) (h1 : c ≤ 1) :
@@ -174,13 +136,6 @@ theorem sideF_arcsin {c : ℝ} (hc : 0 < c) (h1 : c ≤ 1) :
   unfold sideF
   rw [arcLen_arcsin hc h1, hA, Fmin_eq_theta hc.le h1, sin_two_mul, sin_arcsin (by linarith) h1]
   ring
-
-/-- **`prop:identity` (1): precise derivative.**
-`d/dθ (arcLen c θ - 2 arcArea c θ) = (dℓ/dθ)(1 - c / sin θ)`, where
-`dℓ/dθ = c (sin θ - θ cos θ)/sin² θ > 0` is the derivative of the arc length. -/
-theorem sideF_deriv {c θ : ℝ} (hs : sin θ ≠ 0) :
-    HasDerivAt (sideF c) (c * (sin θ - θ * cos θ) / sin θ ^ 2 * (1 - c / sin θ)) θ :=
-  hasDerivAt_sideF hs
 
 /-- **`prop:identity` (1)**: for `0 < c < 1`, the function `θ ↦ arcLen c θ - 2 arcArea c θ` is
 strictly decreasing on `(0, θ₀]` and strictly increasing on `[θ₀, π/2]`, where `θ₀ = arcsin c`
@@ -254,9 +209,6 @@ theorem identity_algebra (x y b Pl Pr S : ℝ) :
         + (S - y) - (2 * Fmin (1 / 2) - Fmin x - Fmin (1 - x)) := by
   rw [← two_Fmin_half_add]; ring
 
-theorem areas_sum (x y b : ℝ) :
-    (1 / 3 - x * y - b) + (1 / 3 - (1 - x) * y + b) = 2 / 3 - y := by ring
-
 /-- `F_min` is strictly concave on `[0,1]`. -/
 theorem Fmin_strictConcaveOn : StrictConcaveOn ℝ (Icc (0:ℝ) 1) Fmin := by
   apply StrictAntiOn.strictConcaveOn_of_deriv (convex_Icc _ _) Fmin_continuous.continuousOn
@@ -280,12 +232,6 @@ theorem Theta_pos {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) (hne : x ≠ 1 / 2) : 
   have e : 1 / 2 * x + 1 / 2 * (1 - x) = (1 / 2 : ℝ) := by ring
   rw [e] at h
   unfold Theta; linarith
-
-/-- `Θ(x) ≥ 0` on `[0,1]`, with equality only at `x = 1/2` (where `Θ(1/2) = 0`). -/
-theorem Theta_nonneg {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : 0 ≤ Theta x := by
-  by_cases h : x = 1 / 2
-  · subst h; unfold Theta; norm_num; linarith
-  · exact (Theta_pos h0 h1 h).le
 
 theorem Theta_eq_zero_iff {x : ℝ} (h0 : 0 ≤ x) (h1 : x ≤ 1) : Theta x = 0 ↔ x = 1 / 2 := by
   constructor

@@ -386,7 +386,7 @@ theorem main_geom_alpha
   have hr := wall_right hwr hwr' hspr hx1 hr0 hrend hrorth
   have e1 : α1 - x * y - areaBottom wb wb' x y = areaLeft wl wl' x y := by linarith
   have e2 : α2 - (1 - x) * y + areaBottom wb wb' x y = areaRight wr wr' x y := by linarith
-  unfold PhiAlpha
+  unfold PhiAlpha PhiA
   rw [e1, e2]
   linarith
 

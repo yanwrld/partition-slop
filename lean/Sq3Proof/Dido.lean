@@ -372,17 +372,17 @@ theorem isoperimetric_pw_le {z u v : ℝ → ℂ} {s : ℝ} (hs0 : 0 ≤ s) (hs1
     intervalIntegral.integral_nonneg hs1 (fun _ _ => by positivity)
   linarith
 
-/-- **Concatenation.** A `C¹` arc `γ` of constant speed `ℓ` on `[0,1]` followed by a `C¹` arc `C`
-of constant speed `μ` that runs from `γ 1` back to `γ 0` is a closed curve of length `ℓ + μ`
-(piecewise `C¹`, parametrised with constant speed after the change of variable `s = ℓ/(ℓ+μ)`);
-the signed area is additive and the isoperimetric inequality holds. -/
-theorem concat_isoperimetric {γ γ' C C' : ℝ → ℂ} {ℓ μ : ℝ}
+/-- **Concatenation with defect.** Same hypotheses as `concat_isoperimetric`, but keeping the defect term
+`½ ∫ |z' - 2πi(z - m)|²` of `isoperimetric_pw` (for some centre `m`); used for the equality cases. -/
+theorem concat_defect {γ γ' C C' : ℝ → ℂ} {ℓ μ : ℝ}
     (hγ : ∀ t, HasDerivAt γ (γ' t) t) (hγ' : Continuous γ')
     (hC : ∀ t, HasDerivAt C (C' t) t) (hC' : Continuous C')
     (hjoin : C 0 = γ 1) (hclose : C 1 = γ 0) (hℓ : 0 < ℓ) (hμ : 0 < μ)
     (hsγ : ∀ t ∈ Icc (0:ℝ) 1, ‖γ' t‖ = ℓ) (hsC : ∀ t ∈ Icc (0:ℝ) 1, ‖C' t‖ = μ) :
-    4 * π * (signedArea γ γ' + (1 / 2) * ∫ t in (0:ℝ)..1,
-        ((C t).re * (C' t).im - (C t).im * (C' t).re)) ≤ (ℓ + μ) ^ 2 := by
+    ∃ m : ℂ, 4 * π * (signedArea γ γ' + (1 / 2) * ∫ t in (0:ℝ)..1,
+        ((C t).re * (C' t).im - (C t).im * (C' t).re))
+      + (1 / 2) * ((ℓ / (ℓ + μ)) * ∫ r in (0:ℝ)..1,
+        ‖(1 / (ℓ / (ℓ + μ))) • γ' r - 2 * π * Complex.I * (γ r - m)‖ ^ 2) ≤ (ℓ + μ) ^ 2 := by
   have hL : 0 < ℓ + μ := by linarith
   set L := ℓ + μ with hLdef
   set s := ℓ / L with hsdef
@@ -421,7 +421,8 @@ theorem concat_isoperimetric {γ γ' C C' : ℝ → ℂ} {ℓ μ : ℝ}
     simp only [hz]
     rw [if_neg (not_le.2 hs1), if_pos hs0.le]
     simp [hs0.ne', h1s0.ne', hclose]
-  have key := isoperimetric_pw_le hs0.le hs1.le hzc huc hvc hzu hzv hper
+  have key := isoperimetric_pw hs0.le hs1.le hzc huc hvc hzu hzv hper
+  set m : ℂ := ∫ r in (0:ℝ)..1, z r with hm
   -- energy
   have hunorm : ∀ t ∈ Icc (0:ℝ) s, ‖u t‖ = L := by
     intro t ht
@@ -485,8 +486,40 @@ theorem concat_isoperimetric {γ γ' C C' : ℝ → ℂ} {ℓ μ : ℝ}
         ((C t).re * (C' t).im - (C t).im * (C' t).re) := by
     unfold pwArea signedArea
     rw [hA1, hA2]; ring
-  rw [hA, hE] at key
-  exact key
+  have n2 : 0 ≤ ∫ t in s..1, ‖v t - 2 * π * Complex.I * (z t - m)‖ ^ 2 :=
+    intervalIntegral.integral_nonneg hs1.le (fun _ _ => by positivity)
+  have hD1 : ∫ t in (0:ℝ)..s, ‖u t - 2 * π * Complex.I * (z t - m)‖ ^ 2
+      = s * ∫ r in (0:ℝ)..1, ‖(1 / s) • γ' r - 2 * π * Complex.I * (γ r - m)‖ ^ 2 := by
+    have : ∫ t in (0:ℝ)..s, ‖u t - 2 * π * Complex.I * (z t - m)‖ ^ 2
+        = ∫ t in (0:ℝ)..s, (fun r => ‖(1 / s) • γ' r - 2 * π * Complex.I * (γ r - m)‖ ^ 2) (t / s) := by
+      refine intervalIntegral.integral_congr fun t ht => ?_
+      rw [Set.uIcc_of_le hs0.le] at ht
+      simp only [hzl t ht, hu]
+    rw [this, intervalIntegral.integral_comp_div
+      (fun r => ‖(1 / s) • γ' r - 2 * π * Complex.I * (γ r - m)‖ ^ 2) hs0.ne']
+    simp [hs0.ne']
+  refine ⟨m, ?_⟩
+  rw [hA, hE, hD1] at key
+  linarith
+
+/-- **Concatenation.** A `C¹` arc `γ` of constant speed `ℓ` on `[0,1]` followed by a `C¹` arc `C`
+of constant speed `μ` that runs from `γ 1` back to `γ 0` is a closed curve of length `ℓ + μ`
+(piecewise `C¹`, parametrised with constant speed after the change of variable `s = ℓ/(ℓ+μ)`);
+the signed area is additive and the isoperimetric inequality holds. -/
+theorem concat_isoperimetric {γ γ' C C' : ℝ → ℂ} {ℓ μ : ℝ}
+    (hγ : ∀ t, HasDerivAt γ (γ' t) t) (hγ' : Continuous γ')
+    (hC : ∀ t, HasDerivAt C (C' t) t) (hC' : Continuous C')
+    (hjoin : C 0 = γ 1) (hclose : C 1 = γ 0) (hℓ : 0 < ℓ) (hμ : 0 < μ)
+    (hsγ : ∀ t ∈ Icc (0:ℝ) 1, ‖γ' t‖ = ℓ) (hsC : ∀ t ∈ Icc (0:ℝ) 1, ‖C' t‖ = μ) :
+    4 * π * (signedArea γ γ' + (1 / 2) * ∫ t in (0:ℝ)..1,
+        ((C t).re * (C' t).im - (C t).im * (C' t).re)) ≤ (ℓ + μ) ^ 2 := by
+  obtain ⟨m, key⟩ := concat_defect hγ hγ' hC hC' hjoin hclose hℓ hμ hsγ hsC
+  have hs0 : 0 < ℓ / (ℓ + μ) := div_pos hℓ (by linarith)
+  have hn : 0 ≤ ∫ r in (0:ℝ)..1,
+      ‖(1 / (ℓ / (ℓ + μ))) • γ' r - 2 * π * Complex.I * (γ r - m)‖ ^ 2 :=
+    intervalIntegral.integral_nonneg zero_le_one (fun _ _ => by positivity)
+  nlinarith [mul_nonneg hs0.le hn]
+
 
 /-! ### Circular arcs in real coordinates -/
 

@@ -69,14 +69,6 @@ theorem count_layouts (nJ t nX : ℕ) (htJ : t ≤ nJ) (ht1 : 0 < nJ → 1 ≤ t
     (nJ = 0 ∧ t = 0 ∧ nX = 2) ∨ (nJ = 1 ∧ t = 1 ∧ nX = 0) := by
   omega
 
-/-- Lemma `lem:G`, 'Large b': `|b| > 1.1`, `0 ≤ y ≤ 1` give `2√(π|b|/2) - y > 1.6289 > Lstar`. -/
-theorem large_b (b y : ℝ) (hb : 1.1 < |b|) (hy0 : 0 ≤ y) (hy1 : y ≤ 1) :
-    1.6289 < 2 * √(π * |b| / 2) - y ∧ Lstar < 2 * √(π * |b| / 2) - y := by
-  have hs : (1.31445 : ℝ) < √(π * |b| / 2) := by
-    rw [Real.lt_sqrt (by norm_num)]; nlinarith [pi_gt_d6]
-  have := Lstar_lt
-  constructor <;> linarith
-
 /-! ### Theorem `thm:alpha`, non-main cases -/
 
 /-- The one-arc lower bound `e(α) = min(√(πα), 1, √(π(1-α)))`. -/
@@ -97,50 +89,12 @@ lemma eArc_ge_aux (α : ℝ) (h1 : 0.2413 ≤ α) (h2 : α ≤ 0.4253) : 0.8706 
   unfold eArc
   exact lt_min (lt_min a (by norm_num)) c
 
-/-- `e(α) > 0.8706` on `[0.2413, 0.4253]`; and `e(1/3) = 1`. -/
-theorem eArc_bound (α : ℝ) (h1 : 0.2413 ≤ α) (h2 : α ≤ 0.4253) :
-    0.8706 < eArc α ∧ 2 * 0.8706 > Lstar := by
-  refine ⟨eArc_ge_aux α h1 h2, by linarith [Lstar_lt]⟩
-
-theorem eArc_third : eArc (1 / 3) = 1 := by
-  unfold eArc
-  have a : (1 : ℝ) ≤ √(π * (1 / 3)) := by
-    rw [Real.le_sqrt (by nlinarith [pi_pos])]; nlinarith [pi_gt_d6]; nlinarith [pi_pos]
-  have c : (1 : ℝ) ≤ √(π * (1 - 1 / 3)) := by
-    rw [Real.le_sqrt (by nlinarith [pi_pos])]; nlinarith [pi_gt_d6]; nlinarith [pi_pos]
-  rw [min_eq_right a, min_eq_left c]
-
 /-- Two cross-walls, unequal areas: both end faces pay `≥ e(α) > 0.8706`, so `L > 1.7412 > Lstar`. -/
 theorem cross_walls_alpha (L P1 P2 α1 α2 : ℝ) (h : L ≥ P1 + P2)
     (hα1 : 0.2413 ≤ α1) (hα1' : α1 ≤ 0.4253) (hα2 : 0.2413 ≤ α2) (hα2' : α2 ≤ 0.4253)
     (h1 : eArc α1 ≤ P1) (h2 : eArc α2 ≤ P2) : 1.7412 < L ∧ Lstar < L := by
   have := eArc_ge_aux α1 hα1 hα1'; have := eArc_ge_aux α2 hα2 hα2'; have := Lstar_lt
   constructor <;> linarith
-
-/-- Slope bound `√(2π)/(2√0.2413) < 2.552`, in the equivalent form `√(2π) < 2.552 · 2√0.2413`. -/
-theorem slope_sqrt2pi : √(2 * π) / (2 * √0.2413) < 2.552 ∧ (2.552 : ℝ) < 2.8 := by
-  refine ⟨?_, by norm_num⟩
-  have h0 : (0 : ℝ) < √0.2413 := Real.sqrt_pos.2 (by norm_num)
-  rw [div_lt_iff₀ (by positivity)]
-  have a : √(2 * π) < 2.5067 := by
-    rw [Real.sqrt_lt' (by norm_num)]; nlinarith [pi_lt_d6]
-  have b : (0.4912 : ℝ) < √0.2413 := by
-    rw [Real.lt_sqrt (by norm_num)]; norm_num
-  nlinarith
-
-/-- Slope bound `√π/(2√0.2413) < 1.805 < 2.8`. -/
-theorem slope_sqrtpi : √π / (2 * √0.2413) < 1.805 ∧ (1.805 : ℝ) < 2.8 := by
-  refine ⟨?_, by norm_num⟩
-  have h0 : (0 : ℝ) < √0.2413 := Real.sqrt_pos.2 (by norm_num)
-  rw [div_lt_iff₀ (by positivity)]
-  have a : √π < 1.7725 := by
-    rw [Real.sqrt_lt' (by norm_num)]; nlinarith [pi_lt_d6]
-  have b : (0.4912 : ℝ) < √0.2413 := by
-    rw [Real.lt_sqrt (by norm_num)]; norm_num
-  nlinarith
-
-/-- `2 · 1.7236 = 3.4472 > 2 Lstar`. -/
-theorem table_gt_two_Lstar : 2 * Lstar < 3.4472 := by linarith [Lstar_lt]
 
 /-- Area range: `|δ| ≤ 0.0919 ⇒ 1/3 + δ ∈ [0.2413, 0.4253]`. -/
 theorem area_range (δ : ℝ) (h : |δ| ≤ 0.0919) :

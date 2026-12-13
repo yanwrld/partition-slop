@@ -99,66 +99,61 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 # Lean 4 formalization: the square into three equal areas (`Sq3Proof`)
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
-`lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 201 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
-This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
+`lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`.
+`Sq3AxiomsCheck.lean` prints, for each of the 45 main theorems, exactly
+`[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`). The library has 17 files and about 5,000 lines;
+the other lemmas are helpers and are not listed. This covers the arithmetic layers and, by a computer-free
+argument (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`), Lemma 7.1 and Theorem 9.1; of the geometry, the
+isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc and the two-direction projection bound are in Lean (see below).
 
-## What is proved
+## What is proved (no hypotheses beyond those shown)
 
-| File | Theorems | Statement |
+| File | Theorem | Statement (paper section) |
 |---|---|---|
-| Constants | `Lstar_eq`, `ystar_area`, `Lstar_bounds`, `ystar_bounds` | L₃ = y* + 2·π/6, the area equation defining y*, 1.623278 < L₃ < 1.6232783 |
-| MainCase | `integral_sqrt_one_sub_sq_half`, `Y_area_integral`, `Y_arc_length`, `Y_length` | Section 3: ∫₀^{1/2}√(1−x²) = π/12 + √3/8, so the Y's bottom regions have area 1/3; each arc has length π/6 |
-| MainCase | `dido_alg`, `dido_arc`, `arcArea_eq_segment`, `arcLen_smul`, `arcArea_smul` | the algebra of Lemma 4.2 (Dido) given the isoperimetric inequality as a hypothesis; arc geometry and scaling |
-| MainCase | `hasDerivAt_hfun`, `hfun_strictMonoOn`, `hfun_surj`, `hinv`, `phi`, `phi_arc`, `phi_scale` | h is a strictly increasing bijection (0,π) → (0,∞); φ(c,A) defined through its inverse |
-| MainCase | `hasDerivAt_arcLen_theta`, `hasDerivAt_arcArea_theta`, `phi_dA_param`, `phi_dc_param` | (eq:phider) ∂_Aφ = 2 sin θ / c and ∂_cφ = cos θ, in the θ parametrization |
-| MainCase | `Phi`, `Phi_symm`, `Phi_critical_value`, `critical_dx`, `critical_dy`, `critical_db` | (eq:Phi) Φ(1−x,y,−b) = Φ(x,y,b), Φ(v*) = L₃, and the derivative arithmetic at v* in Lemma G |
+| Constants | `ystar_area`, `Lstar_bounds`, `ystar_bounds` | the area equation defining y*; 1.623278 < L₃ < 1.6232783 (Section 3) |
+| MainCase | `Y_area_integral`, `Y_arc_length`, `Y_length` | ∫₀^{1/2}√(1−x²) = π/12 + √3/8, so the Y's bottom regions have area 1/3; each arc has length π/6; the Y has length L₃ (Section 3) |
 | EasyCases | `one_arc_table`, `island_gt`, `cross_walls_gt`, `Y_one_side`, `Y_all_one_side` | Lemmas E, F and Proposition 6.1: every non-main layout has L > L₃ (L ≥ 1.7236 for a Y with two ends on one side) |
 | EasyCases | `count_layouts` | Proposition 5.1 with the Euler-formula relations as hypotheses: (n_J, t, n_×) = (0,0,2) or (1,1,0) |
-| EasyCases | `large_b` | Lemma G, large b: |b| > 1.1 ⇒ 2√(π|b|/2) − y > 1.6289 > L₃ |
-| EasyCases | `area_range`, `island_alpha`, `eArc_bound`, `cross_walls_alpha`, `sqrt2pi_lipschitz`, `eArc_lipschitz`, `alpha_Y_one_side`, `alpha_Y_all_one_side` | Theorem 9.1 outside the main case: L > L₃ − 1.4 Σ|δᵢ| |
-| Stray | `Iw_sum_ge`, `Iw_ratio`, `Gam_ge`, `region_perimeter_bound` | Section 10 Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1) |
-| Stray | `stray_budget_conn`, `stray_area_small_conn`, `stray_area_small_regions` | (2L₃ − 3)/c < 0.0919, so the stray area is below 0.0919 |
-| Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
-| Stray | `budget_lt_threshold`, `sqrt_gain_pos`, `merging_contradiction_conn`, `prop_conn_arith` | Step 3: ½√(πb) > 2.8b for 0 < b ≤ 0.0919, and the contradiction proving Proposition 10.1 |
-| Identity | `Fmin_closed_form`, `Fmin_half`, `two_Fmin_half_add` | F_min(c) = ½(arcsin c + c√(1−c²)), and 2F_min(1/2) + 2/3 = L₃ |
-| Identity | `sideF_arcsin`, `sideF_strict_min` | Proposition 12.1(1): the side bracket has its strict minimum F_min(c) at sin θ = c, on all of (0, π/2] |
-| Identity | `identity_algebra`, `Fmin_strictConcaveOn`, `Theta_pos`, `Theta_eq_zero_iff` | Proposition 12.1(2): the identity, and Θ(x) ≥ 0 with equality only at x = 1/2 |
-
-## Hypotheses that stand for unformalized geometry
-
-- `count_layouts`: the counting relations from Euler's formula and the Jordan curve theorem. It also takes "with no junction every wall is a cross-wall" (n_× = 2 + t when n_J = 0), which the paper uses implicitly.
-- `dido_alg`, `dido_arc`: the isoperimetric inequality (Lemma 4.1).
-- EasyCases layout theorems: the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ).
-- Stray: Lemma 10.2 (Lemma H; now proved in the paper by reflection and projections, whose arithmetic and projection core are in LemmaHArith and GeomProj), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 9.1 (its main case is now `alpha_main`).
-
-## Computer-free: Lemma 7.1 and Theorem 9.1 (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`)
-
-| File | Theorems | Statement |
-|---|---|---|
-| Bracket | `phi_ge_chord`, `sideF_ge_Fmin`, `bracket` | one wall, one pressure p: φ(c,\|a\|/2) − p·a ≥ F_min(pc)/p, or the wall is at least (π − arcsin pc)/p long |
-| BracketStrict | `sideF_eq_Fmin_iff`, `bracket_eq`, `stem_eq`, `side_wall_eq` | equality in the bracket bound only for the arc of half-angle arcsin(pc) |
-| Pressure | `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem` | the pressure splitting with p₁ = 2(1−x), p₂ = 1/(2(1−x)) and the bound Φ − L₃ ≥ (1−2x)²·R, R > 0 |
-| LemmaG | `lemmaG_hand` | **Lemma 7.1**: Φ(x,y,b) ≥ L₃ for 0 < x < 1, 0 < y, all b; strict if x ≠ 1/2 |
-| LemmaGEq | `lemmaG_eq`, `lemmaG_eq_iff` | equality case: Φ(x,y,b) = L₃ iff (x,y,b) = (1/2, y*, 0) |
+| Bracket | `bracket` | one wall, one pressure p: φ(c,\|a\|/2) − p·a ≥ F_min(pc)/p, or the wall is at least (π − arcsin pc)/p long (equality case: `bracket_eq`, `side_wall_eq`) |
+| LemmaG | `lemmaG_hand` | **Lemma 7.1**: Φ(x,y,b) ≥ L₃ for 0 < x < 1, 0 < y, all b; strict if x ≠ 1/2 (uses `Pressure`: the pressure splitting with p₁ = 2(1−x), p₂ = 1/(2(1−x))) |
+| LemmaG | `lemmaG_eq_iff` | equality case: Φ(x,y,b) = L₃ iff (x,y,b) = (1/2, y*, 0) |
 | LemmaG | `alpha_main` | **main case of Theorem 9.1** for all δ and any penalty K ≥ 1 |
-| Assembly, Final | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
+| EasyCases | `island_alpha`, `cross_walls_alpha`, `alpha_Y_one_side`, `alpha_Y_all_one_side` | Theorem 9.1 outside the main case, K = 1.4: L > L₃ − 1.4 Σ\|δᵢ\| (used inside `theorem_9_1_hand`; only the K = 1 versions below are listed in the axiom check) |
+| Identity | `sideF_strict_min` | Proposition 12.1(1): the side bracket has its strict minimum F_min(c) at sin θ = c, on all of (0, π/2] |
+| Identity | `identity_algebra`, `Theta_eq_zero_iff` | Proposition 12.1(2), a side result: the identity, and Θ(x) ≥ 0 with equality only at x = 1/2 (also `Fmin_closed_form`: F_min(c) = ½(arcsin c + c√(1−c²)), `Fmin_strictConcaveOn`) |
+| Stray | `region_perimeter_bound`, `stray_area_small_regions` | Section 10 Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1), so (2L₃ − 3)/c < 0.0919 and the stray area is below 0.0919 |
+| Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
+| Stray | `prop_conn_arith` | Step 3 and the contradiction proving Proposition 10.1 (arithmetic; ½√(πb) > 2.8b for 0 < b ≤ 0.0919 is `sqrt_gain_pos`) |
+| LemmaHArith | `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 10.2 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
+| LemmaHArith | `alpha_Y_one_side_K1`, `alpha_Y_all_one_side_K1`, `step3_K1` | the easy cases of Theorem 9.1 and Section 10 Step 3 with penalty K = 1 (a side result of the notes) |
+| GeomProj | `crossing` | **Lemma 4.4 (Crossing)**, for curves of bounded variation: if 1-Lipschitz projections of finitely many curves cover [0,1], their lengths sum to at least 1 |
+| GeomProj | `length_ge_two_projections`, `two_direction_length_ge_one` | the geometric core of Lemma 10.2 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 (also `crossing_measure`, `two_direction_crossing`) |
+| Isoperimetric | `isoperimetric_const_speed_abs` | **the isoperimetric inequality** 4π\|A\| ≤ ℓ² for C¹ closed curves of constant speed (Hurwitz's Fourier proof, via `wirtinger`); Lemma 4.1 for C¹ curves, without the equality case |
+| IsoperimetricGeneral | `isoperimetric_general_eVariationOn` | the same for C¹ closed curves with nonvanishing speed, with ℓ the curve's variation (`eVariationOn`; also `isoperimetric_general`, `eVariationOn_eq_integral`) |
+| Dido | `isoperimetric_const_speed_eq` | **equality case** of the isoperimetric inequality: a constant-speed C¹ closed curve with 4πA = ℓ² is a circle traversed once (Lemma 4.1 with equality) |
+| Dido | `isoperimetric_pw` | the inequality for piecewise-C¹ closed curves with an explicit defect term (also `concat_defect`, `concat_isoperimetric` for a C¹ arc closed by a second one) |
+| Dido | `dido` | **Dido's inequality** (Lemma 4.2): ℓ ≥ φ(c, \|A\|) for C¹ constant-speed arcs, A the area enclosed with the chord |
+| DidoEq | `dido_eq` | **equality clause of Dido's inequality**: a C¹ constant-speed arc with positive chord and area attaining ℓ = φ is a circular arc |
+| Reflect | `reflect_half`, `reflect_corner` | Reflection (Lemma 4.3) for one C¹ constant-speed arc: ends on a line ⇒ 2π\|A\| ≤ ℓ²; arc from one axis to the other, meeting the second at a right angle ⇒ π\|A\| ≤ ℓ². Weaker than the paper: one arc, not a union of regions; the corner case needs the right angle |
+| DidoEq | `reflect_half_eq` | equality in the half-plane reflection bound |
+| MainGeom | `main_geom_Lstar`, `main_geom_alpha` | **Section 7 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides, unfolding by reflection and `dido` give length ≥ Φ(x,y,b) (resp. Φ_δ), hence ≥ L₃ (Lemma 7.1). The `hL` field of the main-case layout is derived, not assumed (`layout_of_geom`, `layoutA_of_geom`). Remaining hypotheses: the area link (eq:areas) between the regions' areas and the signed areas, the right angle at each end, and the wall/region incidence of the layout |
+| Assembly | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
 
-| GeomPilot | `volume_image_Icc_le_eVariationOn`, `crossing` | **Lemma 4.4 (Crossing)**, for curves of bounded variation: if 1-Lipschitz projections of finitely many curves cover [0,1], their lengths sum to at least 1 |
-
-| LemmaHArith | `full_lines_bound`, `two_direction_bound`, `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 10.2 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
-| LemmaHArith | `eArc_lipschitz2`, `alpha_Y_one_side_K1`, `alpha_Y_all_one_side_K1`, `step3_K1` | Theorem 9.1's easy cases and Section 10 Step 3 with penalty K = 1 |
-
-| GeomProj | `crossing_measure`, `length_ge_two_projections`, `two_direction_crossing`, `two_direction_length_ge_one` | the geometric core of the elementary Lemma 10.2 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 |
-
-| Isoperimetric | `wirtinger`, `isoperimetric_energy`, `isoperimetric_const_speed`, `isoperimetric_const_speed_abs` | Wirtinger's inequality, and **the isoperimetric inequality** 4π\|A\| ≤ ℓ² for C¹ closed curves of constant speed (Hurwitz's Fourier proof); Lemma 4.1 for C¹ curves, without the equality case |
-| IsoperimetricGeneral | `isoperimetric_general`, `isoperimetric_general_abs`, `eVariationOn_eq_integral`, `isoperimetric_general_eVariationOn` | The isoperimetric inequality 4π\|A\| ≤ ℓ² for C¹ closed curves with nonvanishing speed (reparametrised by arc length), and length = `eVariationOn` for C¹ curves, so ℓ is the curve's variation; Lemma 4.1 for C¹ regular curves, without the equality case |
-| Dido | `isoperimetric_energy_eq`, `isoperimetric_const_speed_eq`, `isoperimetric_pw`, `concat_isoperimetric`, `chord_le_length`, `dido` | **Equality case** of the isoperimetric inequality (a constant-speed C¹ closed curve with 4πA = ℓ² is a circle traversed once: Lemma 4.1 with equality), the inequality for piecewise-C¹ curves with an explicit defect term, and **Dido's inequality** (Lemma 4.2) ℓ ≥ φ(c, \|A\|) for C¹ constant-speed arcs, A the area enclosed with the chord; equality clause in `DidoEq` |
-| Reflect | `reflect_half`, `reflect_half_signed`, `reflect_half_chord`, `reflect_corner` | Reflection (Lemma 4.3) for one C¹ constant-speed arc: ends on a line ⇒ 2π\|A\| ≤ ℓ²; arc from one axis to the other, meeting the second at a right angle ⇒ π\|A\| ≤ ℓ². Weaker than the paper: one arc, not a union of regions; the corner case needs the right angle |
-| DidoEq | `dido_eq`, `reflect_half_eq`, `concat_defect`, `const_dist` | **Equality clause of Dido's inequality** (Lemma 4.2): a C¹ constant-speed arc with positive chord and area attaining ℓ = φ is a circular arc; likewise for equality in the half-plane reflection bound |
-| MainGeom | `unfold_dido`, `wall_left`, `wall_bottom`, `wall_right`, `main_geom_Phi`, `main_geom_Lstar`, `main_geom_alpha`, `layout_of_geom` | **Section 7 from the walls**: for three C¹ constant-speed walls from a junction to the left, bottom and right sides, unfolding by reflection and `dido` give length ≥ Φ(x,y,b), hence ≥ L₃ (Lemma 7.1). So the `hL` field of the main-case layout is derived, not assumed. Remaining hypotheses: the area link (eq:areas) between the regions' areas and the signed areas, the right angle at each end, and the wall/region incidence of the layout |
+Helpers (`Pressure.lean`: `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem`; `Bracket.lean`: `phi_ge_chord`, `sideF_ge_Fmin`, `sideF_eq_Fmin_iff`) and `Identity.lean` (F_min, the side bracket) are helpers and are not listed in the axiom check.
 
 These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
+
+## Theorems whose geometric inputs are explicit hypotheses
+
+| Theorem | Hypotheses that stand for unformalized geometry |
+|---|---|
+| `count_layouts` | the counting relations from Euler's formula and the Jordan curve theorem (Proposition 5.1); it also takes "with no junction every wall is a cross-wall" (n_× = 2 + t when n_J = 0), which the paper uses implicitly |
+| `one_arc_table`, `island_gt`, `cross_walls_gt`, `Y_one_side`, `Y_all_one_side` | the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ) |
+| `region_perimeter_bound`, `stray_area_small_regions` | Lemma 10.2 (Lemma H) per region, and 2L ≥ 3 + c·A_S |
+| `prop_conn_arith` | "each moved piece shares at least ½√(πb) of wall with one neighbor" (Lemma 10.2) and Theorem 9.1 for the merged split |
+| `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | the combinatorial `Layout`/`LayoutA` fields (consequences of Lemmas 4.3–4.5, Euler count, unfolding), existence and regularity of a minimizer, and the Section 10 absorption data |
+| `main_geom_Lstar`, `main_geom_alpha` | the area link (eq:areas), the right angle at each wall end, and the wall/region incidence |
+| `lemmaH_opposite`, `lemmaH_adjacent` | the projection/area inputs of Lemma H (the case split and the full-line measure argument are hand-proved only) |
 
 ## Not formalized
 

@@ -169,13 +169,6 @@ theorem isoperimetric_const_speed {z z' : ℝ → ℂ} (hz : ∀ t, HasDerivAt z
   have := isoperimetric_energy hz hz' hper
   simpa [hspeed] using this
 
-/-- Same, with `ℓ = ∫₀¹ |z'|` the length of the curve, assuming constant speed. -/
-theorem isoperimetric_length {z z' : ℝ → ℂ} (hz : ∀ t, HasDerivAt z (z' t) t)
-    (hz' : Continuous z') (hper : z 1 = z 0)
-    (hspeed : ∀ t, ‖z' t‖ = ∫ s in (0:ℝ)..1, ‖z' s‖) :
-    4 * π * signedArea z z' ≤ (∫ s in (0:ℝ)..1, ‖z' s‖) ^ 2 :=
-  isoperimetric_const_speed hz hz' hper hspeed
-
 /-- Absolute-value form: `4π |A| ≤ ℓ²` (apply the theorem to the complex conjugate curve). -/
 theorem isoperimetric_const_speed_abs {z z' : ℝ → ℂ} (hz : ∀ t, HasDerivAt z (z' t) t)
     (hz' : Continuous z') (hper : z 1 = z 0) {ℓ : ℝ} (hspeed : ∀ t, ‖z' t‖ = ℓ) :

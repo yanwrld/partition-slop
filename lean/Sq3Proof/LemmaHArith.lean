@@ -138,12 +138,4 @@ theorem step3_K1 (b : ℝ) (hb : 0 < b) (hb' : b ≤ 0.0919) : 2 * b < √(π * 
     rw [Real.lt_sqrt (by positivity)]; nlinarith [pi_gt_d6]
   linarith
 
-/-- Break-even: `0 < b < π/16 ⇒ ½√(πb) > 2b`; and `0.0919 < π/16`. -/
-theorem step3_K1_pi16 (b : ℝ) (hb : 0 < b) (hb' : b < π / 16) : 2 * b < √(π * b) / 2 := by
-  have : 4 * b < √(π * b) := by
-    rw [Real.lt_sqrt (by positivity)]; nlinarith
-  linarith
-
-theorem pi16_gt : (0.0919 : ℝ) < π / 16 := by linarith [pi_gt_d6]
-
 end Sq3Proof
