@@ -1,0 +1,5 @@
+s*=0.122010156676718  L*=3.945702967267186  areas-pi/4 max=4.4e-16
+pressure from stationarity (dL/da_ends along s): 0.21451982674983136  (paper: 0.21452126)
+eigenvalues of Hess_{(s,u,v)} G at x*: [-7.28888366 -6.84078256 -3.61551986] (all negative: local MAX)
+in the area window [0.64,0.93]: min G-G* = -0.0197 at (s,u,v)=[0.1198 0.0601 0.0628], areas=[0.907 0.893 0.673 0.668], L-L*=-0.0177, Delta=0.230
+so L - p*(a_ends - pi/2) < L* is possible; only the penalty mu*Delta (mu=2.2) restores F >= L*.

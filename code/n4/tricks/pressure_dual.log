@@ -1,0 +1,32 @@
+== Part 1: exact constants for the AM-GM step ==
+L*=1.975592884782  u=0.461041286651  R=1.781326743048
+A - sigma*K   = -1.11e-16   (A = sigma K)
+sqrt(C/A) - u = 5.55e-17
+2 sqrt(AC) - c0 = -1.67e-16;  c0 - sigma/(2u) = 1.11e-16
+cos15-sin15 - sqrt2/2 = 0.00e+00
+s1 = 0.856359, s2 = 0.958334   (G handles s<=s1, p+q handles s>=s2)
+
+== Part 2: Lemma 7.2 reduced to beta(p,q) >= T(p,q) on [0,1]^2 ==
+min over 401^2 grid of E - T = 6.706e-07 at (0.46, 0.4625)   (u = 0.4610; 0 only at (u,u))
+min of B_k - T on the strip s1<=p+q<=s2 (B_k alone, no fallback) = 6.706e-07
+non-monotone steps of B_k in d at fixed s (expect 0): 0
+
+== Part 3: AM-GM on the diagonal: g(t)=A t + C/t - c0 >= 0 ==
+  min over t in (0.05,3): 1.1255762988326978e-09
+
+== Part 4: unequal areas (Theorem 9.1, case 6), per corner: beta^{1/4+d} + lam|d| >= T ==
+  lam=0.79, pressure cap=None: min over 200000 random (p,q,delta) of E+lam|d|-T = 6.230e-05
+  lam=0.79, pressure cap=0.79: min over 200000 random (p,q,delta) of E+lam|d|-T = 1.085e-04
+  k = 2 sigma/s is <= 0.79 exactly when s >= 0.6552; there B^a >= B^(1/4) - k|d| gives the penalty by hand
+
+== Part 5: theorem 9.1 cases (1)-(5) (alpha_cases.py) by concavity: finitely many vertex checks ==
+  island(b2)       min margin over the 13 vertices = +0.00145 at delta = (0.0, 0.0, 0.0, 0.0)
+  H/X (sumP/2)     min margin over the 13 vertices = +0.03729 at delta = (0.0, 0.0, 0.0, 0.0)
+  Y+cross          min margin over the 13 vertices = +0.22142 at delta = (0.1384, -0.1384, 0.0, 0.0)
+  two islands      min margin over the 13 vertices = +0.37475 at delta = (0.1384, -0.1384, 0.0, 0.0)
+  star             min margin over the 13 vertices = +0.60765 at delta = (0.1384, -0.1384, 0.0, 0.0)
+  path             min margin over the 13 vertices = +0.72142 at delta = (0.1384, -0.1384, 0.0, 0.0)
+  three islands    min margin over the 13 vertices = +1.01537 at delta = (0.1384, -0.1384, 0.0, 0.0)
+  random interior points: min margins {'island(b2)': 0.0056, 'two islands': 0.3748, 'three islands': 1.0159, 'star': 0.6105, 'path': 0.7239, 'Y+cross': 0.2262, 'H/X (sumP/2)': 0.0413}
+  (each >= the vertex minimum, as concavity predicts)
+  5b: mpmath interval lower bound of island(b2) margin over the 13 vertices >= +0.00145
