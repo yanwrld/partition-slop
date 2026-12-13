@@ -100,7 +100,7 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 145 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+each of the 147 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
 This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
@@ -140,6 +140,7 @@ This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.
 | BracketStrict | `sideF_eq_Fmin_iff`, `bracket_eq`, `stem_eq`, `side_wall_eq` | equality in the bracket bound only for the arc of half-angle arcsin(pc) |
 | Pressure | `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem` | the pressure splitting with p₁ = 2(1−x), p₂ = 1/(2(1−x)) and the bound Φ − L₃ ≥ (1−2x)²·R, R > 0 |
 | LemmaG | `lemmaG_hand` | **Lemma 7.1**: Φ(x,y,b) ≥ L₃ for 0 < x < 1, 0 < y, all b; strict if x ≠ 1/2 |
+| LemmaGEq | `lemmaG_eq`, `lemmaG_eq_iff` | equality case: Φ(x,y,b) = L₃ iff (x,y,b) = (1/2, y*, 0) |
 | LemmaG | `alpha_main` | **main case of Theorem 9.1** for all δ and any penalty K ≥ 1 |
 | Assembly, Final | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
 
@@ -147,7 +148,6 @@ These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,59
 
 ## Not formalized
 
-- The equality case of Lemma 7.1 at x = 1/2 is not assembled (its ingredients are in BracketStrict).
 - The isoperimetric and Dido inequalities for curves, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the torus profile behind Lemma H.
 - The remark F(0.98, 1.5) < F_min(0.98) after Proposition 12.1 (true numerically, margin ≈ 0.018).
 

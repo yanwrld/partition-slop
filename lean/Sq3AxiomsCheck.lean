@@ -146,3 +146,5 @@ import Sq3Proof
 #print axioms Sq3Proof.theorem_7_2_hand
 #print axioms Sq3Proof.theorem_9_1_hand
 #print axioms Sq3Proof.theorem_1_1_geometric
+#print axioms Sq3Proof.lemmaG_eq
+#print axioms Sq3Proof.lemmaG_eq_iff
