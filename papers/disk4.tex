@@ -54,7 +54,7 @@ Let $\D$ be the open unit disk. A \emph{partition} of $\D$ into four regions is 
 The H partition $H_{\sstar}$ of Section~\ref{sec:H} is the unique least-perimeter partition of $\D$ into four regions of area $\pi/4$, up to rotation and reflection. This is the equal-area case of Ca\~nete--Ritor\'e \cite[Conj.~5.2]{CR}.
 \end{theorem}
 
-\emph{Prior work.} For three regions of arbitrary areas the minimizer is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is open: \cite[Conj.~5.2]{CR} conjectures the minimizer for arbitrary areas, and we prove only the equal-area case. They also conjecture (Conj.~5.1) connectedness of minimizers, and report that Surface Evolver estimates at equal areas show that the competing stable configuration with an interior three-sided region is not minimizing \cite[p.~17]{CR}; the case $n_\partial=3$ of Proposition~\ref{prop:layout} proves this. Cox and Flikkema \cite{CoxFlikkema} give numerical candidates for $N$ equal areas in a disk; Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the plane, most of their paper proving connectedness; companion papers treat the square \cite{Three,Four}. The closest prior result, Ca\~nete's thesis \cite[Lemma~7.6.1]{CanThesis}, says that if the four regions are connected with areas near $\pi/4$, the minimizer has the type of the H and not that with a three-sided inner region; there the case check is not given, the competing type is assumed symmetric, connectedness is assumed, and the H is not identified within its family. We add connectedness (Corollary~\ref{cor:conn}), the case check without symmetry (Lemma~\ref{lem:topo}, Proposition~\ref{prop:layout}) and the identification of $H_{\sstar}$ (Proposition~\ref{prop:H}). Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} are the disk analogues of the half-space argument of Maggi \cite[Thms.~19.15, 19.21]{Maggi}; the contact condition $a+b=\beta_0$ is Young's law \cite[Thm.~19.8]{Maggi}, \cite[Thm.~6.10 and (6.38)]{Finn}.
+\emph{Prior work.} For three regions of arbitrary areas the minimizer is the ``standard graph'' of Ca\~nete and Ritor\'e \cite{CR}. The four-region case is open: \cite[Conj.~5.2]{CR} conjectures the minimizer for arbitrary areas, and we prove only the equal-area case. They also conjecture (Conj.~5.1) connectedness of minimizers, and report that Surface Evolver estimates at equal areas show that the competing stable configuration with an interior three-sided region is not minimizing \cite[p.~17]{CR}; the case $n_\partial=3$ of Proposition~\ref{prop:layout} proves this. Cox \cite{Cox06} and Cox and Flikkema \cite{CoxFlikkema} give numerical candidates for $N$ equal areas in a disk, and Headley and Cox \cite{HeadleyCox} for two different areas, where the $N=4$ candidate is again a straight central wall with the two smaller regions at its ends, all described as conjectural; Bogosel and Oudet \cite{BogOudet} is numerical; Paolini and Tamagnini \cite{PaoliniTamagnini} settle four equal areas in the plane, most of their paper proving connectedness; companion papers treat the square \cite{Three,Four}. As of 13 December 2026 we found no proof of the four-region disk case, for equal or general areas, in the works citing \cite{CR} (OpenAlex lists 15, Semantic Scholar 12, checked by title and, where relevant, abstract or text), in zbMATH or arXiv title/abstract searches, or elsewhere; this does not exclude unindexed or unpublished work, and the thesis \cite{CanThesis} was not re-read in this check. The closest prior result, Ca\~nete's thesis \cite[Lemma~7.6.1]{CanThesis}, says that if the four regions are connected with areas near $\pi/4$, the minimizer has the type of the H and not that with a three-sided inner region; there the case check is not given, the competing type is assumed symmetric, connectedness is assumed, and the H is not identified within its family. We add connectedness (Corollary~\ref{cor:conn}), the case check without symmetry (Lemma~\ref{lem:topo}, Proposition~\ref{prop:layout}) and the identification of $H_{\sstar}$ (Proposition~\ref{prop:H}). Lemma~\ref{lem:K} and Proposition~\ref{prop:cap} are the disk analogues of the half-space argument of Maggi \cite[Thms.~19.15, 19.21]{Maggi}; the contact condition $a+b=\beta_0$ is Young's law \cite[Thm.~19.8]{Maggi}, \cite[Thm.~6.10 and (6.38)]{Finn}.
 
 \emph{Method and labels.} We minimize $F=L+\mu\Delta$ (Definition~\ref{def:pen}), since merging stray components unbalances areas. The key tool is the concave profile $\Phi_\lambda$ of Proposition~\ref{prop:cap}; $\Phi_0=I$ is the relative isoperimetric profile of the disk. Labels: \emph{proven} (argument given here, or cited); \emph{computer-assisted (explicit)} (argument given here, ending in finitely many inequalities between closed-form numbers, checked in interval arithmetic); \emph{computer-assisted (search)} (interval branch and bound).
 
@@ -339,10 +339,10 @@ A longer version of this paper with more discussion is in the repository history
 \begin{thebibliography}{10}
 
 \bibitem{CR}
-A.~Ca\~nete and M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904. \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
+A.~Ca\~nete and M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), no.~3, 883--904. \href{https://doi.org/10.1512/iumj.2004.53.2489}{doi:10.1512/iumj.2004.53.2489}; \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
 
 \bibitem{CoxFlikkema}
-S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45. \href{https://doi.org/10.37236/317}{doi:10.37236/317}.
+S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), no.~1, \#R45. \href{https://doi.org/10.37236/317}{doi:10.37236/317}.
 
 \bibitem{mpmath}
 The mpmath development team, \emph{mpmath: a Python library for arbitrary-precision floating-point arithmetic}, version 1.3.0, 2023, \url{https://mpmath.org}.
@@ -357,22 +357,31 @@ R.~Liu and Claude, \emph{The least-perimeter partition of the square into four e
 R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
 
 \bibitem{CanThesis}
-A.~Ca\~nete, \emph{Problemas isoperim\'etricos en superficies}, PhD thesis, Universidad de Granada, 2007, \S7.6.
+A.~Ca\~nete, \emph{Problemas isoperim\'etricos en superficies}, PhD thesis, Universidad de Granada, 2007, \S7.6; \url{http://hdl.handle.net/10481/1644}.
 
 \bibitem{Finn}
-R.~Finn, \emph{Equilibrium Capillary Surfaces}, Springer, New York, 1986.
+R.~Finn, \emph{Equilibrium Capillary Surfaces}, Springer, New York, 1986. \href{https://doi.org/10.1007/978-1-4613-8584-4}{doi:10.1007/978-1-4613-8584-4}.
 
 \bibitem{Maggi}
-F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge University Press, 2012, Chapter~19.
+F.~Maggi, \emph{Sets of Finite Perimeter and Geometric Variational Problems}, Cambridge University Press, 2012, Chapter~19. \href{https://doi.org/10.1017/CBO9781139108133}{doi:10.1017/CBO9781139108133}.
 
 \bibitem{Morgan94}
-F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361.
+F.~Morgan, \emph{Soap bubbles in {$\mathbb{R}^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), no.~2, 347--361. \href{https://doi.org/10.2140/pjm.1994.165.347}{doi:10.2140/pjm.1994.165.347}.
 
 \bibitem{Osserman}
-R.~Osserman, \emph{The isoperimetric inequality}, Bull. AMS \textbf{84} (1978), 1182--1238.
+R.~Osserman, \emph{The isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf{84} (1978), no.~6, 1182--1238. \href{https://doi.org/10.1090/S0002-9904-1978-14553-4}{doi:10.1090/S0002-9904-1978-14553-4}.
 
 \bibitem{PaoliniTamagnini}
-E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1303--1331.
+E.~Paolini and A.~Tamagnini, \emph{Minimal clusters of four planar regions with the same area}, ESAIM Control Optim. Calc. Var. \textbf{24} (2018), no.~3, 1303--1331. \href{https://doi.org/10.1051/cocv/2017066}{doi:10.1051/cocv/2017066}; \href{https://arxiv.org/abs/1612.00178}{arXiv:1612.00178}.
+
+\bibitem{HeadleyCox}
+F.~Headley and S.~J. Cox, \emph{Least perimeter partition of the disc into {$N$} bubbles of two different areas}, Eur. Phys. J. E \textbf{42} (2019), no.~7, Art.~92. \href{https://doi.org/10.1140/epje/i2019-11857-0}{doi:10.1140/epje/i2019-11857-0}; \href{https://arxiv.org/abs/1901.00319}{arXiv:1901.00319}.
+
+\bibitem{Cox06}
+S.~J. Cox, \emph{Calculations of the minimal perimeter for {$N$} deformable cells of equal area confined in a circle}, Philos. Mag. Lett. \textbf{86} (2006), no.~9, 569--578. \href{https://doi.org/10.1080/09500830600929083}{doi:10.1080/09500830600929083}.
+
+\bibitem{BogOudet}
+B.~Bogosel and \'E.~Oudet, \emph{Longest minimal length partitions}, Interfaces Free Bound. \textbf{24} (2022), no.~1, 95--135. \href{https://doi.org/10.4171/ifb/468}{doi:10.4171/ifb/468}; \href{https://arxiv.org/abs/2102.02891}{arXiv:2102.02891}.
 
 \end{thebibliography}
 \endgroup
