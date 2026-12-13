@@ -103,7 +103,7 @@ lemma hasDerivAt_sideF {c θ : ℝ} (hs : sin θ ≠ 0) :
   norm_num
   linear_combination (-2 * c ^ 2 * sin θ ^ 2) * this
 
-lemma sin_sub_mul_cos_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ π / 2) : 0 < sin θ - θ * cos θ := by
+lemma sin_sub_mul_cos_pos_half {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ π / 2) : 0 < sin θ - θ * cos θ := by
   have hs : 0 < sin θ := sin_pos_of_pos_of_lt_pi h0 (by linarith [pi_pos])
   have hc : 0 ≤ cos θ := cos_nonneg_of_mem_Icc ⟨by linarith [pi_pos], h1⟩
   rcases hc.eq_or_lt with h | h
@@ -112,7 +112,7 @@ lemma sin_sub_mul_cos_pos {θ : ℝ} (h0 : 0 < θ) (h1 : θ ≤ π / 2) : 0 < si
     · rw [tan_eq_sin_div_cos, lt_div_iff₀ h] at this; linarith
     · intro e; rw [e, cos_pi_div_two] at h; exact lt_irrefl _ h
 
-lemma hasDerivAt_hfun {θ : ℝ} (hs : sin θ ≠ 0) :
+lemma hasDerivAt_hfun_id {θ : ℝ} (hs : sin θ ≠ 0) :
     HasDerivAt hfun (2 * (sin θ - θ * cos θ) / sin θ ^ 3) θ := by
   have hsin := hasDerivAt_sin θ
   have hcos := hasDerivAt_cos θ
@@ -137,7 +137,7 @@ theorem arcArea_strictMonoOn {c : ℝ} (hc : 0 < c) :
   have hd : ∀ θ ∈ Ioc (0:ℝ) (π / 2), HasDerivAt (arcArea c)
       (c ^ 2 / 4 * (2 * (sin θ - θ * cos θ) / sin θ ^ 3)) θ := by
     intro θ hθ
-    have := (hasDerivAt_hfun (sin_pos_Ioc hθ.1 hθ.2).ne').const_mul (c ^ 2 / 4)
+    have := (hasDerivAt_hfun_id (sin_pos_Ioc hθ.1 hθ.2).ne').const_mul (c ^ 2 / 4)
     have e : arcArea c = fun θ => c ^ 2 / 4 * hfun θ := by funext θ; simp [arcArea]; ring
     rw [e]; exact this
   apply strictMonoOn_of_deriv_pos (convex_Ioc _ _)
@@ -145,7 +145,7 @@ theorem arcArea_strictMonoOn {c : ℝ} (hc : 0 < c) :
   · intro θ hθ
     rw [interior_Ioc] at hθ
     rw [(hd θ ⟨hθ.1, hθ.2.le⟩).deriv]
-    have := sin_sub_mul_cos_pos hθ.1 hθ.2.le
+    have := sin_sub_mul_cos_pos_half hθ.1 hθ.2.le
     have := sin_pos_Ioc hθ.1 hθ.2.le
     positivity
 
@@ -199,7 +199,7 @@ theorem sideF_strictAntiOn {c : ℝ} (hc : 0 < c) (h1 : c < 1) :
     rw [interior_Ioc] at hθ
     have hθ' : θ ∈ Ioc 0 (arcsin c) := ⟨hθ.1, hθ.2.le⟩
     rw [(hd θ hθ').deriv]
-    have hp := sin_sub_mul_cos_pos hθ.1 (by linarith [hθ.2])
+    have hp := sin_sub_mul_cos_pos_half hθ.1 (by linarith [hθ.2])
     have hsp := sin_pos_Ioc hθ.1 (by linarith [hθ.2])
     have hlt : sin θ < c := by
       have := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [hθ.1, pi_pos]) (by linarith) hθ.2
@@ -221,7 +221,7 @@ theorem sideF_strictMonoOn {c : ℝ} (hc : 0 < c) (h1 : c < 1) :
     rw [interior_Icc] at hθ
     have hθ' : θ ∈ Icc (arcsin c) (π / 2) := ⟨hθ.1.le, hθ.2.le⟩
     rw [(hd θ hθ').deriv]
-    have hp := sin_sub_mul_cos_pos (by linarith [hθ.1]) hθ.2.le
+    have hp := sin_sub_mul_cos_pos_half (by linarith [hθ.1]) hθ.2.le
     have hsp := sin_pos_Ioc (by linarith [hθ.1]) hθ.2.le
     have hlt : c < sin θ := by
       have := sin_lt_sin_of_lt_of_le_pi_div_two (by linarith [pi_pos, arcsin_nonneg.mpr hc.le])

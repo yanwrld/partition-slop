@@ -93,3 +93,55 @@ capillary profile proposition, whose derivative identities are in `Trig`.
   and the topological layout count. Mathlib has no isoperimetric inequality.
 - The numerical values: (S1)–(S6), (M), the window vertex enumeration, the layout constants, and the
   branch and bound over the H family. These are checked in interval arithmetic by `code/disk4/v2`.
+
+---
+
+# Lean 4 formalization: the square into three equal areas (`Sq3Proof`)
+
+Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
+`lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
+each of the 105 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+This covers the arithmetic layers only: the geometry and the two computer checks are not formalized (see below).
+
+## What is proved
+
+| File | Theorems | Statement |
+|---|---|---|
+| Constants | `Lstar_eq`, `ystar_area`, `Lstar_bounds`, `ystar_bounds` | L₃ = y* + 2·π/6, the area equation defining y*, 1.623278 < L₃ < 1.6232783 |
+| MainCase | `integral_sqrt_one_sub_sq_half`, `Y_area_integral`, `Y_arc_length`, `Y_length` | Section 3: ∫₀^{1/2}√(1−x²) = π/12 + √3/8, so the Y's bottom regions have area 1/3; each arc has length π/6 |
+| MainCase | `dido_alg`, `dido_arc`, `arcArea_eq_segment`, `arcLen_smul`, `arcArea_smul` | the algebra of Lemma 4.2 (Dido) given the isoperimetric inequality as a hypothesis; arc geometry and scaling |
+| MainCase | `hasDerivAt_hfun`, `hfun_strictMonoOn`, `hfun_surj`, `hinv`, `phi`, `phi_arc`, `phi_scale` | h is a strictly increasing bijection (0,π) → (0,∞); φ(c,A) defined through its inverse |
+| MainCase | `hasDerivAt_arcLen_theta`, `hasDerivAt_arcArea_theta`, `phi_dA_param`, `phi_dc_param` | (eq:phider) ∂_Aφ = 2 sin θ / c and ∂_cφ = cos θ, in the θ parametrization |
+| MainCase | `Phi`, `Phi_symm`, `Phi_critical_value`, `critical_dx`, `critical_dy`, `critical_db` | (eq:Phi) Φ(1−x,y,−b) = Φ(x,y,b), Φ(v*) = L₃, and the derivative arithmetic at v* in Lemma G |
+| EasyCases | `one_arc_table`, `island_gt`, `cross_walls_gt`, `Y_one_side`, `Y_all_one_side` | Lemmas E, F and Proposition 6.1: every non-main layout has L > L₃ (L ≥ 1.7236 for a Y with two ends on one side) |
+| EasyCases | `count_layouts` | Proposition 5.1 with the Euler-formula relations as hypotheses: (n_J, t, n_×) = (0,0,2) or (1,1,0) |
+| EasyCases | `large_b` | Lemma G, large b: |b| > 1.1 ⇒ 2√(π|b|/2) − y > 1.6289 > L₃ |
+| EasyCases | `area_range`, `island_alpha`, `eArc_bound`, `cross_walls_alpha`, `sqrt2pi_lipschitz`, `eArc_lipschitz`, `alpha_Y_one_side`, `alpha_Y_all_one_side` | Theorem 10.1 outside the main case: L > L₃ − 1.4 Σ|δᵢ| |
+| Stray | `Iw_sum_ge`, `Iw_ratio`, `Gam_ge`, `region_perimeter_bound` | Section 11 Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1) |
+| Stray | `stray_budget_conn`, `stray_area_small_conn`, `stray_area_small_regions` | (2L₃ − 3)/c < 0.0919, so the stray area is below 0.0919 |
+| Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
+| Stray | `budget_lt_threshold`, `sqrt_gain_pos`, `merging_contradiction_conn`, `prop_conn_arith` | Step 3: ½√(πb) > 2.8b for 0 < b ≤ 0.0919, and the contradiction proving Proposition 11.1 |
+| Identity | `Fmin_closed_form`, `Fmin_half`, `two_Fmin_half_add` | F_min(c) = ½(arcsin c + c√(1−c²)), and 2F_min(1/2) + 2/3 = L₃ |
+| Identity | `sideF_arcsin`, `sideF_strict_min` | Proposition 12.1(1): the side bracket has its strict minimum F_min(c) at sin θ = c, on all of (0, π/2] |
+| Identity | `identity_algebra`, `Fmin_strictConcaveOn`, `Theta_pos`, `Theta_eq_zero_iff` | Proposition 12.1(2): the identity, and Θ(x) ≥ 0 with equality only at x = 1/2 |
+
+## Hypotheses that stand for unformalized geometry
+
+- `count_layouts`: the counting relations from Euler's formula and the Jordan curve theorem. It also takes "with no junction every wall is a cross-wall" (n_× = 2 + t when n_J = 0), which the paper uses implicitly.
+- `dido_alg`, `dido_arc`: the isoperimetric inequality (Lemma 4.1).
+- EasyCases layout theorems: the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ).
+- Stray: Lemma H (the torus isoperimetric profile of Howards–Hutchings–Morgan), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 10.1 (computer-assisted) in its main case.
+
+## Not formalized
+
+- Lemma G (Φ ≥ L₃): the branch and bound away from v* and the Hessian bound on N. `Phi` is not proved smooth or convex; the critical-point statements are the paper's derivative arithmetic.
+- The main case of Theorem 10.1 (five-variable branch and bound).
+- The isoperimetric and Dido inequalities for curves, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the torus profile behind Lemma H.
+- The remark F(0.98, 1.5) < F_min(0.98) after Proposition 12.1 (true numerically, margin ≈ 0.018).
+
+So these files check the arithmetic of the proof of Theorem 1.1 but do not prove it.
+
+## Notes on the paper found while formalizing
+
+- Lemma F and the Lemma E table write 2√(π/3) = 2.0467 and "L ≥ 2.0467"; the value is 2.046653…, so the lower bound should read 2.0466. Harmless (only > L₃ is used).
+- No other numerical constant or formula checked was wrong.
