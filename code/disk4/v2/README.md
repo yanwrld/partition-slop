@@ -1,6 +1,6 @@
-# Disk, four equal areas: second implementation (revision 4)
+# Disk, four equal areas: second implementation (revision 4; numbering unchanged in the condensed revision 5)
 
-Written from the formulas in `papers/disk4.tex` (revision 4); it imports nothing from `code/disk4/`.
+Written from the formulas in `papers/disk4.tex` (revision 4, condensed in revision 5); it imports nothing from `code/disk4/`.
 Interval arithmetic is mpmath's `iv` type (tested with mpmath 1.3.0).
 
 | Command | Log | What it checks |

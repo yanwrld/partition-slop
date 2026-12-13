@@ -1,4 +1,4 @@
-"""Constant chain for Sections 9-10 of papers/square3.tex with the main case at K=1.
+"""Constant chain for Sections 8-9 of papers/square3.tex (Sections 9-10 of the long version, git commit 6ca82d6~1) with the main case at K=1.
 Numerical (floating point) except where noted; all inequalities are 1-2 variable and could be certified.
 """
 import numpy as np

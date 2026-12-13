@@ -1,6 +1,6 @@
 import Mathlib
 /-!
-# Geometric pilot: Lemma 4.4 ("Crossing") in a concrete model
+# Geometric pilot: Lemma 4.4 ("Crossing", long version, git 6ca82d6~1) in a concrete model
 
 A finite family of curves `γ i : ℝ → E` (parametrised on `[0,1]`, continuous there) whose
 images under a `1`-Lipschitz projection `π : E → ℝ` cover `[0,1]` has total length (variation)
@@ -32,7 +32,7 @@ theorem volume_image_Icc_le_eVariationOn {f : ℝ → ℝ} {a b : ℝ} (hab : a 
         exact ENNReal.ofReal_le_ofReal (le_abs_self _)
     _ ≤ eVariationOn f (Icc a b) := eVariationOn.edist_le f hy hx
 
-/-- **Crossing (Lemma 4.4), concrete model.**  If finitely many curves, continuous on `[0,1]`,
+/-- **Crossing (Lemma 4.4 of the long version, git 6ca82d6~1), concrete model.**  If finitely many curves, continuous on `[0,1]`,
 have images whose `1`-Lipschitz projection `π` covers `[0,1]`, then their lengths sum to
 at least `1`. -/
 theorem crossing {E : Type*} [PseudoEMetricSpace E] {ι : Type*} (s : Finset ι)

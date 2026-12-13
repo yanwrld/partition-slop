@@ -74,7 +74,7 @@ lemma sqrtpi_lt : √π < (1.772454 : ℝ) := by
 lemma sqrt_pi_half_gt : (1.253314 : ℝ) < √(π / 2) := by
   rw [Real.lt_sqrt (by norm_num)]; nlinarith [pi_gt_d6]
 
-/-! ### Section 6: every layout other than the main case is longer than `P0`. -/
+/-! ### Section 5: every layout other than the main case is longer than `P0`. -/
 
 /-- One island, or two coincident boundary points: `5√π/4 > P0`. -/
 theorem island_one : P0 < 5 * √π / 4 := by nlinarith [P0_lt, sqrtpi_gt]
@@ -100,7 +100,7 @@ theorem h_pattern_a : P0 < √(π / 2) + √π / 2 := by
 theorem h_pattern_b : P0 < (√π / 2 + √π / 2 + 1 + √(π / 2)) / 2 := by
   nlinarith [P0_lt, sqrtpi_gt, sqrt_pi_half_gt]
 
-/-! ### Section 9: the stray-area budget and the merging inequality. -/
+/-! ### Section 8: the stray-area budget and the merging inequality. -/
 
 /-- The slope `c = 8 h(1/8) = 8√π(√2/2 - 1/2)`. -/
 noncomputable def cS : ℝ := 8 * √π * (√2 / 2 - 1 / 2)

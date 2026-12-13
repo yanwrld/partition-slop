@@ -3,7 +3,7 @@ import Sq3Proof.IsoperimetricGeneral
 import Sq3Proof.DidoChain
 
 /-!
-# Reflection lemma (C¹ version of Lemma 4.3 of `square3.tex`)
+# Reflection lemma (C¹ version of Lemma 3.3 of `square3.tex`)
 
 * `reflect_half`: a `C¹` constant-speed arc with both ends on the real axis satisfies
   `2π |A| ≤ ℓ²`, where `A = signedArea γ γ'` (the chord term of `dido` vanishes).

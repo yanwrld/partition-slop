@@ -1,5 +1,7 @@
 # Pressure duality for the square into 4: Lemma 7.2 by hand, and the last computer check by concavity
 
+> Numbering note: the section, lemma and theorem numbers in this note are those of the long version of `papers/square4.tex` (git commit `6ca82d6~1`). In the condensed revision 4: Lemma 7.1 (corner lemma) is Lemma 6.1, Lemma 7.2 is Lemma 6.2, Theorem 9.1 is Theorem 8.1, Theorem A (3.2) is Theorem 2.1, Sections 6, 7, 9 are Sections 5, 6, 8. Section 10 (calibration route) and Figure 7 do not exist in the condensed paper.
+
 Status: **sketched hand proofs** (argued here, not refereed) for (A) Lemma 7.2 and (B) the main case of Theorem 9.1 for
 s >= 0.655; **numerical** for the rest of (B); **sketched** for (C). `pressure_dual.py` (log `pressure_dual.log`)
 re-checks every constant and inequality below in floating point, and (C) once more in mpmath interval arithmetic.

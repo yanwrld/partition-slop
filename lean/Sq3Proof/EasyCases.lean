@@ -1,9 +1,9 @@
 /-
   Easy cases of the three-way equal-area split (`papers/square3.tex`):
-  Lemma 4.2 (`lem:E`, one-arc table), Lemma `lem:F` (islands), Section 5 (`prop:count`, counting),
-  Section 6 (`prop:ruleout`, the easy cases), the 'Large b' step of Lemma `lem:G`, and the
+  Lemma 3.4 (`lem:E`, one-arc table), Lemma `lem:F` (islands; long version, git 6ca82d6~1), Section 4 (`prop:count`, counting),
+  Section 5 (`prop:ruleout`, the easy cases), the 'Large b' step of Lemma `lem:G`, and the
   non-main-case parts of Theorem `thm:alpha` (unequal areas).
-  The geometric inputs (Lemmas A, C, D, Euler's formula, ...) are NOT formalized; their
+  The geometric inputs (Lemmas A, C, D (D: long version), Euler's formula, ...) are NOT formalized; their
   consequences are taken as explicit hypotheses.
 -/
 import Sq3Proof.Constants
@@ -36,12 +36,12 @@ theorem one_arc_table :
 theorem island_gt : Lstar < 2 * √(π / 3) := by
   have := sqrt_pi3_gt; have := Lstar_lt; linarith
 
-/-- Section 6, two cross-walls: `L ≥ 1 + 1 = 2 > Lstar`. -/
+/-- Section 5, two cross-walls: `L ≥ 1 + 1 = 2 > Lstar`. -/
 theorem cross_walls_gt (L P1 P2 : ℝ) (h : L ≥ P1 + P2) (h1 : 1 ≤ P1) (h2 : 1 ≤ P2) :
     Lstar < L := by
   have := Lstar_lt; linarith
 
-/-- Section 6, Y with two ends on one closed side, third end off the segment `σ`: `2L ≥ P1+P2+P3`
+/-- Section 5, Y with two ends on one closed side, third end off the segment `σ`: `2L ≥ P1+P2+P3`
 (eq. `eq:2L`) with `P1 ≥ √(2π/3)` (Lemma C) and `P2, P3 ≥ 1` (Lemma E) gives `L ≥ 1.7236 > Lstar`. -/
 theorem Y_one_side (L P1 P2 P3 : ℝ) (h : 2 * L ≥ P1 + P2 + P3)
     (h1 : √(2 * π / 3) ≤ P1) (h2 : 1 ≤ P2) (h3 : 1 ≤ P3) :
@@ -49,14 +49,14 @@ theorem Y_one_side (L P1 P2 P3 : ℝ) (h : 2 * L ≥ P1 + P2 + P3)
   have := sqrt_2pi3_gt; have := Lstar_lt
   constructor <;> linarith
 
-/-- Section 6, Y with all three ends on one closed side: `2L ≥ 2√(2π/3) + 1`. -/
+/-- Section 5, Y with all three ends on one closed side: `2L ≥ 2√(2π/3) + 1`. -/
 theorem Y_all_one_side (L P1 P2 P3 : ℝ) (h : 2 * L ≥ P1 + P2 + P3)
     (h1 : √(2 * π / 3) ≤ P1) (h2 : √(2 * π / 3) ≤ P2) (h3 : 1 ≤ P3) :
     1.9472 ≤ L ∧ Lstar < L := by
   have := sqrt_2pi3_gt; have := Lstar_lt
   constructor <;> linarith
 
-/-- Section 5, `prop:count`. `nJ` junctions, `t` components of the junction forest, `nX` cross-walls.
+/-- Section 4, `prop:count`. `nJ` junctions, `t` components of the junction forest, `nX` cross-walls.
 From Euler's formula (`n_W = nJ + 2`) the number of walls from a junction to `∂Q` is `2 + t - nX`
 (`hX` says it is nonnegative); the forest has `nJ - t` edges (`htJ : t ≤ nJ`, forest with `t`
 components; `ht1`: `t ≥ 1` if `nJ ≥ 1`). Every junction has degree `≥ 3`: `hdeg` is

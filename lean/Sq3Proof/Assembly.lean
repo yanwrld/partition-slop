@@ -3,7 +3,7 @@
 
   No geometry is formalized here.  A class-`A` split is replaced by its *combinatorial type*
   (`Layout`, `LayoutA`), carrying exactly the numerical consequences of the geometric lemmas
-  (Lemmas A, C, E, F, Euler count, the unfolding of Section 7 ...) as fields.  Everything that
+  (Lemmas A, C, E, F (F: long version, git 6ca82d6~1), Euler count, the unfolding of Section 6 ...) as fields.  Everything that
   is proved (EasyCases, Stray, MainCase) is then chained, and the two main-case inequalities
   (Lemma G, main case of Theorem alpha) enter as explicit `∀`-hypotheses, discharged at the end of this
   file by the hand proofs of `LemmaG.lean`.
@@ -20,7 +20,7 @@ namespace Sq3Proof
 terms (an alias of `PhiA` from `LemmaG`). -/
 noncomputable def PhiAlpha (α1 α2 x y b : ℝ) : ℝ := PhiA α1 α2 x y b
 
-/-- Statement of Lemma `lem:G` (Section 7): `Φ ≥ Lstar` on the open unit square. -/
+/-- Statement of Lemma `lem:G` (Section 6): `Φ ≥ Lstar` on the open unit square. -/
 def LemmaGStmt : Prop :=
   ∀ {x y b : ℝ}, 0 < x → x < 1 → 0 < y → y < 1 → Lstar ≤ Phi x y b
 
@@ -32,17 +32,17 @@ def AlphaMainStmt : Prop :=
 /-! ### Combinatorial types, equal areas (Theorem `thm:classA`) -/
 
 /-- Combinatorial type of a class-`A` split of total wall length `L` into three regions of area
-`1/3` (Sections 4-7).  Each constructor records, as fields, the *consequences* of the geometric
+`1/3` (Sections 3-6).  Each constructor records, as fields, the *consequences* of the geometric
 lemmas for that type; none of these fields is proved here.  `Layout` is produced by the geometric
-classification `Prop. count` (Euler's formula) + Section 6 case analysis. -/
+classification `Prop. count` (Euler's formula) + Section 5 case analysis. -/
 inductive Layout (L : ℝ) : Type
-  /-- A region is an island (a closed wall curve bounding one region).  Field: Lemma `lem:F`
+  /-- A region is an island (a closed wall curve bounding one region).  Field: Lemma `lem:F` (long version, git 6ca82d6~1; islands are inside Prop. 5.1 now)
   (isoperimetric inequality for the island of area `1/3`): `L ≥ 2√(π/3)`. -/
   | island (hL : 2 * √(π / 3) ≤ L)
   /-- Two cross-walls (Prop. `prop:count`, `nJ = 0`).  Fields: `L ≥ P₁ + P₂` (the walls are
   disjoint) and `Pᵢ ≥ 1` (Lemma `lem:E`, one-arc table). -/
   | crossWalls (P1 P2 : ℝ) (hL : L ≥ P1 + P2) (h1 : 1 ≤ P1) (h2 : 1 ≤ P2)
-  /-- A Y with two ends on a closed side, third end off it (Section 6).  Fields: `2L ≥ ΣPᵢ`
+  /-- A Y with two ends on a closed side, third end off it (Section 5).  Fields: `2L ≥ ΣPᵢ`
   (`eq:2L`, each wall borders two regions), `P₁ ≥ √(2π/3)` (Lemma `lem:C`, region touching the
   side at two corner-like ends), `P₂, P₃ ≥ 1` (Lemma `lem:E`). -/
   | yOneSide (P1 P2 P3 : ℝ) (hL : 2 * L ≥ P1 + P2 + P3) (h1 : √(2 * π / 3) ≤ P1)
@@ -51,9 +51,9 @@ inductive Layout (L : ℝ) : Type
   (Lemma `lem:C`), `P₃ ≥ 1` (Lemma `lem:E`). -/
   | yAllOneSide (P1 P2 P3 : ℝ) (hL : 2 * L ≥ P1 + P2 + P3) (h1 : √(2 * π / 3) ≤ P1)
       (h2 : √(2 * π / 3) ≤ P2) (h3 : 1 ≤ P3)
-  /-- Main case (Section 7): Y with ends on three different sides.  After the unfolding/Dido
+  /-- Main case (Section 6): Y with ends on three different sides.  After the unfolding/Dido
   argument, the junction `(x,y)` and the area `b` lie in the open unit square (`b` real) and
-  `L ≥ Φ(x,y,b)` (`eq:Phi`; Lemma `lem:D` + unfolding + area constraints). -/
+  `L ≥ Φ(x,y,b)` (`eq:Phi`; Lemma `lem:D` (long version) + unfolding + area constraints). -/
   | yThreeSides (x y b : ℝ) (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) (hy1 : y < 1)
       (hL : Phi x y b ≤ L)
 
@@ -132,7 +132,7 @@ theorem theorem_9_1 (alpha_main : AlphaMainStmt) {L δ1 δ2 δ3 : ℝ}
 
 /-! ### Theorem 1.1, skeleton -/
 
-/-- Abstract data of Section 10-11.  `Split` is the type of splits of the square into three regions of
+/-- Abstract data of Sections 9-10.  `Split` is the type of splits of the square into three regions of
 area `1/3` (class `𝒜'`, i.e. the regularity class of Prop. `prop:regularity`, is the predicate
 `inA'`; `inA` is class `𝒜`, regions connected & tidy).  `len` is the total interior wall length. -/
 structure SplitData where
@@ -146,13 +146,13 @@ structure SplitData where
 /-- Theorem `thm:main`, logical skeleton.  Hypotheses (every one is geometric/analytic and NOT proved
 here):
 
-* `hY` : the Y is a split of length `Lstar` (Section 3; `Y_length`, `Y_area_integral` in `MainCase`
+* `hY` : the Y is a split of length `Lstar` (Section 2; `Y_length`, `Y_area_integral` in `MainCase`
   prove the length and area computation).
 * `hmin` : a minimizer exists and lies in `𝒜'` (Prop. `prop:regularity`, cited regularity theory).
 * `hlayout` : every split in class `𝒜` has a combinatorial `Layout` of its own length
-  (Prop. `prop:count`, Lemmas A, C, D, E, F, unfolding/Dido of Section 7).
+  (Prop. `prop:count`, Lemmas A, C, D, E, F (D, F: long version, git 6ca82d6~1), unfolding/Dido of Section 6).
 * `hconnA` : an `𝒜'` split with connected regions is in `𝒜`.
-* `hdisc` : the structure of Section 10 (Steps 1-3 of Prop. `prop:conn`): for an `𝒜'` split `E` with a
+* `hdisc` : the structure of Section 9 (Steps 1-3 of Prop. `prop:conn`): for an `𝒜'` split `E` with a
   disconnected region there are `m ≥ 1` absorbed stray pieces of areas `bₖ ∈ (0, A_S]`, removed
   wall lengths `ℓₖ ≥ ½√(π bₖ)` (Lemma H), a merged split `Ê` of class `𝒜` of length `Lf` with
   areas `1/3+δᵢ`, `|δᵢ| ≤ 0.0919`, `Σδᵢ = 0`, `Σ|δᵢ| ≤ 2 Σ bₖ` (Step 2), `L = Lf + Σ ℓₖ`, and the
@@ -188,29 +188,29 @@ theorem theorem_1_1_skeleton (D : SplitData)
     theorem_7_2 lemmaG_hand (hlayout E0 (hconnA E0 hE0A' hconnE0))
   exact ⟨fun E => hge.trans (hE0min E), le_antisymm hmin_le hge⟩
 
-/-! ### Theorems 7.2, 9.1 and 1.1 without computer-assisted input -/
+/-! ### Theorems 6.2, 8.1 and 1.1 without computer-assisted input -/
 
 section
 open Real
 
-/-- Lemma 7.1 (`lem:G`), proved without computer assistance. -/
+/-- Lemma 6.1 (`lem:G`), proved without computer assistance. -/
 theorem lemmaG_stmt : LemmaGStmt := fun hx0 hx1 hy0 _ => (lemmaG_hand hx0 hx1 hy0).1
 
-/-- Main case of Theorem 9.1 (`thm:alpha`), proved without computer assistance. -/
+/-- Main case of Theorem 8.1 (`thm:alpha`), proved without computer assistance. -/
 theorem alphaMain_stmt : AlphaMainStmt := fun hK hx0 hx1 hy0 _ => alpha_main hK hx0 hx1 hy0
 
-/-- Theorem 7.2 (tidy splits) with no computer-assisted input. -/
+/-- Theorem 6.2 (tidy splits) with no computer-assisted input. -/
 theorem theorem_7_2_hand {L : ℝ} (lay : Layout L) : Lstar ≤ L := theorem_7_2 lemmaG_stmt lay
 
-/-- Theorem 9.1 (unequal areas) with no computer-assisted input. -/
+/-- Theorem 8.1 (unequal areas) with no computer-assisted input. -/
 theorem theorem_9_1_hand {L δ1 δ2 δ3 : ℝ} (hsum : δ1 + δ2 + δ3 = 0)
     (hδ1 : |δ1| ≤ 0.0919) (hδ2 : |δ2| ≤ 0.0919) (hδ3 : |δ3| ≤ 0.0919)
     (lay : LayoutA L δ1 δ2 δ3) : Lstar - 1.4 * (|δ1| + |δ2| + |δ3|) ≤ L :=
   theorem_9_1 alphaMain_stmt hsum hδ1 hδ2 hδ3 lay
 
 /-- Theorem 1.1, from geometric hypotheses only: no computer-assisted input remains. The hypotheses
-(existence and regularity of a minimizer, the layout analysis of Sections 4–7, and the absorption data
-of Section 10) are described in `theorem_1_1_skeleton`. -/
+(existence and regularity of a minimizer, the layout analysis of Sections 3–6, and the absorption data
+of Section 9) are described in `theorem_1_1_skeleton`. -/
 theorem theorem_1_1_geometric (D : SplitData)
     (Y : D.Split) (hY : D.len Y = Lstar)
     (E0 : D.Split) (hE0A' : D.inA' E0) (hE0min : ∀ E, D.len E0 ≤ D.len E)

@@ -1,4 +1,4 @@
-"""Numerical checks for the pressure-duality route to Lemma 7.1 and the main case of Theorem 9.1
+"""Numerical checks for the pressure-duality route to Lemma 6.1 and the main case of Theorem 8.1
 (square into 3). See PRESSURE_DUAL.md. Plain floating point: these are NUMERICAL checks, not a proof.
 Run: python3 pressure_dual.py   (needs only the standard library)."""
 import math, random
@@ -46,7 +46,7 @@ print(f"min (G(x,0)-L)/(x-1/2)^2  = {r0:.5f}")
 print(f"min (G(x,Y0)-L)/(x-1/2)^2 = {r1:.5f}")
 print(f"both decreasing in x on (0,1/2): {mono}")
 print(f"smallest L in a 'bracket fails' case: {fail_len:.4f} > L = {L:.4f}")
-print(f"max pressure {max(pressures(1e-9)):.3f} <= 2.8 (Theorem 9.1 penalty)")
+print(f"max pressure {max(pressures(1e-9)):.3f} <= 2.8 (Theorem 8.1 penalty)")
 
 random.seed(3); viol = 0
 for _ in range(100000):

@@ -20,6 +20,6 @@ The reports use the project's working folder names, and cite section and theorem
 | `square/proof/` | `code/n4/` |
 | `square/verify/` | `reviews/` |
 
-The v1 and v2 papers the reports refer to are superseded by the revision 3 papers in `papers/`. The reports are kept unchanged as a historical record.
+The v1 and v2 papers the reports refer to are superseded by the current condensed papers in `papers/` (square3 revision 5, square4 revision 4, disk4 revision 5); the longer versions that the later reports refer to are in git history, commit `6ca82d6~1`. The reports are kept unchanged as a historical record.
 - `disk4_rev4_geometry_2026-12-12.md`: adversarial check of every geometric and topological step of disk revision 4, by a separate Claude session. Nothing broken; five local fixes (scope, the cycle and symmetrization lemmas, one deduction, one lemma statement) and some cosmetic items, all applied in revision 4.
 - `disk4_rev4_literature_2026-12-12.md`: literature sweep for disk revision 4 (2004 to December 2026). No earlier proof found; Cañete's 2007 thesis has the connected case under extra assumptions, and the new lemmas are disk analogues of textbook half-space capillarity results (Maggi ch. 19, Finn ch. 6).

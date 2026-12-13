@@ -1,5 +1,5 @@
 /-
-  Section 12 of `papers/square3.tex` ("An exact identity", Proposition `prop:identity`).
+  Section 12 of the long version of `papers/square3.tex` (git commit 6ca82d6~1; "An exact identity", Proposition `prop:identity`, not in the condensed paper).
   Not used in the main proof.
 -/
 import Sq3Proof.Constants
@@ -11,7 +11,7 @@ open Real intervalIntegral Set
 
 namespace Sq3Proof
 
-/-- `F_min(c) = ∫₀^c √(1-t²) dt` (Section 12, `prop:identity`). -/
+/-- `F_min(c) = ∫₀^c √(1-t²) dt` (Section 12 of the long version, `prop:identity`). -/
 noncomputable def Fmin (c : ℝ) : ℝ := ∫ t in (0:ℝ)..c, √(1 - t ^ 2)
 
 lemma continuous_sqrt_one_sub : Continuous fun t : ℝ => √(1 - t ^ 2) := by fun_prop

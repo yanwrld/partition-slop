@@ -1,5 +1,5 @@
 /-
-  Pressure/dual argument (hand proof of Lemma 7.1 of the paper, replacing a computer check).
+  Pressure/dual argument (hand proof of Lemma 6.1 of the paper, replacing a computer check).
 -/
 import Sq3Proof.Identity
 

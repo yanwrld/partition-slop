@@ -2,7 +2,7 @@
 
 Each line checks one inequality between closed-form numbers, enclosed in
 interval arithmetic.  The proofs that reduce the claims to these inequalities
-are in the paper (Section 5 and 6); numbering follows the paper.
+are in the paper (Section 5 of the condensed paper); numbering follows the paper.
 """
 import sys, os, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

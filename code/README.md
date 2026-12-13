@@ -27,30 +27,31 @@ that log.
 
 ## Square into 3 (`n3/`)
 
-Since revision 4 of `papers/square3.pdf`, Lemma 7.1 and Theorem 9.1 are proved by hand (pressure duality); the three checks below are **not required**. They are kept as an independent numerical confirmation (ball arithmetic) of the same inequalities.
+Since revision 4 of `papers/square3.pdf` (Lemma 6.1 and Theorem 8.1 in the condensed revision 5; Lemma 7.1 and Theorem 9.1 in the long version, git commit `6ca82d6~1`), they are proved by hand (pressure duality); the three checks below are **not required**. They are kept as an independent numerical confirmation (ball arithmetic) of the same inequalities.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
-| Lemma 7.1 away from the Y | `python3 cert_far.py 0.02 far_run.log` | `'fail': 0` | 2 s |
+| Lemma 6.1 away from the Y | `python3 cert_far.py 0.02 far_run.log` | `'fail': 0` | 2 s |
 | Hessian on the box around the Y | `python3 cert_local.py 0.02 local_run.log` | `'fails': 0` | 15 s |
 | Constants of the connectedness section | `cd conn && python3 constants.py` | all `True` | seconds |
-| Unequal areas, main case (Theorem 9.1) | `cd conn && python3 cert_alpha.py 1.4 0.092 alpha_run.log` | `'fail': 0` | 50 s |
+| Unequal areas, main case (Theorem 8.1) | `cd conn && python3 cert_alpha.py 1.4 0.092 alpha_run.log` | `'fail': 0` | 50 s |
 
 `dido.py` holds the certified Dido bounds used by all three; `conn/constants.py` is a numerical print-out of the constants of the connectedness section. Not part of the proof: `sanity_far.py`,
 `relax.py`, `hess_num.py`, `conn/explore_alpha.py`, `tricks/`.
 
 ## Square into 4 (`n4/`)
 
-The paper's proof needs one computer check, `alpha_cases.py` (Theorem 9.1, every layout except the main
-case). Its shorter route (Section 10) handles the main case by calibration, with no computer. The other
-three checks prove the main case by the original route and are kept as an independent confirmation.
+The condensed paper (revision 4) uses the checks of Lemma 6.2 (two parts) and of Theorem 8.1 (`alpha_cases.py` for every layout
+except the main case, `verify_alpha.py` for the main case). The long version (git commit `6ca82d6~1`) had a shorter route (its
+Section 10) that handled the main case of Theorem 8.1 by calibration with no computer, leaving only `alpha_cases.py`; that route is
+not in the condensed paper, so `verify_alpha.py` is needed there.
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
-| Lemma 7.2, part 1 (original route) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
-| Lemma 7.2, part 2 (original route) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
-| Theorem 9.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,549 boxes | 2 min |
-| Theorem 9.1, main case (original route) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
+| Lemma 6.2, part 1 (original route) | `python3 verify.py 0.02` | `RESULT True`, 393,175 boxes | 3 min |
+| Lemma 6.2, part 2 (original route) | `python3 -c "import local4; print(local4.check_adaptive(0.02,160))"` | `(True, ...)`, 35,544 sub-squares | minutes |
+| Theorem 8.1, all layouts but the main case (needed) | `python3 alpha_cases.py` | `RESULT True`, 23,549 boxes | 2 min |
+| Theorem 8.1, main case (needed in the condensed paper) | `python3 verify_alpha.py 0.01` | `RESULT True`, 713,621 boxes | about 30 min |
 | Symbolic identities | `python3 symcheck.py` | the four lines with a minus sign print `0` | seconds |
 
 Logs: `final_run.log`, `local4_run.log`, `alpha_cases.log`, `verify_alpha_run.log` (`alpha_run.log` is an
@@ -73,25 +74,26 @@ layouts are in `results.json` and `nN_layouts.pkl`.
 
 ## Disk into 4 (`disk4/`)
 
-Statuses follow `papers/disk4.pdf`: Theorem 4.1 (the H is optimal if regions are connected),
-Theorem 5.2 and Theorem 6.4 are computer-assisted, and Theorem 7.2 (the H is the unique least-perimeter
+Statuses follow the condensed `papers/disk4.pdf` (revision 5): Proposition 3.1, Theorem 5.2 and Proposition 5.10 are
+computer-assisted, and Theorem 1.1 (the H is the unique least-perimeter
 partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted (Lemma K uses circular symmetrization for sets of finite perimeter,
 Cagnetti–Perugini–Stöger, Calc. Var. 2020, Theorem 1.1 with n = 2). It has not been independently
-refereed. Theorem 7.2 reuses most of the checks below.
+refereed. Theorem 1.1 uses the checks of `v2/` (a second implementation, written from the formulas of the paper) and, as an earlier
+implementation of the same inequalities, most of the checks below. Scripts that mention Theorems A, B, 4.1, 6.4 or Step 1-4 belong to earlier revisions of the paper, whose numbering is not that of the condensed paper (see the long version, git commit `6ca82d6~1`, for revision 4).
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
 | Constants (L*, s*, areas), Proposition 3.1 | `python3 constants.py` | all `True` | seconds |
-| Unique equal-area H near s* (Krawczyk), Step 4 | `python3 krawczyk.py` | `RESULT True` | seconds |
-| No other equal-area H (branch and bound), Step 4 | `python3 bb.py 0.01` | `RESULT True`, 3152 boxes, 0 fails | 1 s |
-| Topology budget, Step 1 and Theorem 5.2 | `python3 budget.py` | all `True` | seconds |
-| Topology budget, case split, Theorem 5.2 | `python3 budget2.py` | `True`, one intended `False` | seconds |
-| Stray area below 0.06 (Theorem 6.4) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
-| Compactness, Step 3 of Theorem 4.1 | `python3 step3.py` | `RESULT True` | under 1 s |
-| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (Section 7) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
-| Area window, Lemma 7.7 (run after `pen_stray.py`) | `python3 window.py` | window [0.635068, 0.938796] | seconds |
-| Non-H layouts excluded at unequal areas | `python3 layouts_pen.py 2.2 0.635 0.939` | `RESULT True`, 49 boxes (Proposition 7.8) | seconds |
-| H family at unequal areas (Proposition 7.10): $F\ge L^*$, equality only at the H | `python3 hpen.py 2.2 0.635 0.939` | `RESULT True`, 60,946 inner boxes, none unresolved | under 1 min |
+| Unique equal-area H near s* (Krawczyk), earlier route | `python3 krawczyk.py` | `RESULT True` | seconds |
+| No other equal-area H (branch and bound), earlier route | `python3 bb.py 0.01` | `RESULT True`, 3152 boxes, 0 fails | 1 s |
+| Topology budget (earlier route; Proposition 5.10 and Lemma 5.9 in the current paper) | `python3 budget.py` | all `True` | seconds |
+| Topology budget, case split (earlier route) | `python3 budget2.py` | `True`, one intended `False` | seconds |
+| Stray area below 0.06 (earlier route; Proposition 5.4 in the current paper) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
+| Compactness, s <= 0.99 and abs(b) <= 0.95 (earlier route) | `python3 step3.py` | `RESULT True` | under 1 s |
+| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (Section 5, Proposition 5.4) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
+| Area window, Lemma 5.7 (run after `pen_stray.py`) | `python3 window.py` | window [0.635068, 0.938796] | seconds |
+| Non-H layouts excluded at unequal areas | `python3 layouts_pen.py 2.2 0.635 0.939` | `RESULT True`, 49 boxes (Proposition 5.10) | seconds |
+| H family at unequal areas (Proposition 5.12): $F\ge L^*$, equality only at the H | `python3 hpen.py 2.2 0.635 0.939` | `RESULT True`, 60,946 inner boxes, none unresolved | under 1 min |
 
 Logs sit next to the scripts: `constants.log`, `krawczyk.log`, `bb_final.log`, `budget.log`,
 `budget2.log`, `stray/stray_thm_006.log`, `step3.log`, `stray/pen_stray.log`, `window.log`, `layouts_pen.log`,

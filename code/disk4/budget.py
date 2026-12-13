@@ -1,4 +1,4 @@
-"""Rigorous numbers for the 'budget' lemmas (crude isoperimetric bounds), Theorem B and topology lemma."""
+"""Rigorous numbers for the 'budget' lemmas (crude isoperimetric bounds), Theorem B and topology lemma of an earlier revision of disk4.tex (now Proposition 5.4, Lemma 5.9)."""
 from flint import arb, ctx
 ctx.prec = 120
 pi = arb.pi(); q = pi / 4

@@ -1,5 +1,5 @@
 /-
-  A computer-free proof of Lemma 7.1 (`lem:G`, Φ ≥ L₃) and of the main case of Theorem 9.1
+  A computer-free proof of Lemma 6.1 (`lem:G`, Φ ≥ L₃) and of the main case of Theorem 8.1
   (`thm:alpha`) of `papers/square3.pdf`, by pressure duality (`code/n3/tricks/PRESSURE_DUAL.md`).
 
   For 0 < x ≤ 1/2 the two bottom regions get pressures p₁ = 2(1-x), p₂ = 1/(2(1-x)); each wall is
@@ -12,7 +12,7 @@ open Real
 
 namespace Sq3Proof
 
-/-- `Φ` with general side areas `α₁, α₂` (the function `Φ_δ` of Theorem 9.1, with `αᵢ = 1/3 + δᵢ`). -/
+/-- `Φ` with general side areas `α₁, α₂` (the function `Φ_δ` of Theorem 8.1, with `αᵢ = 1/3 + δᵢ`). -/
 noncomputable def PhiA (α1 α2 x y b : ℝ) : ℝ :=
   phi x (1 / 2 * |α1 - x * y - b|) + phi (1 - x) (1 / 2 * |α2 - (1 - x) * y + b|)
     + phi y (1 / 2 * |b|)
@@ -101,7 +101,7 @@ theorem core_half {α1 α2 x y b : ℝ} (hx0 : 0 < x) (hx1 : x ≤ 1 / 2) (hy0 :
                                    positivity
   nlinarith
 
-/-- Lemma 7.1 (`lem:G`), computer-free: `Φ(x, y, b) ≥ L₃` for every interior junction and every `b`,
+/-- Lemma 6.1 (`lem:G`), computer-free: `Φ(x, y, b) ≥ L₃` for every interior junction and every `b`,
 strictly when `x ≠ 1/2`. -/
 theorem lemmaG_hand {x y b : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) :
     Lstar ≤ Phi x y b ∧ (x ≠ 1 / 2 → Lstar < Phi x y b) := by
@@ -121,7 +121,7 @@ theorem lemmaG_hand {x y b : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) :
     obtain ⟨h1, h2⟩ := half (b := -b) (x := 1 - x) (by linarith) (by linarith)
     rw [e]; exact ⟨h1, fun _ => h2 (by linarith)⟩
 
-/-- Main case of Theorem 9.1 (`thm:alpha`), computer-free and for all `δ`, with any penalty `K ≥ 1`. -/
+/-- Main case of Theorem 8.1 (`thm:alpha`), computer-free and for all `δ`, with any penalty `K ≥ 1`. -/
 theorem alpha_main {d1 d2 K x y b : ℝ} (hK : 1 ≤ K) (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y) :
     Lstar ≤ PhiA (1 / 3 + d1) (1 / 3 + d2) x y b + K * (|d1| + |d2| + |d1 + d2|) := by
   have half : ∀ {x b d1 d2 : ℝ}, 0 < x → x ≤ 1 / 2 →
@@ -148,12 +148,12 @@ theorem alpha_main {d1 d2 K x y b : ℝ} (hK : 1 ≤ K) (hx0 : 0 < x) (hx1 : x <
     rw [h3] at this
     linarith
 
-/-! ### Equality case of Lemma 7.1 -/
+/-! ### Equality case of Lemma 6.1 -/
 
 section
 open Real
 
-/-- Equality case of Lemma 7.1: `Φ = L₃` only at `(1/2, y*, 0)`. -/
+/-- Equality case of Lemma 6.1: `Φ = L₃` only at `(1/2, y*, 0)`. -/
 theorem lemmaG_eq {x y b : ℝ} (hx0 : 0 < x) (hx1 : x < 1) (hy0 : 0 < y)
     (h : Phi x y b = Lstar) : x = 1 / 2 ∧ y = ystar ∧ b = 0 := by
   have hx : x = 1 / 2 := by

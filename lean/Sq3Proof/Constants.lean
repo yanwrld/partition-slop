@@ -11,13 +11,13 @@ open Real
 
 namespace Sq3Proof
 
-/-- The junction height of the Y (Section 3): `y* = 2/3 - π/6 + √3/4`. -/
+/-- The junction height of the Y (Section 2): `y* = 2/3 - π/6 + √3/4`. -/
 noncomputable def ystar : ℝ := 2 / 3 - π / 6 + √3 / 4
 
 /-- The optimal length (Theorem 1.1): `L₃ = 2/3 + π/6 + √3/4`. -/
 noncomputable def Lstar : ℝ := 2 / 3 + π / 6 + √3 / 4
 
-/-- `h(θ) = (θ - sin θ cos θ) / sin² θ` (Lemma 4.2): a circular arc of half-angle `θ` on a chord `c`
+/-- `h(θ) = (θ - sin θ cos θ) / sin² θ` (Lemma 3.2): a circular arc of half-angle `θ` on a chord `c`
 cuts off area `c² h(θ) / 4`. -/
 noncomputable def hfun (θ : ℝ) : ℝ := (θ - sin θ * cos θ) / sin θ ^ 2
 
@@ -32,7 +32,7 @@ lemma sqrt3_gt : (1.7320508 : ℝ) < √3 := by
 lemma sqrt3_lt : √3 < (1.7320509 : ℝ) := by
   rw [Real.sqrt_lt' (by norm_num)]; norm_num
 
-/-- Section 3: the area equation `y*/2 - √3/4 + π/12 + √3/8 = 1/3`, which defines `y*`. -/
+/-- Section 2: the area equation `y*/2 - √3/4 + π/12 + √3/8 = 1/3`, which defines `y*`. -/
 lemma ystar_area : ystar / 2 - √3 / 4 + π / 12 + √3 / 8 = 1 / 3 := by unfold ystar; ring
 
 theorem ystar_bounds : (0.57608 : ℝ) < ystar ∧ ystar < (0.5760808 : ℝ) := by

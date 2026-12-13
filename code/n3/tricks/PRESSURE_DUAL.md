@@ -1,5 +1,7 @@
 # A computer-free route to Lemma 7.1 and Theorem 9.1 (square into 3): pressure duality
 
+> Numbering note: the section, lemma and theorem numbers in this note are those of the long version of `papers/square3.tex` (git commit `6ca82d6~1`). In the condensed revision 5 of the paper: Lemma 7.1 is Lemma 6.1, Theorem 9.1 is Theorem 8.1, Section 7 is Section 6, Lemma 10.2 is Lemma 9.1, Proposition 10.1 is Proposition 9.2, Section 10 is Section 9. Proposition 12.1 (the exact identity) and Section 12 exist only in the long version.
+
 Status: **proven, checked in Lean** (`lean/Sq3Proof/Bracket.lean`, `BracketStrict.lean`, `Pressure.lean`, `LemmaG.lean`:
 `lemmaG_hand`, `alpha_main`; no sorry, standard axioms only). Not yet independently refereed by a human; one adversarial
 AI referee pass (2026-12-13) found no error and three typos, fixed below. Section 5 proves the two one-variable inequalities by hand;

@@ -1,4 +1,6 @@
-# Connectedness (Sections 9-10 of square3.tex) with the main case at K = 1
+# Connectedness (Sections 9-10 of the long version of square3.tex (Sections 8-9 of the condensed paper)) with the main case at K = 1
+
+> Numbering note: the section, lemma and theorem numbers in this note are those of the long version of `papers/square3.tex` (git commit `6ca82d6~1`). In the condensed revision 5: Sections 9-10 are Sections 8-9, Theorem 9.1 is Theorem 8.1, Lemma 10.2 (Lemma H) is Lemma 9.1, Steps 1-3 of Section 10 are Steps 1-3 of Proposition 9.2, Lemma 4.3 is Lemma 3.3, Section 4 is Section 3. Lemma E, C, A keep their letters.
 
 Labels: **proven** (complete argument written here), **sketched**, **numerical** (floating point), **open**.
 Scripts and logs in this directory: `connectedness_constants.py/.log`, `main_case_K.py/.log`, `lemmaH_elementary_check.py/.log`.

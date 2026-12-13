@@ -1,5 +1,6 @@
 /-
-  Arithmetic for the hybrid route of the paper (Section 10, "A shorter route: calibration in the main case").
+  Arithmetic for the hybrid route of the long version of the paper (Section 10, "A shorter route: calibration in the main case";
+  not in the condensed paper, see git commit 6ca82d6~1).
   There the calibration of the research note gives, for the main layout with areas 1/4 + δ₁ and
   1/4 + δ₂ for the two opposite corner regions, L ≥ √2 + k (√(1/4+δ₁) + √(1/4+δ₂)).
   This file checks:

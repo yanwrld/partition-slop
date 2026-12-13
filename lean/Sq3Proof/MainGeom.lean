@@ -122,7 +122,7 @@ end
 /-- Shoelace contribution `½ (p × q)` of the straight segment `p → q` to a signed area. -/
 def polyArea (p q : ℂ) : ℝ := 1 / 2 * (p.re * q.im - p.im * q.re)
 
-/-- Signed area `a_l` of `C_l` (Section 7): along `w_l` from `J = (x,y)` to `q_l`, along the left
+/-- Signed area `a_l` of `C_l` (Section 6): along `w_l` from `J = (x,y)` to `q_l`, along the left
 side to `(0,y)`, back along the reference segment `σ_l` to `J`. -/
 def areaLeft (w w' : ℝ → ℂ) (x y : ℝ) : ℝ :=
   signedArea w w' + polyArea (w 1) ⟨0, y⟩ + polyArea ⟨0, y⟩ ⟨x, y⟩

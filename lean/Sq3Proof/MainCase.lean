@@ -1,7 +1,7 @@
 /-
-  Arithmetic layers of the main case of `papers/square3.tex`: the Y (Section 3), Dido algebra
-  (Lemma `lem:B`, eq. `eq:phider`) and the set-up / critical point of Section 7
-  (eqs. `eq:areas`, `eq:Phi`, Lemma `lem:G`: symmetry and critical point).
+  Arithmetic layers of the main case of `papers/square3.tex`: the Y (Section 2), Dido algebra
+  (Lemma `lem:B`, eq. `eq:phider` of the long version) and the set-up / critical point of Section 6
+  (eqs. `eq:areas`, `eq:Phi` (long version), Lemma `lem:G`: symmetry and critical point).
 -/
 import Sq3Proof.Constants
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
@@ -14,9 +14,9 @@ open Real MeasureTheory intervalIntegral
 
 namespace Sq3Proof
 
-/-! ### Section 3: the Y -/
+/-! ### Section 2: the Y -/
 
-/-- `∫₀^{1/2} √(1-x²) dx = π/12 + √3/8` (Section 3, area of `R₁`). -/
+/-- `∫₀^{1/2} √(1-x²) dx = π/12 + √3/8` (Section 2, area of `R₁`). -/
 theorem integral_sqrt_one_sub_sq_half :
     ∫ x in (0:ℝ)..(1/2), √(1 - x ^ 2) = π / 12 + √3 / 8 := by
   have hd : ∀ x ∈ Set.uIcc (0:ℝ) (1/2),
@@ -49,7 +49,7 @@ theorem integral_sqrt_one_sub_sq_half :
   norm_num
   ring
 
-/-- Section 3: area of `R₁` under the left arc equals `y*/2 - √3/4 + π/12 + √3/8 = 1/3`. -/
+/-- Section 2: area of `R₁` under the left arc equals `y*/2 - √3/4 + π/12 + √3/8 = 1/3`. -/
 theorem Y_area_integral :
     ∫ x in (0:ℝ)..(1/2), (ystar - √3 / 2 + √(1 - x ^ 2)) = 1 / 3 := by
   have hc : IntervalIntegrable (fun x : ℝ => √(1 - x ^ 2)) MeasureTheory.volume 0 (1/2) :=
@@ -60,7 +60,7 @@ theorem Y_area_integral :
   norm_num
   linarith
 
-/-- Section 3: the Y's arc has radius `1` and turns through `30° = π/6`, so it has length `π/6`.
+/-- Section 2: the Y's arc has radius `1` and turns through `30° = π/6`, so it has length `π/6`.
 As an `arcLen`: half-angle `π/12` on the chord `2 sin (π/12)` (radius `c/(2 sin θ) = 1`). -/
 theorem Y_arc_length : arcLen (2 * sin (π / 12)) (π / 12) = π / 6 := by
   have : sin (π / 12) ≠ 0 := (Real.sin_pos_of_pos_of_lt_pi (by positivity)
@@ -69,10 +69,10 @@ theorem Y_arc_length : arcLen (2 * sin (π / 12)) (π / 12) = π / 6 := by
   field_simp
   ring
 
-/-- Section 3: total length `y* + 2·π/6 = L*`. -/
+/-- Section 2: total length `y* + 2·π/6 = L*`. -/
 theorem Y_length : ystar + π / 6 + π / 6 = Lstar := by unfold Lstar ystar; ring
 
-/-! ### Section 4.2: Dido algebra -/
+/-! ### Section 3: Dido algebra -/
 
 /-- Lemma `lem:B`, algebraic core: from the isoperimetric inequality for the closed curve
 `γ ∪ (rest of the circle)`, `ℓ ≥ φ`. -/
@@ -295,7 +295,7 @@ theorem phi_eq_arcLen {c A : ℝ} (hc : 0 < c) (hA : 0 < A) :
     phi c A = arcLen c (hinv (4 * A / c ^ 2)) := by
   simp [phi, hc, hA]
 
-/-- Scaling `φ(λc, λ²A) = λ φ(c, A)` (Section 4.2), for `λ > 0`, `c > 0`, `A > 0`. -/
+/-- Scaling `φ(λc, λ²A) = λ φ(c, A)` (Section 3), for `λ > 0`, `c > 0`, `A > 0`. -/
 theorem phi_scale {l c A : ℝ} (hl : 0 < l) (hc : 0 < c) (hA : 0 < A) :
     phi (l * c) (l ^ 2 * A) = l * phi c A := by
   rw [phi_eq_arcLen (by positivity) (by positivity), phi_eq_arcLen hc hA, arcLen_smul]
@@ -319,7 +319,7 @@ theorem phi_arc {c θ : ℝ} (hc : 0 < c) (hθ : θ ∈ Set.Ioo 0 π) :
   have : 4 * arcArea c θ / c ^ 2 = hfun θ := by unfold arcArea; field_simp
   rw [this, hinv_hfun hθ]
 
-/-! ### Section 7: the main case -/
+/-! ### Section 6: the main case -/
 
 /-- The area constraints `eq:areas`: `1/3 = xy + a_l + b` and `1/3 = (1-x)y + a_r - b`. -/
 def AreaConstraints (x y a_l a_r b : ℝ) : Prop :=

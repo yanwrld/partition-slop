@@ -43,7 +43,7 @@
 \title[Four equal areas in a square: a second proof]{The least-perimeter partition of the square\\ into four equal areas: a second proof}
 \author{Ryan Liu}
 \author{Claude}
-\date{December 12, 2026 (short version of revision 3)}
+\date{December 12, 2026 (revision 4, condensed)}
 \subjclass[2020]{49Q10 (primary); 52A40, 65G30}
 \keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, interval arithmetic}
 
@@ -510,7 +510,7 @@ $L\ge \Lstar-0.79\sum|\delta_i|+\sum_k\frac{\sqrt{\pi b_k}}3\ge \Lstar+\sum_k\bi
 since $b_k\le A_S<\pi/(36\cdot0.79^2)=0.13983$. If all regions are connected, Theorem~\ref{thm:A} applies. Either way $L\ge \Lstar$, which with Section~\ref{sec:reg} and the candidate proves Theorem~\ref{thm:main}.
 
 \endgroup
-\paragraph{What is cited, computed and checked.} \emph{Cited:} the isoperimetric inequality \cite{Hurwitz,Osserman}, the Jordan curve theorem, Euler's formula, Lindemann's theorem; \cite[Ch.~12, 15, 29, Props.~17.1, 17.8]{Maggi}, \cite[Thm.~5.2]{CLM}, \cite[\S7]{HHM}. \emph{Computer-assisted} (Arb \cite{Arb}): Lemma~\ref{lem:nine} and the two items of Theorem~\ref{thm:alpha}; scripts and logs in \texttt{code/n4/} of \cite{Repo}; the arguments of Sections~\ref{sec:reg} and~\ref{sec:conn} are ours. \emph{Checked in Lean~4} with Mathlib \cite{Mathlib} (\texttt{lean/}, see \texttt{lean/README.md}): the closed form, the numerical comparisons of Section~\ref{sec:cases} (the margin $0.037$ of Proposition~\ref{prop:easy} by hand, not in Lean), the algebra of Stages~A--C with the geometric inputs as explicit hypotheses, transcendence of $\Lstar$ and Lemma~\ref{lem:dual} (not the isoperimetric lemmas, Lemma~\ref{lem:cell}, regularity or the ball-arithmetic checks, so Lean does not by itself prove the theorems). Section and lemma numbers in \texttt{lean/README.md} are those of the full paper (revision 3), not of this short version. Uniqueness is not claimed; \cite{FourRegion} proves it.
+\paragraph{What is cited, computed and checked.} \emph{Cited:} the isoperimetric inequality \cite{Hurwitz,Osserman}, the Jordan curve theorem, Euler's formula, Lindemann's theorem; \cite[Ch.~12, 15, 29, Props.~17.1, 17.8]{Maggi}, \cite[Thm.~5.2]{CLM}, \cite[\S7]{HHM}. \emph{Computer-assisted} (Arb \cite{Arb}): Lemma~\ref{lem:nine} and the two items of Theorem~\ref{thm:alpha}; scripts and logs in \texttt{code/n4/} of \cite{Repo}; the arguments of Sections~\ref{sec:reg} and~\ref{sec:conn} are ours. \emph{Checked in Lean~4} with Mathlib \cite{Mathlib} (\texttt{lean/}, see \texttt{lean/README.md}): the closed form, the numerical comparisons of Section~\ref{sec:cases} (the margin $0.037$ of Proposition~\ref{prop:easy} by hand, not in Lean), the algebra of Stages~A--C with the geometric inputs as explicit hypotheses, transcendence of $\Lstar$ and Lemma~\ref{lem:dual} (not the isoperimetric lemmas, Lemma~\ref{lem:cell}, regularity or the ball-arithmetic checks, so Lean does not by itself prove the theorems). Section and lemma numbers in \texttt{lean/README.md} refer to this version. A longer version of this paper with more discussion is in the repository history (git commit \texttt{6ca82d6\string~1} of \cite{Repo}); its numbering differs. Uniqueness is not claimed; \cite{FourRegion} proves it.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors
@@ -557,10 +557,10 @@ F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval 
 Comput. \textbf{66} (2017), 1281--1292.
 
 \bibitem{Disk}
-R.~Liu and Claude, \emph{The least-perimeter partition of the disk into four equal areas}, revision 3, December 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
+R.~Liu and Claude, \emph{The least-perimeter partition of the disk into four equal areas}, revision 5 (condensed), December 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
 
 \bibitem{Three}
-R.~Liu and Claude, \emph{The least-perimeter partition of the square into three equal areas}, revision 3,
+R.~Liu and Claude, \emph{The least-perimeter partition of the square into three equal areas}, revision 5 (condensed),
 December 2026, \texttt{papers/square3.pdf} in \cite{Repo}.
 
 \bibitem{Repo}

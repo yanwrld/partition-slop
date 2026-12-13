@@ -1,5 +1,5 @@
 /-
-  Section 11 of `papers/square3.tex` (`sec:conn`, Proposition `prop:conn`): the arithmetic layers of
+  Section 9 of `papers/square3.tex` (`sec:conn`, Proposition `prop:conn`): the arithmetic layers of
   "regions of a minimizer are connected".
 
   Geometric inputs, kept as explicit hypotheses of the theorems below and never as axioms:

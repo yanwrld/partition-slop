@@ -29,7 +29,7 @@
 \title[Three equal areas in a square]{The least-perimeter partition of the square\\ into three equal areas}
 \author{Ryan Liu}
 \author{Claude}
-\date{December 13, 2026 (short version of revision 4)}
+\date{December 13, 2026 (revision 5, condensed)}
 \subjclass[2020]{49Q10 (primary); 52A40, 65G30}
 
 \begin{document}
@@ -421,7 +421,7 @@ Let $E$ be any minimizer (one exists by Section~\ref{sec:existence}), normalized
 \end{proof}
 
 \section{What is cited and what is checked}\label{sec:status}
-\emph{Cited, not reproved:} the signed-area isoperimetric inequality (Hurwitz; Banchoff--Pohl), the Jordan curve theorem, Euler's formula, standard geometric measure theory \cite{Maggi}, Banach's indicatrix formula, and \cite[Thm.~5.2]{CLM} (arXiv v3; the journal data of \cite{CLM,CR,Wich} are not confirmed by arXiv records). No computer computation is used. The arithmetic and Lemmas~\ref{lem:A} and~\ref{lem:B} for $C^1$ curves, Lemma~\ref{lem:C} for a single $C^1$ arc, Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha} are checked in Lean~4 in the repository \cite{Repo} (see \texttt{lean/README.md}); the rest is hand-proved only. The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; the revised proof had two independent adversarial automated reviews, which found no fatal error; this is not peer review.
+\emph{Cited, not reproved:} the signed-area isoperimetric inequality (Hurwitz; Banchoff--Pohl), the Jordan curve theorem, Euler's formula, standard geometric measure theory \cite{Maggi}, Banach's indicatrix formula, and \cite[Thm.~5.2]{CLM} (arXiv v3; the journal data of \cite{CLM,CR,Wich} are not confirmed by arXiv records). No computer computation is used. The arithmetic and Lemmas~\ref{lem:A} and~\ref{lem:B} for $C^1$ curves, Lemma~\ref{lem:C} for a single $C^1$ arc, Lemma~\ref{lem:G} and the main case of Theorem~\ref{thm:alpha} are checked in Lean~4 in the repository \cite{Repo} (see \texttt{lean/README.md}); the rest is hand-proved only. The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; the revised proof had two independent adversarial automated reviews, which found no fatal error; this is not peer review. A longer version of this paper with more discussion is in the repository history (git commit \texttt{6ca82d6\string~1} of \cite{Repo}); its numbering differs from this one.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors together; the Lean files and the earlier numerical checks ship with the paper so that they can be checked independently. This paper is licensed under CC BY 4.0.
@@ -432,8 +432,8 @@ Claude is an AI system made by Anthropic. The arguments, code and text were deve
 \bibitem{CLM} M.~Cicalese, G.~P. Leonardi, F.~Maggi, \emph{Improved convergence theorems for bubble clusters I. The planar case}, Indiana Univ. Math. J. \textbf{65} (2016), 1979--2050; \href{https://arxiv.org/abs/1409.6652}{arXiv:1409.6652}.
 \bibitem{CR} A.~Ca\~nete, M.~Ritor\'e, \emph{Least-perimeter partitions of the disk into three regions of given areas}, Indiana Univ. Math. J. \textbf{53} (2004), 883--904; \href{https://arxiv.org/abs/math/0307207}{arXiv:math/0307207}.
 \bibitem{CoxFlikkema} S.~J. Cox, E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal area}, Electron. J. Combin. \textbf{17} (2010), \#R45.
-\bibitem{Disk} R.~Liu, Claude, \emph{The least-perimeter partition of the disk into four equal areas}, rev.\ 3, Dec.\ 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
-\bibitem{Four} R.~Liu, Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, rev.\ 3, Dec.\ 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
+\bibitem{Disk} R.~Liu, Claude, \emph{The least-perimeter partition of the disk into four equal areas}, rev.\ 5 (condensed), Dec.\ 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
+\bibitem{Four} R.~Liu, Claude, \emph{The least-perimeter partition of the square into four equal areas: a second proof}, rev.\ 4 (condensed), Dec.\ 2026, \texttt{papers/square4.pdf} in \cite{Repo}.
 \bibitem{Repo} R.~Liu, Claude, \emph{partitions}, code, logs and papers, 2026, \url{https://github.com/yanwrld/partitions}.
 \bibitem{Maggi} F.~Maggi, \emph{Sets of finite perimeter and geometric variational problems}, Cambridge Stud. Adv. Math. 135, Cambridge Univ. Press, 2012.
 \bibitem{Morgan94} F.~Morgan, \emph{Soap bubbles in {$\mathbb R^2$} and in surfaces}, Pacific J. Math. \textbf{165} (1994), 347--361.

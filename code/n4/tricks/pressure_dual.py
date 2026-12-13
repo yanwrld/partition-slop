@@ -30,7 +30,7 @@ print(f"s1 = {s1:.6f}, s2 = {s2:.6f}   (G handles s<=s1, p+q handles s>=s2)")
 def Bk(k, p, q, al=0.25):                   # B_r(p,q) with r = 1/k, in terms of F_min
     return (Fm(k*p) + Fm(k*q))/k + k*abs(al - p*q)
 
-print("\n== Part 2: Lemma 7.2 reduced to beta(p,q) >= T(p,q) on [0,1]^2 ==")
+print("\n== Part 2: Lemma 6.2 reduced to beta(p,q) >= T(p,q) on [0,1]^2 ==")
 def E(p, q, al=0.25, cap=None):             # explicit lower bound: max{G, p+q, B_k} with k = 2 sigma/(p+q)
     s = p + q
     b = max(min(math.sqrt(PI*al), 1.0), s)
@@ -68,7 +68,7 @@ print(f"non-monotone steps of B_k in d at fixed s (expect 0): {bad}")
 print("\n== Part 3: AM-GM on the diagonal: g(t)=A t + C/t - c0 >= 0 ==")
 print("  min over t in (0.05,3):", min(A*t + C/t - c0 for t in [0.05 + i*0.001 for i in range(3000)]))
 
-print("\n== Part 4: unequal areas (Theorem 9.1, case 6), per corner: beta^{1/4+d} + lam|d| >= T ==")
+print("\n== Part 4: unequal areas (Theorem 8.1, case 6), per corner: beta^{1/4+d} + lam|d| >= T ==")
 random.seed(1)
 for lam, cap in [(0.79, None), (0.79, 0.79)]:
     worst = 1e9
