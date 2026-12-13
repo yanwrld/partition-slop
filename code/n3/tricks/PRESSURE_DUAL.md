@@ -71,5 +71,5 @@ L ≥ 5π/12 + 1/2 = 1.809; the right wall gives ≥ 5π/6; the stem gives L ≥
 1. ~~(I₀), (I₁)~~: done by hand in Section 5.
 2. ~~Long-wall bounds~~: done in Section 5.
 3. ~~Bracket lemma on [π/2, π − arcsin c']~~: `sideF_ge_Fmin`, `bracket` in Lean. The junction is interior, so 0 < x, y and no chord is 0. At x = 1/2, q = 0 and the stem bound is just φ ≥ y.
-4. Equality case: the ingredients are in Lean (`bracket_eq`, `side_wall_eq`, `stem_eq`); the final assembly "Φ = L₃ ⇒ (x,y,b) = v*" is not yet written. Strictness for x ≠ 1/2 is in `lemmaG_hand`.
+4. ~~Equality case~~: `lemmaG_eq_iff` in Lean.
 5. An independent check of this note, then a revision of `papers/square3.tex` (Lemma 7.1, Theorem 9.1, Appendix).
