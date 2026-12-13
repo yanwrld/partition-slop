@@ -38,7 +38,7 @@ isoperimetric partition of a square; planar clusters in a square; minimizing par
 perimeter-minimizing clusters confined in a square; Steiner problem equal area square; numerical shape
 optimization partition perimeter; Tomonaga queries; forward citations of Cox-Flikkema (OpenAlex, S2).
 Relevant candidates and what they contain:
-- Cox-Flikkema, EJC 17 (2010) R45 (Zbl 1225.05074): zbMATH summary says candidate least-perimeter partitions of
+- Cox-Flikkema, EJC 17 (2010) R45 (Zbl 1225.05074); full text read later the same day (see section 6). zbMATH summary says candidate least-perimeter partitions of
   polygons (triangle, square, pentagon, hexagon), N <= 42, are calculated; "Partitions of a square and a
   pentagon show greater disorder". Numerical/candidates; no theorem.
 - Morgan, Pacific J. Math. 165 (1994): existence and regularity for planar clusters and in surfaces
@@ -70,8 +70,9 @@ titles and abstracts only; no Google Scholar or MathSciNet.
 - Banchoff-Pohl: J. Differential Geom. 6 (1971), no. 2, 175-192, doi 10.4310/jdg/1214430403.
 - Federer and Folland are not cited in square3.tex; not checked.
 - Not verified: the repo, aishvar note and the companion papers (self-references).
-- The full text of Cox-Flikkema could not be read (combinatorics.org not reachable from this session), so the
-  statements about its content rest on the zbMATH summary only.
+- Cox-Flikkema's full text was read in a second pass (section 6).
+- Bleicher (Colloq. Math. Soc. Janos Bolyai 48 (1987) 63-84) and Baumann's web page are known only as cited in
+  Cox-Flikkema; not seen.
 
 ## 5. Edits to papers/square3.tex (uncommitted)
 Rewrote the Prior work paragraph (OEIS content, Morgan's role, Cox-Flikkema, Tomonaga status, precise novelty
@@ -79,3 +80,20 @@ statement); added DOIs; added bibitems for Hurwitz and Banchoff-Pohl and cited t
 not confirmed" hedge with "journal numbering of Thm 5.2 not seen"; Tomonaga bibitem now has the zbMATH data.
 Builds with latexmk, 11 pages, no undefined references. A "multiply defined label FourRegion" warning predates
 this change (also present before the edit).
+
+## 6. Cox-Flikkema full text (read via combinatorics.org after access was granted)
+- Introduction: for confining geometries other than the disk (where Canete-Ritore proved N = 3), "there are only
+  conjectures [22, 23, 24] for the square and equilateral triangle, again for N up to 6". Refs: [22] Tomonaga,
+  Geometry of Length and Area, Utsunomiya Univ., 1974; [23] M. N. Bleicher, Isoperimetric divisions into several
+  cells with natural boundary, in Intuitive Geometry, Colloq. Math. Soc. Janos Bolyai 48 (1987) 63-84;
+  [24] E. Baumann, 2007, web page EqAreaOverview.
+- Section 3.2 (square): "We confirm Tomonaga's and Bleicher's conjectures for N <= 5" (numerically).
+  Nothing says what Tomonaga's report contains beyond being a source of conjectured configurations; no
+  statement that Tomonaga or anyone proved a square case.
+- Table 1, N = 3 square: total perimeter 9.740 for unit-area bubbles. Check: sqrt(3)*(4 + 1.6232781...) =
+  9.7398, so their candidate equals our L.
+- Introduction also says connectedness of the regions is the major stumbling block to proving optimality in
+  general. No proof claimed for any square case.
+- Other prior work cited for the square: only [22]-[24] above (conjectures).
+Consequence: the Y for three regions in the square is a conjecture of Tomonaga/Bleicher/Baumann type, confirmed
+numerically by Cox-Flikkema; no proof found in any source. Tomonaga's report itself is still unseen.
