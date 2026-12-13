@@ -100,8 +100,8 @@ capillary profile proposition, whose derivative identities are in `Trig`.
 
 Numbers refer to `papers/square3.pdf`. Build with `lake build Sq3Proof`, then
 `lake env lean Sq3AxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 105 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
-This covers the arithmetic layers only: the geometry and the two computer checks are not formalized (see below).
+each of the 145 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `sq3_axioms.log`).
+This covers the arithmetic layers and, by a new computer-free argument, Lemma 7.1 and Theorem 9.1; the geometry is not formalized (see below).
 
 ## What is proved
 
@@ -132,14 +132,26 @@ This covers the arithmetic layers only: the geometry and the two computer checks
 - EasyCases layout theorems: the lower bounds Pᵢ ≥ … from Lemmas 4.3–4.5 and the identity 2L = ΣP(Rᵢ).
 - Stray: Lemma H (the torus isoperimetric profile of Howards–Hutchings–Morgan), "each moved piece shares at least ½√(πb) of wall with one neighbor", and Theorem 9.1 (computer-assisted) in its main case.
 
+## Computer-free: Lemma 7.1 and Theorem 9.1 (pressure duality, `code/n3/tricks/PRESSURE_DUAL.md`)
+
+| File | Theorems | Statement |
+|---|---|---|
+| Bracket | `phi_ge_chord`, `sideF_ge_Fmin`, `bracket` | one wall, one pressure p: φ(c,\|a\|/2) − p·a ≥ F_min(pc)/p, or the wall is at least (π − arcsin pc)/p long |
+| BracketStrict | `sideF_eq_Fmin_iff`, `bracket_eq`, `stem_eq`, `side_wall_eq` | equality in the bracket bound only for the arc of half-angle arcsin(pc) |
+| Pressure | `Fmin_chord`, `Fmin_cubic`, `split_identity`, `pressure_bound`, `penalty`, `fail_left/right/stem` | the pressure splitting with p₁ = 2(1−x), p₂ = 1/(2(1−x)) and the bound Φ − L₃ ≥ (1−2x)²·R, R > 0 |
+| LemmaG | `lemmaG_hand` | **Lemma 7.1**: Φ(x,y,b) ≥ L₃ for 0 < x < 1, 0 < y, all b; strict if x ≠ 1/2 |
+| LemmaG | `alpha_main` | **main case of Theorem 9.1** for all δ and any penalty K ≥ 1 |
+| Assembly, Final | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | Theorems 7.2, 9.1 and 1.1 with only geometric hypotheses (layout analysis, existence/regularity, Section 10 absorption data) |
+
+These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,597 boxes).
+
 ## Not formalized
 
-- Lemma 7.1 (Lemma G, Φ ≥ L₃): the branch and bound away from v* and the Hessian bound on N. `Phi` is not proved smooth or convex; the critical-point statements are the paper's derivative arithmetic.
-- The main case of Theorem 9.1 (five-variable branch and bound).
+- The equality case of Lemma 7.1 at x = 1/2 is not assembled (its ingredients are in BracketStrict).
 - The isoperimetric and Dido inequalities for curves, the Jordan curve theorem and Euler's formula, existence and regularity (Section 8), and the torus profile behind Lemma H.
 - The remark F(0.98, 1.5) < F_min(0.98) after Proposition 12.1 (true numerically, margin ≈ 0.018).
 
-So these files check the arithmetic of the proof of Theorem 1.1 but do not prove it.
+So these files check everything in the proof of Theorem 1.1 except the geometry, which enters `theorem_1_1_geometric` as hypotheses.
 
 ## Notes on the paper found while formalizing
 

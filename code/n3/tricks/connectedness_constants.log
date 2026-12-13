@@ -1,0 +1,16 @@
+L* = 1.6232781441571849  2L*-3 = 0.2465562883143697
+Step1: c = 2.6832150546992115  A_S = 0.09188838139625326
+Paper slopes at alpha=0.2413: sqrt(2pi)/(2sqrt a)= 2.5514160169695903  sqrt(pi)/(2 sqrt a)= 1.804123567227169
+D=0.05: smallest K the easy cases allow = 0.0000 (worst delta None)
+D=0.0919: smallest K the easy cases allow = 0.0405 (worst delta (np.float64(-0.0919), np.float64(0.0)))
+D=0.12: smallest K the easy cases allow = 0.1850 (worst delta (np.float64(0.0005999999999999894), np.float64(0.11939999999999998)))
+D=0.15: smallest K the easy cases allow = 0.3515 (worst delta (np.float64(0.01200000000000001), np.float64(0.13800000000000004)))
+D=0.2: smallest K the easy cases allow = 0.8222 (worst delta (np.float64(0.00899999999999998), np.float64(0.191)))
+K=0.5: largest D for easy cases = 0.1638;  Step3 max b = pi/(16K^2) = 0.7854
+K=0.75: largest D for easy cases = 0.1912;  Step3 max b = pi/(16K^2) = 0.3491
+K=1.0: largest D for easy cases = 0.2231;  Step3 max b = pi/(16K^2) = 0.1963
+K=1.4: largest D for easy cases = 0.2756;  Step3 max b = pi/(16K^2) = 0.1002
+K=1, D=0.0919: least margin of easy cases = (np.float64(0.10032311040108288), (np.float64(0.0), np.float64(0.0), (2.046653415892977, 2.0, 1.7236012545582677)))
+K=1.0: need sqrt(pi b)/2 > 2Kb for b<=A_S: at b=A_S 0.2686 vs 0.1838; max K for step3 = 1.4618
+K=1.4: need sqrt(pi b)/2 > 2Kb for b<=A_S: at b=A_S 0.2686 vs 0.2573; max K for step3 = 1.4618
+Step1 min Gamma(s)/s = 2.6832233466932283  c = 2.6832150546992115

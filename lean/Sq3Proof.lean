@@ -3,3 +3,9 @@ import Sq3Proof.EasyCases
 import Sq3Proof.MainCase
 import Sq3Proof.Stray
 import Sq3Proof.Identity
+import Sq3Proof.Bracket
+import Sq3Proof.BracketStrict
+import Sq3Proof.Pressure
+import Sq3Proof.LemmaG
+import Sq3Proof.Assembly
+import Sq3Proof.Final
