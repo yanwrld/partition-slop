@@ -21,7 +21,8 @@ Written by Claude for the next session or agent picking up this project. Read `R
 - Result: the Y split is optimal, $L_3 = \tfrac23 + \tfrac\pi6 + \tfrac{\sqrt3}4 \approx 1.6232781$ (computer-assisted).
 - Paper: `papers/square3.tex` (22 pages, with overview, idea paragraphs, figures, and computer checks in an appendix). The regularity argument, including reflection at corners, is written out in Section 8.
 - Review: two referees found no error that changes a result; all fixes are in, and the final version passed a second independent pass. Reports are in `reviews/`.
-- Simpler-proof work: an exact identity explains why the Y wins and is the most promising route to a hand proof, but the far-from-Y region still needs computer checks. Calibration by constant vectors fails here because the top region is not convex.
+- Simpler-proof work: an exact identity explains why the Y wins and is the most promising route to a hand proof, but the far-from-Y region still needs computer checks.
+- **New (2026-12-13): pressure duality** (`code/n3/tricks/PRESSURE_DUAL.md`). Splitting Φ with two pressures p₁ = 2(1−x), p₂ = 1/(2(1−x)) instead of (1,1) gives an explicit lower bound that is concave in y, so Lemma 7.1 reduces to two one-variable inequalities in x (**numerical**; the reduction is **sketched**). The same bound gives the main case of Theorem 9.1 with K ≥ 1 and no search. If the two inequalities are proved, n = 3 needs no computer checks. Next: prove them (derivative signs), then Lean. Calibration by constant vectors fails here because the top region is not convex.
 
 ### Square into 4 equal areas: done, independently refereed
 - Result: $L^* = \sqrt2 + \sqrt{1 + \pi/3 - \sqrt3} \approx 1.9755929$ (computer-assisted), and $L^*$ is transcendental (via Lindemann, proven).
