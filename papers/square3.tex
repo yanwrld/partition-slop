@@ -40,7 +40,7 @@ We prove that among all partitions of the unit square into three sets of finite 
 \[
 \Lstar=\frac23+\frac{\pi}{6}+\frac{\sqrt3}{4}=1.62327814415718486\ldots,
 \]
-and that it is attained only by a ``Y'' configuration (a vertical segment from the bottom side to a triple junction, and two unit-radius circular arcs to the left and right sides) and its images under the rotations of the square. This configuration was previously known as the best candidate; to our knowledge this is the first complete proof that it is optimal. The argument uses only the isoperimetric inequality, reflections, Euler's formula, and standard existence and regularity theory for minimal clusters, together with a short pressure-duality estimate in three real variables that is proved by hand and needs no computer. Connectedness of the regions of a minimizer is proved, not assumed. The pressure-duality estimate and its arithmetic are also checked in the Lean proof assistant; the paper has not yet been refereed independently. We also explain why the Y wins: an exact identity shows that a single common pressure for the two bottom regions cannot work, and that two different pressures do.
+and that it is attained only by a ``Y'' configuration (a vertical segment from the bottom side to a triple junction, and two unit-radius circular arcs to the left and right sides) and its images under the rotations of the square. This configuration was previously known as the best candidate; to our knowledge this is the first complete proof that it is optimal. The argument uses only the isoperimetric inequality, reflections, projection arguments, Euler's formula, and standard existence and regularity theory for minimal clusters, together with a short pressure-duality estimate in three real variables that is proved by hand and needs no computer. Connectedness of the regions of a minimizer is proved, not assumed. The pressure-duality estimate and its arithmetic are also checked in the Lean proof assistant; the paper has not yet been refereed independently. We also explain why the Y wins: an exact identity shows that a single common pressure for the two bottom regions cannot work, and that two different pressures do.
 \end{abstract}
 
 \maketitle
@@ -117,7 +117,8 @@ Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} re
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small,
   bx/.style={draw,rounded corners=2pt,align=center,inner sep=3pt,minimum height=0.8cm},
   ca/.style={bx,fill=orange!15},
-  ar/.style={->,thick,>=stealth}]
+  ar/.style={->,thick,>=stealth},
+  hp/.style={bx,dashed}]
 \node[bx] (tools) at (0,2.4) {Lemmas \ref{lem:A}--\ref{lem:bracket}\\ tools};
 \node[bx] (count) at (3,2.4) {Prop.~\ref{prop:count}\\ counting};
 \node[bx] (easy) at (6,3.1) {Prop.~\ref{prop:ruleout}\\ easy cases};
@@ -126,6 +127,7 @@ Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} re
 \node[bx] (exist) at (3,-1.4) {Prop.~\ref{prop:regularity}\\ regularity};
 \node[ca] (alpha) at (3,0) {Thm.~\ref{thm:alpha}$^\star$\\ unequal areas};
 \node[bx] (conn) at (6,0) {Prop.~\ref{prop:conn}\\ connected};
+\node[hp] (H) at (6,-1.4) {Lemma~\ref{lem:H}\\ one cell};
 \node[bx,very thick] (main) at (9.3,0) {Thm.~\ref{thm:main}};
 \draw[ar] (tools) -- (count);
 \draw[ar] (count) -- (easy); \draw[ar] (count) -- (G);
@@ -133,11 +135,11 @@ Section~\ref{sec:proofmain} puts the pieces together. Section~\ref{sec:other} re
 \draw[ar] (classA) -- (main);
 \draw[ar] (count.south) -- (alpha.north);
 \draw[ar] (G) -- (alpha); \draw[ar] (easy.west) .. controls (4.4,3.1) and (4.4,1.0) .. (alpha.north east);
-\draw[ar] (alpha) -- (conn);
+\draw[ar] (alpha) -- (conn); \draw[ar] (H) -- (conn);
 \draw[ar] (conn) -- (main);
 \draw[ar] (exist.east) -- (main.south west);
 \end{tikzpicture}
-\caption{How the proof fits together. Shaded boxes marked $\star$ use pressure duality (checked in Lean); all boxes are proved by hand or cited, and none needs a computer.}
+\caption{How the proof fits together. Shaded boxes marked $\star$ use pressure duality (checked in Lean); all boxes are proved by hand or cited, and none needs a computer. The dashed box (Lemma~\ref{lem:H}, which uses projection) is proved by hand and is not checked in Lean, apart from its arithmetic and projection core.}
 \label{fig:roadmap}
 \end{figure}
 
@@ -853,15 +855,15 @@ Every split in class $\cA'$ with a disconnected region has $L>\Lstar$.
 A \emph{cell} is a connected component of a region. Each region's \emph{main cell} is a cell of largest area; its other cells are \emph{stray}. Let $s_i$ be the stray area of region $i$ and $A_S=s_1+s_2+s_3$. For a cell $C$, $P(C)$ is the length of the walls on its boundary. Cells of one region share no wall, so the $P(C)$ of the cells of $R_i$ add up to $P(R_i)$.
 
 \begin{lemma}[One cell]\label{lem:H}
-A connected set $C\subseteq Q$ of finite perimeter and area $b\le1/2$ satisfies $P(C;\intQ)\ge I(b):=\min(\sqrt{\pi b},1)$. In particular this holds for $P(C)$ when $C$ is a cell of a split in class $\cA'$.
+Let $C\subseteq\intQ$ be an open connected set of area $b\le1/2$ whose boundary in $\intQ$ is a finite union of rectifiable arcs, of total length $P(C)$. Then $P(C)\ge I(b):=\min(\sqrt{\pi b},1)$. In particular this holds when $C$ is a cell of a split in class $\cA'$.
 \end{lemma}
 
 \idea{If the trace of the cell stays in two adjacent sides, unfold it (Lemma~\ref{lem:C}). Otherwise it reaches two opposite sides, so every line across the square meets it; project its walls onto the side. Lines that lie wholly inside the cell cost no wall but use up area.}
 
 \begin{proof}
-We prove it for a cell $C$ of a split in class $\cA'$: an open connected set whose boundary points in $\intQ$ lie on walls. (A boundary point of $C$ in $\intQ$ cannot lie in the region containing $C$, since that region is open and $C$ is a component of it; so it lies on a wall.) The set $\Gamma=\partial C\cap\intQ$ is a finite union of rectifiable arcs of total length $P(C)$. Let $T$ be the trace of $C$ on $\partial Q$, a finite union of arcs and points; points play no role.
+The proof uses only the hypotheses of the statement. For a cell $C$ of a split in class $\cA'$ they hold: $C$ is open and connected, and its boundary points in $\intQ$ lie on walls. (A boundary point of $C$ in $\intQ$ cannot lie in the region containing $C$, since that region is open and $C$ is a component of it; so it lies on a wall.) The set $\Gamma=\partial C\cap\intQ$ is a finite union of rectifiable arcs of total length $P(C)$ (for a cell, the walls reach $\partial Q$ only at finitely many ends). Let $T$ be the trace of $C$ on $\partial Q$, a finite union of arcs and points; points play no role.
 
-\emph{Case 1: $T$ lies in two adjacent closed sides, apart from finitely many points.} The proof of Lemma~\ref{lem:C} used only that the boundary of $U$ in $\intQ$ consists of walls, so it applies to $C$ and gives $P(C)\ge\sqrt{\pi b}$ (one side: $\sqrt{2\pi b}$; finite trace: $2\sqrt{\pi b}$).
+\emph{Case 1: $T$ lies in two adjacent closed sides, apart from finitely many points.} Unfold $C$ directly. Near a point of a trace arc that is not an end of a wall, $\overline Q\cap B_r$ is a half-disk (or a quarter-disk at a corner) contained in $C$ for small $r$, since walls reach $\partial Q$ only at finitely many ends. So reflecting $C$ across the side (or both sides at their common corner) gives copies that glue along the trace into a set of area $2b$ (or $4b$), whose boundary consists of $\Gamma$ and its mirror images, of length $2P(C)$ (or $4P(C)$), and finitely many points. Lemma~\ref{lem:A} gives $P(C)\ge\sqrt{\pi b}$ (one side: $\sqrt{2\pi b}$; finite trace: $2\sqrt{\pi b}$).
 
 \emph{Case 2: otherwise.} Then $T$ has positive length in at least two sides that are not adjacent, so, after a symmetry of $Q$, in the left and right sides. We show $P(C)\ge1$. Let $\pi_x(s,t)=s$ and $\pi_y(s,t)=t$; both are $1$-Lipschitz.
 
@@ -969,13 +971,13 @@ Equation \eqref{eq:split} holds for \emph{every} pair of pressures, so we may ch
 
 \section{What is cited, what is checked, what is not claimed}\label{sec:status}
 
-\emph{Cited.} The isoperimetric inequality in the plane with its equality case (Lemmas~\ref{lem:A} and~\ref{lem:B}). From Maggi's book \cite{Maggi}: compactness (Ch.~12), De Giorgi's blow-up theorem (Thm.~15.5), the area formula under diffeomorphisms (Prop.~17.1) and the first variation of volume (Prop.~17.8), and the interface decomposition of a cluster (Ch.~29). The regularity theorem \cite[Thm.~5.2]{CLM}. Nothing else is cited: the one-cell bound of Lemma~\ref{lem:H} is proved here by reflection and projection (the torus profile of Howards, Hutchings and Morgan \cite{HHM} would also give it).
+\emph{Cited.} The isoperimetric inequality in the plane with its equality case (Lemmas~\ref{lem:A} and~\ref{lem:B}). From Maggi's book \cite{Maggi}: compactness (Ch.~12), De Giorgi's blow-up theorem (Thm.~15.5), the area formula under diffeomorphisms (Prop.~17.1) and the first variation of volume (Prop.~17.8), and the interface decomposition of a cluster (Ch.~29). The regularity theorem \cite[Thm.~5.2]{CLM}. Nothing else is cited: the one-cell bound of Lemma~\ref{lem:H} is proved here by reflection and projection (the torus profile of Howards, Hutchings and Morgan \cite{HHM} would also give it). The proof of Lemma~\ref{lem:H} uses Banach's indicatrix formula (the area formula for rectifiable arcs), Fubini's theorem and the measurability of projections of $F_\sigma$ and relatively closed sets; these are standard (see, for example, Federer's \emph{Geometric Measure Theory} or Folland's \emph{Real Analysis}) and are used without further comment.
 
 \emph{Computer.} None. Lemma~\ref{lem:G} and Theorem~\ref{thm:alpha} were computer-assisted in earlier revisions; the new proofs are by hand.
 
-\emph{Checked in Lean.} The arithmetic of the new argument is formalized in Lean 4 in the folder \texttt{lean/Sq3Proof/} of the repository \cite{Repo}: the bracket lemma (\texttt{Bracket.lean}, \texttt{BracketStrict.lean}), the pressure bound and the facts about $\mathcal F_{\min}$ (\texttt{Pressure.lean}), Lemma~\ref{lem:G} (\texttt{lemmaG\_hand} and the equality case in \texttt{LemmaGEq.lean}) and the main case of Theorem~\ref{thm:alpha} (\texttt{alpha\_main}, any $K\ge1$), with no \texttt{sorry}; see the $n=3$ section of \texttt{lean/README.md}. The Lean files take the geometric inputs (the isoperimetric inequality, the unfolding bounds, the layout analysis, existence and regularity) as hypotheses.
+\emph{Checked in Lean.} The arithmetic of the new argument is formalized in Lean 4 in the folder \texttt{lean/Sq3Proof/} of the repository \cite{Repo}: the bracket lemma (\texttt{Bracket.lean}, \texttt{BracketStrict.lean}), the pressure bound and the facts about $\mathcal F_{\min}$ (\texttt{Pressure.lean}), Lemma~\ref{lem:G} (\texttt{lemmaG\_hand} and the equality case in \texttt{LemmaGEq.lean}) and the main case of Theorem~\ref{thm:alpha} (\texttt{alpha\_main}, any $K\ge1$), with no \texttt{sorry}; see the $n=3$ section of \texttt{lean/README.md}. For Lemma~\ref{lem:H}, Lean checks the arithmetic (\texttt{lean/Sq3Proof/LemmaHArith.lean}) and the two-direction projection bound for $C^1$ and rectifiable (bounded-variation) curves (\texttt{lean/Sq3Proof/GeomProj.lean}), but not the full lemma: the case split, the full-line measure argument and the reflection are hand-proved only. The Lean library also proves Wirtinger's inequality and the isoperimetric inequality for $C^1$ closed curves with nonvanishing speed (\texttt{lean/Sq3Proof/Isoperimetric.lean} and \texttt{IsoperimetricGeneral.lean}, including length equal to the variation \texttt{eVariationOn}). Still unformalized are the isoperimetric inequality for general rectifiable curves, the Jordan curve theorem and Euler's formula, and existence and regularity. The Lean files for the main argument take the remaining geometric inputs (the isoperimetric inequality in the generality needed, the unfolding bounds, the layout analysis, existence and regularity) as hypotheses.
 
-\emph{Not claimed.} The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; an earlier computer-assisted revision of this paper had two independent referee passes, and one adversarial automated review of the pressure-duality argument found no error. We read \cite{CLM} in the authors' accepted manuscript. We could not consult Tomonaga's notes. The geometric parts of the proof are not formalized.
+\emph{Not claimed.} The hand proofs of Lemma~\ref{lem:G}, Theorem~\ref{thm:alpha} and Lemma~\ref{lem:H} have not yet been independently refereed by a human; an earlier computer-assisted revision of this paper had two independent referee passes, and the revised proof (including Lemma~\ref{lem:H}) had two independent adversarial automated reviews, which found no fatal error; this is not peer review. We read \cite{CLM} in the authors' accepted manuscript. We could not consult Tomonaga's notes. The geometric parts of the proof are formalized only in the pieces listed above; the rest is hand-proved.
 
 \appendix
 
