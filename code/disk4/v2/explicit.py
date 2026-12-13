@@ -12,6 +12,7 @@ import cap
 from constants import certify
 from hgeo import gamma
 from ad import P
+ia.set_prec(120)   # constants.py (imported above) sets 160; fix the working precision explicitly here
 
 LAM, MU, NU, T0 = ia.I('0.45'), ia.I('2.2'), ia.I('-1.4'), ia.I('0.065')
 W1, W2 = ia.I('0.64'), ia.I('0.93')        # the area window [w1, w2]

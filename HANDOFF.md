@@ -37,7 +37,7 @@ Written by Claude for the next session or agent picking up this project. Read `R
 
 ### Disk into 4 equal areas: computer-assisted proof, not yet independently refereed
 - (Labels: Theorem D is Theorem 1.1 of the condensed `papers/disk4.tex`; Theorems A-C are labels of earlier revisions, now roughly Corollary 5.6, Proposition 5.4 and Proposition 5.10. The condensed paper has no table of statuses or code section; see `code/README.md`.)
-- **Theorem D (computer-assisted):** the H partition is the unique least-perimeter partition of the disk into 4 equal areas ($L^* \approx 3.9457030$), i.e. Cañete–Ritoré Conjecture 5.2. To our knowledge new. Lemma K (trace-constrained isoperimetric bound) assumes Pólya–Szegő circular symmetrization for sets of finite perimeter (C4); that is a cited fact, not proved here.
+- **Theorem D (computer-assisted):** the H partition is the unique least-perimeter partition of the disk into 4 equal areas ($L^* \approx 3.9457030$), i.e. Cañete–Ritoré Conjecture 5.2. To our knowledge new. Lemma K (trace-constrained isoperimetric bound) is proved in the condensed revision 5 via Lemma sym (circular symmetrization proved directly for arc-bounded sets); no symmetrization theorem is cited there (the earlier route cited Cagnetti–Perugini–Stöger).
 - Theorem A (computer-assisted, no longer conditional): if all regions are connected, the H is optimal. Step 3 (compactness, $s\le0.99$, $|b|\le0.95$) is now rigorous (`step3.py`, `step3.log`). Theorem B (regions reach the circle, largest component more than $\pi/4-0.25$) and Theorem C (stray area below 0.06) are computer-assisted.
 - Method for Theorem D: minimize $F=L+\mu\Delta$ with $\mu=2.2$, $\Delta=\tfrac12\sum|a_i-\pi/4|$. Stray area of $F$-minimizers is below 0.06; the merge lemma then gives connected regions since $I(0.06)/0.24\ge2.4427>2.2$; areas lie in the window $[0.635,0.939]$; non-H layouts are excluded; the H family at unequal areas has $F\ge L^*$ with equality only at the H.
 - Paper: `papers/disk4.tex`. Remaining risk: no one but the authors has checked Section 5 or the code.
@@ -70,8 +70,12 @@ Everything below is committed on branch `claude/sharp-ritchie-tvz24r`.
   - `window.py` (log `window.log`, after `pen_stray.py`): area window $[0.635068,0.938796]$, used as $[0.635,0.939]$.
   - `layouts_pen.py 2.2 0.635 0.939` (log `layouts_pen.log`): non-H layouts excluded (49 boxes, 0 fails).
   - `hpen.py 2.2 0.635 0.939` (log `hpen.log`, under a minute): $F\ge L^*$ on the H family at unequal areas. Outer region via an end-arc bound plus the hypercycle-lens lemma (Lemma 5.11 in `disk4.tex`); local lemma near $H_{s^*}$ (pressure gap 0.215, $\gamma\le0.6774$, $|G-G^*|\le1.3137\Delta<1.9855\Delta$); inner branch and bound 60,946 boxes, none unresolved.
-- **Status:** Theorem D is computer-assisted. Lemma K uses (C4) for sets of finite perimeter, cited to Cagnetti–Perugini–Stöger (Calc. Var. 2020, Thm 1.1, n = 2; read and checked 2026-12-12; Perugini arXiv:2311.17818 Thm 1.3 is a second proof). It is not yet independently refereed. The old penalized-route TODO list is gone: all four steps are done.
+- **Status:** Theorem D is computer-assisted. In revision 4 Lemma K used (C4), cited to Cagnetti–Perugini–Stöger (Calc. Var. 2020, Thm 1.1, n = 2); the condensed revision 5 proves symmetrization directly (Lemma sym) and no longer cites it. Only `code/disk4/v2/` checks the numbers of revision 5 (lambda = 0.45, t0 = 0.065, window [0.64, 0.93]); the scripts of this session log (lambda = 0.4, t0 = 0.06, window [0.635, 0.939]) are an earlier route. It is not yet independently refereed. The old penalized-route TODO list is gone: all four steps are done.
 - **Docs touched:** `README.md` (Finding 5), `HANDOFF.md`, `code/README.md` (Disk section and table), `code/disk4/RESULTS.md`.
+
+## Session log, 2026-12-13 (referee 2 fixes)
+
+- `reviews/disk4_referee2_2026-12-13.md` applied to `papers/disk4.tex` (Lemma hcap symmetry and lens containment, citation scope of (C1), (C2), Lemma sym/geod/window clarifications, uniqueness of the two-junction tree, mu remark) and to the code docs. `v2/hfam.py` local-lemma sub-boxes now round outward and `v2/explicit.py` fixes its precision (120 bits) after importing constants; both reran with unchanged results (logs regenerated). `code/README.md` no longer claims the old route checks the paper's inequalities.
 
 ## Session log, 2026-12-12 (standalone pass on disk4.tex)
 

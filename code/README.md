@@ -74,12 +74,12 @@ layouts are in `results.json` and `nN_layouts.pkl`.
 
 ## Disk into 4 (`disk4/`)
 
+The paper's own checks (run from `disk4/v2/`): `python3 constants.py`, `python3 explicit.py` (20 checks, ALL OK, 6 s), `python3 hfam.py` (702 boxes, 8 s); logs in `v2/logs/`. The table below is the earlier route.
+
 Statuses follow the condensed `papers/disk4.pdf` (revision 5): Proposition 3.1, Theorem 5.2 and Proposition 5.10 are
 computer-assisted, and Theorem 1.1 (the H is the unique least-perimeter
-partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted (Lemma K uses circular symmetrization for sets of finite perimeter,
-Cagnetti–Perugini–Stöger, Calc. Var. 2020, Theorem 1.1 with n = 2). It has not been independently
-refereed. Theorem 1.1 uses the checks of `v2/` (a second implementation, written from the formulas of the paper) and, as an earlier
-implementation of the same inequalities, most of the checks below. Scripts that mention Theorems A, B, 4.1, 6.4 or Step 1-4 belong to earlier revisions of the paper, whose numbering is not that of the condensed paper (see the long version, git commit `6ca82d6~1`, for revision 4).
+partition, Cañete–Ritoré Conjecture 5.2) is computer-assisted (Lemma K and the symmetrization Lemma sym are proved in the paper, with no cited symmetrization theorem). It has not been independently
+refereed. **Only `v2/` checks the numbers of the paper** (`constants.py`, `explicit.py`, `hfam.py`; written from the formulas of the paper; see `disk4/v2/README.md`). The checks in the table below are an *earlier route* with different constants (lambda = 0.4, t0 = 0.06, window [0.635, 0.939], outer part |b| >= 0.7 and s >= 0.5, a 303,659-cell table for Phi, not the explicit inequalities (S1)-(S6)); they corroborate the method, not the paper's inequalities, and the proposition numbers in the table refer to that route's analogues. Scripts that mention Theorems A, B, 4.1, 6.4 or Step 1-4 belong to earlier revisions of the paper, whose numbering is not that of the condensed paper (see the long version, git commit `6ca82d6~1`, for revision 4).
 
 | Check | Command | Expected | Time |
 |---|---|---|---|
@@ -90,7 +90,7 @@ implementation of the same inequalities, most of the checks below. Scripts that 
 | Topology budget, case split (earlier route) | `python3 budget2.py` | `True`, one intended `False` | seconds |
 | Stray area below 0.06 (earlier route; Proposition 5.4 in the current paper) | `cd stray && python3 stray_thm.py 0.06` | `RESULT True` | 100 s |
 | Compactness, s <= 0.99 and abs(b) <= 0.95 (earlier route) | `python3 step3.py` | `RESULT True` | under 1 s |
-| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (Section 5, Proposition 5.4) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
+| Stray area below 0.06 for minimizers of $L+\mu\Delta$ (earlier route; in the current paper Proposition 5.4 is proved from (S1)-(S6) with no table) | `cd stray && python3 pen_stray.py 2.2 -1.4 0.06` | `RESULT True`; writes `pen_table.json` | 5 min |
 | Area window, Lemma 5.7 (run after `pen_stray.py`) | `python3 window.py` | window [0.635068, 0.938796] | seconds |
 | Non-H layouts excluded at unequal areas | `python3 layouts_pen.py 2.2 0.635 0.939` | `RESULT True`, 49 boxes (Proposition 5.10) | seconds |
 | H family at unequal areas (Proposition 5.12): $F\ge L^*$, equality only at the H | `python3 hpen.py 2.2 0.635 0.939` | `RESULT True`, 60,946 inner boxes, none unresolved | under 1 min |

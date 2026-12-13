@@ -90,6 +90,12 @@ def worker(spec, maxdepth=40):
         counts[c] = counts.get(c, 0) + 1
     return counts, [tuple((str(ia.lo(x)), str(ia.hi(x))) for x in b) for b in fails]
 
+def _pt(N, t, k):
+    """Interval enclosing lo(N) + (hi(N)-lo(N)) t/k, computed in interval arithmetic
+    (so .a rounds down and .b rounds up; exact for t = 0 and t = k up to the enclosure)."""
+    L, H = ia.I(ia.lo(N)), ia.I(ia.hi(N))
+    return L + (H - L) * ia.I(t) / ia.I(k)
+
 def local_lemma(k=8):
     """kappa, ||R0||, delta over N, with N cut into k^3 sub-boxes."""
     import mpmath
@@ -97,7 +103,7 @@ def local_lemma(k=8):
     for i in range(k):
         for j in range(k):
             for l in range(k):
-                cells.append(tuple(ia.I(ia.lo(N) + (ia.hi(N) - ia.lo(N)) * t / k, ia.lo(N) + (ia.hi(N) - ia.lo(N)) * (t + 1) / k)
+                cells.append(tuple(ia.I(_pt(N, t, k).a, _pt(N, t + 1, k).b)   # outward-rounded sub-box
                                    for N, t in zip(NBOX, (i, j, l))))
     gradG = [None] * 3; J = [[None] * 3 for _ in range(3)]
     for c in cells:
