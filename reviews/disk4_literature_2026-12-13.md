@@ -55,3 +55,22 @@ regions, areas near pi/4, symmetric triangle-type competitor assumed, no identif
 on the 12 December reading, and the year 2007 is unconfirmed. Someone with browser access should open
 http://hdl.handle.net/10481/1644 and confirm. Semantic Scholar/OpenAlex coverage is incomplete (e.g. conference
 proceedings such as Cañete-Ritoré RSME 2004 not found). Citing-work screening used titles/abstracts except where noted.
+
+## 7. Cañete's thesis, Section 7.6 (read from page images supplied by the user, 13 Dec 2026)
+
+Pages 159-160 (PDF pages 174-175 of 229) were read from screenshots the user took of the
+digibug.ugr.es copy; the images are not stored in this repository. In our own words:
+- Lemma 7.6.1 compares two configurations at equal areas pi/4: the H type (configuration (1) of the
+  thesis's Figure 7.9) and the type with an inner three-sided region surrounded by three four-sided
+  regions, and says the H type has less perimeter. As a consequence it states that, for four
+  *connected* regions with areas near pi/4, the minimizer is of the H type.
+- Proof outline: connectedness is assumed, and the reduction to these two types is called easy and not
+  proved. The competing type is taken to be 3-fold rotationally symmetric (described as natural, not
+  proved). Then the inner region has the highest pressure and is convex (Gauss-Bonnet), its perimeter is
+  at least pi, and if each of the three walls to the circle had length below 0.3 an inscribed-triangle
+  area estimate would give the inner region area above 1.03 > pi/4; so the perimeter exceeds
+  pi + 0.9 > 4, which rules it out by the thesis's Lemma 7.2.1. Near-equal areas follow by continuity of
+  the isoperimetric profile.
+- Not done there: connectedness, the case check, the asymmetric competitor, and identifying which member
+  of the H family is optimal.
+This agrees with the description in the paper's Prior work paragraph, which now cites the pages.
