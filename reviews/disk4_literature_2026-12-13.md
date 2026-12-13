@@ -30,8 +30,9 @@ Checked each by title/abstract; none proves the disk n=4 case.
 ## Other searches
 OpenAlex title searches ("least perimeter partition disk four regions", "four equal areas disc"), arXiv API
 queries (disk/disc, Ritore, Y-partition), zbMATH (CR, Paolini-Tamagnini, Cox-Flikkema entries found; no four-region
-disk entry). "Steiner clusters in the disk": no relevant hit. OEIS: constant 3.9457... not searched successfully
-(oeis.org not queried; no result to report). Earlier sweep: reviews/disk4_rev4_literature_2026-12-12.md.
+disk entry). "Steiner clusters in the disk": no relevant hit. OEIS: searched q=3.9457 and the digits 3.94570296; the constant is A307238 (Zhao Hui Du, 2019), described as a claimed
+minimal cut length for four equal pieces of a unit circle under stationarity assumptions (segments/arcs, 120 degree
+junctions, curvature sum zero, orthogonal contact); no proof, no minimality argument; see https://oeis.org/A307238. Earlier sweep: reviews/disk4_rev4_literature_2026-12-12.md.
 
 ## Bibliographic verification (Crossref; zbMATH ids in brackets)
 - CR: Canete, Ritore, IUMJ 53 (2004) no. 3, 883-904, doi 10.1512/iumj.2004.53.2489 [zbMATH 2124611]. OK.
@@ -40,6 +41,7 @@ disk entry). "Steiner clusters in the disk": no relevant hit. OEIS: constant 3.9
 - Morgan: Pacific J. Math. 165 (1994) no. 2, 347-361, doi 10.2140/pjm.1994.165.347. OK.
 - Osserman: Bull. AMS 84 (1978) no. 6, 1182-1238, doi 10.1090/S0002-9904-1978-14553-4. OK.
 - Maggi book 2012, CUP, doi 10.1017/CBO9781139108133; Finn 1986, Springer, doi 10.1007/978-1-4613-8584-4. OK.
+- OEIS A307238: entry matches L* = 3.9457029672671857138...; consistent with the paper's constant.
 - Thesis: handle http://hdl.handle.net/10481/1644 (Granada repository); year 2007 not confirmed by a primary page.
 
 ## Edits to papers/disk4.tex
@@ -47,6 +49,9 @@ DOIs/issue numbers added to bibitems; new bibitems HeadleyCox, Cox06, BogOudet; 
 states the search scope and its limits. Build: latexmk, 10 pages, no undefined references.
 
 ## Limits
-Download of the thesis PDF from digibug.ugr.es was blocked (host not allowed), so thesis claims rest on the
-12 December reading. OEIS not checked. Semantic Scholar/OpenAlex coverage is incomplete (e.g. conference
+Thesis re-check attempted after the host was allowed: digibug.ugr.es now answers but serves an anti-bot challenge page
+(not the PDF); I did not try to defeat it, and web.archive.org is not allowed. Thesis claims (Lemma 7.6.1: connected
+regions, areas near pi/4, symmetric triangle-type competitor assumed, no identification of the H) therefore still rest
+on the 12 December reading, and the year 2007 is unconfirmed. Someone with browser access should open
+http://hdl.handle.net/10481/1644 and confirm. Semantic Scholar/OpenAlex coverage is incomplete (e.g. conference
 proceedings such as Cañete-Ritoré RSME 2004 not found). Citing-work screening used titles/abstracts except where noted.
