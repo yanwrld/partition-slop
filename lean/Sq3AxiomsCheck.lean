@@ -184,3 +184,7 @@ import Sq3Proof
 #print axioms Sq3Proof.chord_le_length
 #print axioms Sq3Proof.dido_pos
 #print axioms Sq3Proof.dido
+#print axioms Sq3Proof.reflect_half_signed
+#print axioms Sq3Proof.reflect_half
+#print axioms Sq3Proof.reflect_half_chord
+#print axioms Sq3Proof.reflect_corner

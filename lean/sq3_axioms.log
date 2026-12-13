@@ -181,3 +181,7 @@
 'Sq3Proof.chord_le_length' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.dido_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sq3Proof.dido' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.reflect_half_signed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.reflect_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.reflect_half_chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sq3Proof.reflect_corner' depends on axioms: [propext, Classical.choice, Quot.sound]
