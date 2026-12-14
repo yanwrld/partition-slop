@@ -1,7 +1,7 @@
 Near H_{s*}: N = [s*-0.01, s*+0.01] x [0, 0.01]^2, p_end = [0.21452125999999999998919, 0.21452126000000000000275]
   kappa <= 0.4676, ||R0|| <= 1.1094, delta <= 0.1795
   F - L* >= c Delta with c >= 1.3532  ok
-  (3.9 s)
+  (4.4 s)
 Inner part: s in [0, 0.4], |b| <= 0.65, u, v >= 0, window [0.64, 0.93]
   boxes discarded, by reason: {'F': 66, 'G': 8, 'near': 1, 'outer': 96, 'window': 531}  total 702
   unresolved boxes: 0

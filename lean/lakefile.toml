@@ -11,3 +11,6 @@ name = "SqProof"
 
 [[lean_lib]]
 name = "DiskProof"
+
+[[lean_lib]]
+name = "Sq3Proof"

@@ -1,4 +1,4 @@
-"""Unequal-area version of Lemma 9 (rigorous, python-flint/Arb).
+"""Unequal-area version of Lemma 6.2 (Theorem 8.1, main case) (rigorous, python-flint/Arb).
 Claim: for all d in [0,1]^4,
    bt(d1,d2) + bt(d3,d4) + |w(d)| >= P0,
 where bt(p,q) = min over |delta|<=A of [ beta_{1/4+delta}(p,q) + LAM*|delta| ]  and

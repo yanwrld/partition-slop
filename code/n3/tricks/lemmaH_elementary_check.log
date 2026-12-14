@@ -1,0 +1,1 @@
+min P/min(sqrt(pi b),1) over cells found, by trace type: {'opposite': 1.0, 'adjacent<=2': 1.0001817546329868}

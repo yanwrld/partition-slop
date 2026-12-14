@@ -39,12 +39,13 @@
   arc[start angle=105,end angle=75,radius=1] -- cycle}
 \newcommand{\idea}{\par\smallskip\noindent\emph{Idea.}\ }
 
+
 \title[Four equal areas in a square: a second proof]{The least-perimeter partition of the square\\ into four equal areas: a second proof}
 \author{Ryan Liu}
 \author{Claude}
-\date{December 12, 2026 (revision 3)}
+\date{December 12, 2026 (revision 4, condensed)}
 \subjclass[2020]{49Q10 (primary); 52A40, 65G30}
-\keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, calibration, interval arithmetic}
+\keywords{isoperimetric partitions, minimal clusters, equal-area partitions of the square, interval arithmetic}
 
 \raggedbottom
 \begin{document}
@@ -52,51 +53,30 @@
 \begin{abstract}
 Among all partitions of the unit square into four sets of finite perimeter of area $\tfrac14$ each, the
 least total length of the interfaces inside the square is
-\[
-\Lstar=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3}=1.97559288478150051\ldots,
-\]
+$\Lstar=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3}=1.97559288478150051\ldots$,
 attained by a layout with two triple junctions on a diagonal, joined by a short straight wall, and four
-circular arcs. This was proved first, together with uniqueness, by a shorter calibration argument in a
-research note by aishvar (2026). We give an independent second proof of the minimum value, built from
-elementary isoperimetric estimates, an Euler-formula reduction to one family of layouts, an inequality in
-four real variables checked in rigorous ball arithmetic, a reflection argument at the corners and a merging
-argument for disconnected regions. We then show that the two proofs fit together: inserting the calibration
-of aishvar's note into our reduction removes the computer from the connected case entirely, and leaves a
-single small computer check in the whole argument. We explain what each proof provides. We also record that
-$\Lstar$ is transcendental. Lean~4 checks the closed form, the numerical comparisons and the
-transcendence.
+circular arcs. This was proved first, together with uniqueness, by a calibration argument in a research
+note by aishvar (2026). We give an independent second proof of the minimum value, from elementary isoperimetric estimates, an Euler-formula reduction, an inequality in four real variables checked in rigorous ball arithmetic, a reflection argument at the corners and a merging argument for disconnected regions. We also record that $\Lstar$ is transcendental.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Divide the unit square $Q=[0,1]^2$ into four regions of area $\tfrac14$. How short can the walls
-between them be? Write $L$ for the \emph{wall length}, the total length of the walls inside $Q$, each
-counted once. The $2\times2$ grid has $L=2$. The layout of Figure~\ref{fig:layout} does better: two triple
-junctions on a diagonal, joined by a short straight wall, with two circular arcs from each junction to the
-sides. Its wall length is
-\[
-\Lstar=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3}=1.97559288478150051592\ldots .
-\]
-If instead one adds the full perimeters of the four regions, each wall counts twice and the sides of
-$Q$ count once, so the sum is $4+2L$; for this layout it is
-$4+2\sqrt2+2\sqrt{1+\pi/3-\sqrt3}=7.951185769563\ldots$.
+Let the unit square $Q=[0,1]^2$ be divided into four regions of area $\tfrac14$; the \emph{wall length} $L$ is the
+total length of the walls inside $Q$, each counted once. The $2\times2$ grid has $L=2$; the layout of Figure~\ref{fig:layout} (Section~\ref{sec:statement}), with two triple
+junctions on a diagonal joined by a short straight wall and two circular arcs from each junction to the sides, does better.
 
 \begin{theorem}[Main theorem; computer-assisted]\label{thm:main}
 Among all partitions of $Q$ into four sets of finite perimeter of area $\tfrac14$ each, the least value
-of the wall length $L=\tfrac12\sum_i\Per(R_i;\intQ)$ is
+of $L=\tfrac12\sum_i\Per(R_i;\intQ)$ is
 \[
-\Lstar=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3},
+\Lstar=\sqrt2+\sqrt{1+\frac{\pi}{3}-\sqrt3}=1.97559288478150051592\ldots,
 \]
 and $\Lstar$ is transcendental.
 \end{theorem}
 
-The value is attained by the layout of Figure~\ref{fig:layout}. Our proof of the inequality is
-computer-assisted (Lemma~\ref{lem:nine} and Theorem~\ref{thm:alpha} are checked in ball arithmetic); the
-combined proof of Section~\ref{sec:short} needs only one small computer check. Transcendence is
-Proposition~\ref{prop:transc}. It is not new in substance: the constant is sequence A307235 of the
-OEIS \cite{OEIS}, which links to the OEIS index of transcendental numbers, and the proof takes one line.
+The inequality is computer-assisted only through Theorem~\ref{thm:alpha}, cases (1)--(5): the main case is proved by hand (Lemma~\ref{lem:calib}, Corollary~\ref{cor:calib}), and the computer check of Lemma~\ref{lem:nine} is an independent alternative. Transcendence (Proposition~\ref{prop:transc}) is not new: see OEIS A307235 \cite{OEIS}.
 
 \begin{figure}[ht]
 \centering
@@ -122,254 +102,89 @@ OEIS \cite{OEIS}, which links to the OEIS index of transcendental numbers, and t
 \caption{The minimizing layout, to scale. Each arc has radius $R=1.7813\ldots$, turns through
 $15^\circ$, meets its side at a right angle and the other walls at $120^\circ$. The straight wall
 $J_1J_2$ has length $2\sqrt2\,a=0.1102\ldots$. The regions are numbered so that $R_1$ and $R_2$, the
-\emph{diagonal regions}, sit at opposite corners on the diagonal through $J_1$ and $J_2$. The shaded
-diagonal regions are quarters of one convex shape, the shape $W$ of Section~\ref{sec:short}, scaled by $R$
-and centered at the corners.}
+\emph{diagonal regions}, sit at opposite corners on the diagonal through $J_1$ and $J_2$.}
 \label{fig:layout}
 \end{figure}
 
-\paragraph{History.} Cox and Flikkema \cite{CoxFlikkema} found this layout numerically, among minimal
-configurations of $N$ equal-area bubbles confined to a square, and trace it to earlier conjectures of
-Tomonaga \cite{Tomonaga} and Bleicher \cite{Bleicher}. A research note by aishvar \cite{FourRegion} proves that it is the minimum among all
+\paragraph{Prior work.} Cox and Flikkema \cite{CoxFlikkema} found this layout numerically (minimal configurations of $N$ confined equal-area bubbles) and trace it to earlier conjectures of
+Tomonaga and Bleicher \cite{Tomonaga,Bleicher}. A research note by aishvar \cite{FourRegion} proves that it is the minimum among all
 partitions into sets of finite perimeter, disconnected regions included, and that it is the unique
-minimizer up to symmetry. Its method assigns to each region a constant vector pointing to its corner;
-the divergence theorem turns these into a fixed part $\sqrt2$ of the wall length, and the Wulff
-inequality \cite{FMP} for the intersection of four unit disks bounds the rest, with no computer check.
+minimizer up to symmetry. Its method assigns to each region a constant vector pointing to its corner, and uses the divergence theorem and the Wulff inequality \cite{FMP}; no computer check is needed.
 The note describes itself as AI-assisted and not yet peer-reviewed. We read it in full, checked its
-first section by hand and all of its numerical cutoffs in Lean, and found no error. Companion papers treat
-three equal areas in the square \cite{Three} and four equal areas in the disk \cite{Disk}.
+first section by hand and all of its numerical cutoffs in Lean, and found no error. Companion papers: \cite{Three} (three areas in the square), \cite{Disk} (four in the disk).
 
-\paragraph{This paper.} We found the proof of Sections~\ref{sec:statement}--\ref{sec:conn}
-independently, before we saw \cite{FourRegion}. It is a second proof of the minimum value; it does not prove
-uniqueness. It has three features that may be useful beyond this problem: a classification of all
-connected layouts by an Euler count (only four survive), a corner estimate built from Dido's problem by
-reflection, and an unequal-area version of the theorem with an explicit loss, $L\ge
-\Lstar-0.79\sum|\delta_i|$, which is what makes the merging of disconnected regions work.
-
-Section~\ref{sec:short} then combines the two approaches. The calibration of \cite{FourRegion} proves the
-one case that our reduction leaves to the computer, in half a page and for unequal areas as well, and
-an elementary cutting argument from \cite{FourRegion} replaces our only citation of a surface isoperimetric
-theorem. What remains is one small computer check, over the area deviations of the layouts other than
-the main one. Section~\ref{sec:relate} explains how the two proofs relate and what each one provides.
-
-\paragraph{How to read the paper.} Section~\ref{sec:overview} gives the strategy with no proofs. A reader
-who wants the shortest complete argument can read Sections~\ref{sec:statement}--\ref{sec:cases}, then
-Section~\ref{sec:short}, then Sections~\ref{sec:reg}--\ref{sec:conn}. The computer-assisted steps are in
-Appendix~\ref{app:comp}, and Appendix~\ref{app:status} lists exactly what is cited, what is computed and
-what is checked in Lean.
-
-\paragraph{Status of each claim.} As in the companion papers, we label each claim \emph{proven} (by hand),
-\emph{computer-assisted} (the proof uses a rigorous ball-arithmetic check, whose code and logs are in the
-repository \cite{Repo}), \emph{numerical only} or \emph{open}. Every result we state is proven or
-computer-assisted, and computer-assisted results say so in their headings. Uniqueness of the minimizer is
-not claimed here; \cite{FourRegion} proves it. The paper has had internal review only and no outside
-refereeing.
-
-\section{Overview of the proof}\label{sec:overview}
-
-\paragraph{Why this layout?} Three facts about minimizers explain its shape. Walls are arcs of constant
-curvature (otherwise a local deformation shortens them at fixed areas). Three walls meet at $120^\circ$
-(otherwise moving the junction shortens them). Walls meet the sides of $Q$ at right angles (otherwise
-sliding the endpoint shortens them). The $2\times2$ grid has four walls meeting at $90^\circ$, which
-violates the second fact: splitting its center into two triple junctions joined by a short wall saves
-length. With the short wall on a diagonal, the half-turn and the reflection in that diagonal are
-preserved as symmetries, and Figure~\ref{fig:layout} is the result. The two diagonal regions $R_1$, $R_2$
-are each bounded by two sides of $Q$ and two arcs of radius $R$; four copies of one of them, reflected
-across the two sides at its corner, form a rounded square.
-
-\paragraph{Why a proof needs work.} These facts are necessary conditions for a minimizer, not a proof
-that this layout is the minimizer. A competitor could have more junctions, islands, regions touching
-three sides, or disconnected regions. The proof has to rule all of these out with lower bounds on
-length, and in the end compare the candidate with its nearest competitors, which differ from it by a
-fraction of a percent.
-
-\paragraph{The steps.} Figure~\ref{fig:roadmap} shows how they fit together.
-\begin{enumerate}[leftmargin=*,label=\textbf{\arabic*.}]
-\item \emph{A minimizer exists and is regular} (Section~\ref{sec:reg}). Its walls form a finite graph of
-smooth arcs that avoid the corners of $Q$. This is standard geometric measure theory, plus a reflection
-argument at the corners.
-\item \emph{Disconnected regions cost too much} (Section~\ref{sec:conn}). A stray piece of a region has
-small area but needs a wall of length comparable to the square root of its area. Moving it to a neighbor
-saves that wall and changes the areas a little, so it is enough to prove the theorem for connected
-regions with slightly unequal areas (Theorem~\ref{thm:alpha}).
-\item \emph{Only four layouts} (Section~\ref{sec:count}). With connected regions, Euler's formula and the
-fact that every junction has at least three walls leave four combinatorial types: three walls across the
-square, a Y with one crossing wall, an X, and an H.
-\item \emph{All but one are easy} (Section~\ref{sec:cases}). Reflection turns isoperimetric inequalities
-for the whole plane into lower bounds for a region according to how many corners of $Q$ it holds. These
-bounds beat $\Lstar$ for every layout except an H or X in which every region holds exactly one corner.
-\item \emph{The main case} (Section~\ref{sec:mainred}). For that H, the two diagonal regions
-are bounded below by reflecting each of them into a closed curve and applying Dido's problem; the middle
-wall is at least the distance between the junctions. This reduces everything to an inequality in the four
-coordinates of the junctions, which is checked by computer (Appendix~\ref{app:comp}). Alternatively, the
-calibration of \cite{FourRegion} proves this case directly (Section~\ref{sec:short}).
-\end{enumerate}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[
-  box/.style={draw,rounded corners=2pt,align=center,font=\small,inner sep=4pt,text width=4.3cm},
-  arr/.style={-{Stealth[length=2.2mm]},thick}]
-\node[box] (ex) {A minimizer exists; walls are smooth and avoid corners (\S\ref{sec:reg})};
-\node[box,below=5mm of ex] (mg) {Merge stray cells: connected regions, areas $\tfrac14+\delta_i$ (\S\ref{sec:conn})};
-\node[box,below=5mm of mg] (ct) {Euler count: four layouts (\S\ref{sec:count})};
-\node[box,below left=6mm and -18mm of ct] (hd) {All layouts but one: by hand (\S\ref{sec:cases})};
-\node[box,below right=6mm and -18mm of ct] (mc) {Main case: Dido and ball arithmetic (\S\ref{sec:mainred}, App.~\ref{app:comp})\\ or calibration (\S\ref{sec:short})};
-\draw[arr] (ex) -- (mg);
-\draw[arr] (mg) -- (ct);
-\draw[arr] (ct) -- (hd);
-\draw[arr] (ct) -- (mc);
-\end{tikzpicture}
-\caption{The structure of the proof.}
-\label{fig:roadmap}
-\end{figure}
+\paragraph{This paper.} We found the proof below independently, before we saw \cite{FourRegion}; it is a
+second proof of the minimum value and does not prove uniqueness. It rests on an Euler-count
+classification of connected layouts, a corner estimate from Dido's problem by
+reflection, and an unequal-area theorem with explicit loss $L\ge\Lstar-0.79\sum|\delta_i|$ for disconnected
+regions. Each claim is \emph{proven} (by hand) or \emph{computer-assisted}
+(a rigorous ball-arithmetic check; code and logs in the repository \cite{Repo}). The main case is proved by the calibration of \cite[\S1]{FourRegion} (Section~\ref{sec:mainred}), which needs no computer; our Dido-route proof of it, which does, is kept as an independent check. What remains computer-assisted is one small check over the area deviations of the other layouts. Internal review only.
 
 \section{Statement and the candidate}\label{sec:statement}
 
-Let $Q=[0,1]^2$. For a set $E$ of finite perimeter and an open set $V$, $\Per(E;V)$ is the relative
-perimeter of $E$ in $V$ (the length of its reduced boundary inside $V$). A \emph{partition} of $Q$ is a
-quadruple $F=(F_1,\dots,F_4)$ of disjoint sets of finite perimeter whose union is $Q$ up to a null set; we
-put
-\[
-\Per(F;V)=\tfrac12\sum_{i=1}^4\Per(F_i;V),\qquad \Per(F)=\Per(F;\intQ),
-\]
-so that each wall is counted once. A \emph{split} is a quadruple of disjoint open sets
-$R_1,\dots,R_4\subset Q$ of area $1/4$ each whose closures cover $Q$; its sets are its \emph{regions}.
-Its \emph{walls} are the points of $\intQ$ lying on the boundary of two different regions, and its
-\emph{wall length} $L$ is their total length (one-dimensional Hausdorff measure). For a split whose
-regions have finite perimeter, $L=\Per(R)$ with $R=(R_1,\dots,R_4)$. A \emph{layout} is the combinatorial
-type of the walls of a split: how many junctions there are and how the walls join them to one another and
-to $\partial Q$.
-
-\begin{definition}\label{def:class}
-Class $\cAp$ consists of the splits in which each region is the interior of its closure, and the walls
+A \emph{partition} of $Q$ is a quadruple of disjoint sets of finite perimeter whose union is $Q$ up to a
+null set; $\Per(F)=\tfrac12\sum_i\Per(F_i;\intQ)$, $\Per(E;V)$ being the perimeter of $E$ in the open set $V$. A \emph{split} is a quadruple of disjoint open
+sets $R_1,\dots,R_4\subset Q$ (the \emph{regions}) whose closures cover $Q$, of area $1/4$ unless stated otherwise; its
+\emph{walls} are the points of $\intQ$ on the boundary of two regions, and its \emph{wall length} $L$ their total length. A \emph{layout} is the combinatorial type of the walls.
+\emph{Class $\cAp$} consists of the splits in which each region is the interior of its closure and the walls
 form a finite graph of rectifiable simple arcs that meet only at their endpoints, meet $\partial Q$ only
-at their endpoints, and never end at a corner of $Q$. Class $\cA$ is the part of $\cAp$ in which every
-region is connected. For a union $U$ of regions, $\Per(U)=\Per(U;\intQ)$ is the length of the walls separating $U$
-from the other regions, and the \emph{trace} of $U$ is the part of $\partial Q$ bordering $U$.
-\end{definition}
+at their endpoints, and never end at a corner of $Q$; \emph{class $\cA$} is the part of $\cAp$ with all regions
+connected. For a union $U$ of regions, $\Per(U)$ is the length of the walls between $U$ and the other
+regions, and the \emph{trace} of $U$ is the part of $\partial Q$ bordering $U$. The definitions apply to other areas summing to $1$.
 
-The same definitions apply to quadruples with other areas adding up to $1$; we use this in
-Section~\ref{sec:conn}. Set
+Set
 \begin{equation}\label{eq:const}
 \begin{gathered}
-\theta_0=\frac{\pi}{12},\qquad K=1+\frac{\theta_0-\sin\theta_0\cos\theta_0}{\sin^2\theta_0},\qquad
-u=\frac{1}{2\sqrt K},\\ R=\frac{u}{\sin\theta_0},\qquad a=\tfrac12-u,\qquad \Lstar=\frac{\pi R}{3}+2\sqrt2\,a .
+\theta_0=\frac{\pi}{12},\quad K=1+\frac{\theta_0-\sin\theta_0\cos\theta_0}{\sin^2\theta_0},\quad
+u=\frac{1}{2\sqrt K},\quad R=\frac{u}{\sin\theta_0},\\ a=\tfrac12-u,\qquad \Lstar=\frac{\pi R}{3}+2\sqrt2\,a .
 \end{gathered}
 \end{equation}
-
-Section~\ref{sec:candidate} below shows that this $\Lstar$ agrees with the closed form of
-Theorem~\ref{thm:main}.
 
 \begin{theorem}[Connected splits; computer-assisted]\label{thm:A}
 Every split in class $\cA$ has $L\ge \Lstar$.
 \end{theorem}
 
-The inequality in Theorem~\ref{thm:main} follows from three facts: a minimizing partition exists and,
-after a choice of representatives, is a split in $\cAp$ (Section~\ref{sec:reg}); every split in $\cAp$
-has $L\ge \Lstar$ (Section~\ref{sec:conn}, using Theorem~\ref{thm:A} and its unequal-area form,
-Theorem~\ref{thm:alpha}); and the layout below has wall length $\Lstar$. In our proof both
-Theorem~\ref{thm:A} and Theorem~\ref{thm:alpha} use ball arithmetic. In the combined proof of
-Section~\ref{sec:short}, Theorem~\ref{thm:A} needs no computer and Theorem~\ref{thm:alpha} needs one
-check, for the layouts other than the main case.
+The inequality of Theorem~\ref{thm:main} follows from: a minimizer exists and is a split in $\cAp$ (Section~\ref{sec:reg}); every split in $\cAp$ has $L\ge \Lstar$ (Section~\ref{sec:conn}, from Theorem~\ref{thm:A} and its unequal-area form Theorem~\ref{thm:alpha}); the candidate below has wall length $\Lstar$.
 
-\subsection{The candidate}\label{sec:candidate} The junctions are $J_1=(\tfrac12-a,\tfrac12+a)$ and
-$J_2=(\tfrac12+a,\tfrac12-a)$, joined by a straight wall of length $2\sqrt2\,a$. From $J_1$ circular arcs
-of radius $R$ run to the top and left sides, and from $J_2$ to the bottom and right sides. Each arc turns
-through $\theta_0=15^\circ$, leaves its junction at $120^\circ$ to the other walls there, and meets its
-side at a right angle; the four arcs have total length $4R\theta_0=\pi R/3$. Rising from $J_1$ to the top
-side takes height $u$, and an arc that ends vertical after turning $\theta_0$ rises $R\sin\theta_0$, so
-$R=u/\sin\theta_0$.
+\paragraph{The candidate.} The junctions are $J_1=(\tfrac12-a,\tfrac12+a)$ and $J_2=(\tfrac12+a,\tfrac12-a)$,
+joined by a straight wall of length $2\sqrt2\,a$. From $J_1$ circular arcs of radius $R$ run to the top and
+left sides, and from $J_2$ to the bottom and right sides. Each arc turns through $\theta_0=15^\circ$,
+leaves its junction at $120^\circ$ to the other walls and meets its side at a right angle; the four arcs
+have total length $\pi R/3$. An arc that ends vertical after turning $\theta_0$ rises $R\sin\theta_0$, so $u=R\sin\theta_0$.
 
-\paragraph{Areas.} Reflection in the diagonal $y=1-x$ fixes the top-left region $R_1$, so $R_1$ is the
-union of two congruent triangles and two congruent circular segments (Figure~\ref{fig:areas}):
+\emph{Areas.} Reflection in the diagonal fixes the top-left region $R_1$, which is the union of two
+congruent triangles $OJ_1T$, $OJ_1S$ ($O$ the corner, $T,S$ the arc endpoints on the sides) and two
+congruent circular segments over the chords $J_1T$, $J_1S$:
 \[
-|R_1|=u^2\Bigl(1+\frac{1-\cos\theta_0}{\sin\theta_0}\Bigr)+\frac{u^2}{\sin^2\theta_0}(\theta_0-\sin\theta_0)=Ku^2,
+|R_1|=u^2\Bigl(1+\frac{1-\cos\theta_0}{\sin\theta_0}\Bigr)+\frac{u^2}{\sin^2\theta_0}(\theta_0-\sin\theta_0)=Ku^2 .
 \]
-using
-\[
-\frac{\theta_0-\sin\theta_0\cos\theta_0}{\sin^2\theta_0}=\frac{1-\cos\theta_0}{\sin\theta_0}+\frac{\theta_0-\sin\theta_0}{\sin^2\theta_0}.
-\]
-The half-turn about the center swaps the regions in pairs, so all four areas equal $1/4$ exactly when
-$Ku^2=1/4$; since $K(\frac12-a)^2$ is strictly decreasing in $a\in[0,\frac12)$ there is exactly one
-solution. Numerically (certified in ball arithmetic)
-\begin{gather*}
-a=0.03895871334885\ldots,\qquad u=0.46104128665114\ldots,\\
-R=1.78132674304754\ldots,\qquad \Lstar=1.97559288478150\ldots .
-\end{gather*}
+The half-turn about the center swaps the regions in pairs, so all four areas are $1/4$ exactly when
+$Ku^2=1/4$; as $K(\frac12-a)^2$ decreases strictly in $a\in[0,\frac12)$ there is exactly one
+solution, $a=0.0389587\ldots$, $u=0.4610412\ldots$, $R=1.7813267\ldots$ (certified in ball arithmetic).
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=7]
-\def\R{1.7813267}
-\coordinate (C) at (0,1); \coordinate (J) at (0.4610413,0.5389587);
-\coordinate (T) at (0.5217385,1); \coordinate (Lp) at (0,0.4782615);
-\fill[blue!10] (C) -- (T) -- (J) -- (Lp) -- cycle;
-\fill[orange!35] (T) arc[start angle=0,end angle=-15,radius=\R] -- cycle;
-\fill[orange!35] (Lp) arc[start angle=-90,end angle=-75,radius=\R] -- cycle;
-\draw[thick] (0,0.42) -- (C) -- (0.58,1);
-\draw[very thick] (T) arc[start angle=0,end angle=-15,radius=\R];
-\draw[very thick] (Lp) arc[start angle=-90,end angle=-75,radius=\R];
-\draw[very thick] (J) -- ++(0.03,-0.03);
-\draw[dashed] (C) -- (J); \draw (J) -- (T); \draw (J) -- (Lp);
-\draw[gray,dotted] (J) -- (0.4610413,1.06); \draw[gray,dotted] (J) -- (-0.06,0.5389587);
-\draw[gray,<->] (0,1.05) -- node[above] {\small $u$} (0.4610413,1.05);
-\draw[gray,<->] (-0.05,1) -- node[left] {\small $u$} (-0.05,0.5389587);
-\fill (J) circle[radius=0.006] node[below left] {\small $J_1$};
-\node[above right] at (T) {\small $T$}; \node[below left] at (Lp) {\small $S$};
-\node[above left] at (C) {\small $O$};
-\end{tikzpicture}
-\caption{The top-left region of the candidate, to scale, with $O$ the corner of $Q$ and $T$, $S$ the ends
-of the arcs on the sides. It is cut into two triangles $OJ_1T$ and $OJ_1S$ (blue) and two thin circular
-segments between the arcs and the chords $J_1T$, $J_1S$ (orange). The dashed diagonal is the axis of
-symmetry. The junction is at distance $u$ from both sides; each arc has radius
-$R$, turns through $15^\circ$ and meets its side at a right angle.}
-\label{fig:areas}
-\end{figure}
-
-\paragraph{Closed form.} Since $(1-\cos\theta)/\sin\theta=\tan(\theta/2)$, the
-constant is $K=1+\tan\frac{\pi}{24}+(\frac{\pi}{12}-\sin\frac{\pi}{12})/\sin^2\frac{\pi}{12}$ and
-$\Lstar=\sqrt2+(\pi/(3\sin\frac{\pi}{12})-2\sqrt2)/(2\sqrt K)$. Using
-$\sin\frac{\pi}{12}\cos\frac{\pi}{12}=\frac14$ and $\sin^2\frac{\pi}{12}=\frac{2-\sqrt3}{4}$,
-\[
-K=1+(2+\sqrt3)\Bigl(\frac{\pi}{3}-1\Bigr),\qquad \frac{1}{\sin(\pi/12)}=\sqrt6+\sqrt2 .
-\]
-The shorter form used in \cite{FourRegion} follows from the identity, with $t=\pi/3$,
-\begin{gather*}
-N:=\frac{\pi(\sqrt6+\sqrt2)}{3}-2\sqrt2=\sqrt2\,\bigl(t(\sqrt3+1)-2\bigr)>0,\\
-N^2=4\bigl[(2+\sqrt3)t^2-2(1+\sqrt3)t+2\bigr]=4K(1+t-\sqrt3),
-\end{gather*}
-which gives $\Lstar-\sqrt2=Nu=N/(2\sqrt K)=\sqrt{1+\pi/3-\sqrt3}$. We write
+\emph{Closed form.} Since $\sin\theta_0\cos\theta_0=\frac14$, $\sin^2\theta_0=\frac{2-\sqrt3}{4}$,
+$(1-\cos\theta)/\sin\theta=\tan(\theta/2)$ and $1/\sin\theta_0=\sqrt6+\sqrt2$, $K=1+(2+\sqrt3)(\frac\pi3-1)$. With $t=\pi/3$ and
+$N:=\frac{\pi(\sqrt6+\sqrt2)}{3}-2\sqrt2=\sqrt2(t(\sqrt3+1)-2)>0$ one checks $N^2=4K(1+t-\sqrt3)$, so $\Lstar-\sqrt2=Nu=N/(2\sqrt K)=\sqrt{1+\pi/3-\sqrt3}$. Write
 \begin{equation}\label{eq:k}
-k=\sqrt{1+\frac{\pi}{3}-\sqrt3}=0.5613793\ldots,\qquad \Lstar=\sqrt2+k,\qquad R=\frac1k .
+k=\sqrt{1+\tfrac{\pi}{3}-\sqrt3}=0.5613793\ldots,\qquad \Lstar=\sqrt2+k .
 \end{equation}
-(For $R=1/k$: expanding gives $N(\sqrt6+\sqrt2)=4\bigl[(2+\sqrt3)\frac\pi3-1-\sqrt3\bigr]=4K$, so
-$Rk=(\sqrt6+\sqrt2)u\cdot Nu=4Ku^2=1$.) This proves the closed form in Theorem~\ref{thm:main}.
+This proves the closed form in Theorem~\ref{thm:main}.
 
 \begin{proposition}[transcendence]\label{prop:transc}
 $\Lstar$ is transcendental.
 \end{proposition}
 \begin{proof}
-By the computation above, $K=C_0+D_0\pi$ with $C_0,D_0$ algebraic and $D_0=(2+\sqrt3)/3\ne0$. If
-$\Lstar$ were algebraic, squaring $2\sqrt K(\Lstar-\sqrt2)=A\pi-B$ with $A=(\sqrt6+\sqrt2)/3$, $B=2\sqrt2$
-would give $A^2\pi^2-2AB\pi+B^2-4(\Lstar-\sqrt2)^2(C_0+D_0\pi)=0$, a nonzero polynomial equation for $\pi$
-over the algebraic numbers, contradicting Lindemann's theorem. (Equivalently, \eqref{eq:k} gives
-$\pi=3\bigl((\Lstar-\sqrt2)^2-1+\sqrt3\bigr)$.)
+By \eqref{eq:k}, $\pi=3\bigl((\Lstar-\sqrt2)^2-1+\sqrt3\bigr)$; if $\Lstar$ were algebraic, so would be $\pi$,
+contradicting Lindemann's theorem.
 \end{proof}
 
 \section{Isoperimetric tools}\label{sec:tools}
-
-Everything in Sections~\ref{sec:tools}--\ref{sec:mainred} rests on the classical isoperimetric
-inequality and two tricks for using it inside a square: \emph{reflection}, which turns a region touching
-the sides into a closed curve in the plane, and \emph{Dido's problem}, which handles a curve with fixed
-endpoints.
+\begingroup\small
 
 \begin{lemma}[isoperimetric inequality]\label{lem:iso}
 A closed rectifiable curve of length $\ell$ enclosing signed area $A$ has $\ell^2\ge4\pi|A|$.
 \end{lemma}
-
-\idea A curve with fixed ends $z,z'$ that cuts off a given area from its chord is shortest when it is an
-arc of a circle; completing the arc to a full circle reduces this to Lemma~\ref{lem:iso} (Figure~\ref{fig:dido}).
+This is classical: Hurwitz's Fourier proof \cite{Hurwitz} covers rectifiable curves (see also \cite{Osserman}).
 
 \begin{lemma}[Dido]\label{lem:dido}
 Let $\gamma$ be a rectifiable curve from $z$ to $z'$, $c=|z-z'|$, and $s$ the signed area enclosed by
@@ -377,7 +192,6 @@ $\gamma$ followed by the chord back to $z$. Then $\operatorname{length}(\gamma)\
 \[
 \varphi(c,A)=c\,\frac{\theta}{\sin\theta},\qquad A=c^2h(\theta),\qquad h(\theta)=\frac{2\theta-\sin2\theta}{8\sin^2\theta},\quad 0\le\theta<\pi .
 \]
-Here $2\theta$ is the angle that the optimal arc subtends at its center.
 \end{lemma}
 \begin{proof}
 $h$ increases from $0$ to $\infty$, so the arc of chord $c$ cutting off area $|s|$ exists; let $\rho$ be
@@ -386,50 +200,17 @@ the enclosed signed area $|s|+(\pi\rho^2-|s|)=\pi\rho^2$. Lemma~\ref{lem:iso} gi
 $(\operatorname{length}\gamma+2\pi\rho-\varphi)^2\ge4\pi^2\rho^2$, so $\operatorname{length}\gamma\ge\varphi$.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.6]
-\fill[blue!6] (0,0) .. controls (0.3,0.9) and (0.9,0.3) .. (1.3,0.8) .. controls (1.6,1.1) and (1.9,0.5) .. (2,0) -- cycle;
-\draw[very thick] (0,0) .. controls (0.3,0.9) and (0.9,0.3) .. (1.3,0.8) .. controls (1.6,1.1) and (1.9,0.5) .. (2,0);
-\draw[thick,dashed,red!70!black] (0,0) arc[start angle=158.2,end angle=21.8,radius=1.077];
-\draw[dotted,red!70!black] (2,0) arc[start angle=21.8,end angle=-201.8,radius=1.077];
-\draw (0,0) -- node[below=-1pt] {\small $c$} (2,0);
-\fill (0,0) circle[radius=0.03] node[left] {\small $z$};
-\fill (2,0) circle[radius=0.03] node[right] {\small $z'$};
-\node at (1.3,1.08) {\small $\gamma$};
-\node at (0.95,0.28) {\small $s$};
-\end{tikzpicture}
-\caption{Dido's problem. Among curves $\gamma$ from $z$ to $z'$ that cut off area $s$ from the chord,
-the circular arc (dashed) is shortest. To see it, close $\gamma$ with the rest of the arc's circle
-(dotted) and apply the isoperimetric inequality.}
-\label{fig:dido}
-\end{figure}
-
-
-\idea The bound $\varphi(c,A)$ is awkward to add up over several curves, because it is a nonlinear function
-of the area. Trading area for length at a fixed rate $1/r$ linearizes it: $\varphi-A/r$ is smallest for
-the arc of radius exactly $r$, whatever the area. This is the one-curve version of a calibration, and at
-$r=R$ it is tight for the arcs of Figure~\ref{fig:layout}.
-
 \begin{lemma}[dual form]\label{lem:dual}
 Let $r>0$, $0\le c\le2r$ and $0\le A\le\pi r^2/2$. Then
-\[
-\varphi(c,A)-\frac{A}{r}\ \ge\ M_r(c):=r\arcsin\frac{c}{2r}+\frac c2\sqrt{1-\frac{c^2}{4r^2}} .
-\]
+$\varphi(c,A)-\frac{A}{r}\ \ge\ M_r(c):=r\arcsin\frac{c}{2r}+\frac c2\sqrt{1-\frac{c^2}{4r^2}}$.
 \end{lemma}
 \begin{proof}
 Let $\psi(\theta)=c\theta/\sin\theta-c^2h(\theta)/r$. Then $\psi'(\theta)=c\,h'(\theta)(2\sin\theta-c/r)$
 with $h'(\theta)=(\sin\theta-\theta\cos\theta)/(2\sin^3\theta)>0$. With $\theta^*=\arcsin(c/2r)$, $\psi$
 decreases on $[0,\theta^*]$, increases on $[\theta^*,\pi-\theta^*]$ and decreases after. The arc at
 $\pi-\theta^*$ cuts off area $r^2(2\pi-2\theta^*+\sin2\theta^*)/2\ge\pi r^2/2\ge A$, so on the allowed
-range the minimum is $\psi(\theta^*)=M_r(c)$. For $c=0$ the claim is $2\sqrt{\pi A}\ge A/r$, true for
-$A\le4\pi r^2$.
+range the minimum is $\psi(\theta^*)=M_r(c)$. For $c=0$ it reads $2\sqrt{\pi A}\ge A/r$, true for $A\le4\pi r^2$.
 \end{proof}
-
-\idea A region that touches one side of $Q$ can be reflected across that side; the region and its mirror
-image form a set with no boundary on that side, twice the area and twice the wall length. A region at a
-corner can be reflected across both sides, giving four copies. The isoperimetric inequality for the
-reflected set then bounds the walls of the original region (Figure~\ref{fig:reflect}).
 
 \begin{lemma}[reflection]\label{lem:refl}
 Let $U$ be a union of regions of area $m$. If its trace lies in one side, $\Per(U)\ge\sqrt{2\pi m}$; in
@@ -440,262 +221,88 @@ Reflect $U$ across the side (or both sides at the corner); the copies glue along
 area $2m$ (or $4m$) and boundary length $2\Per(U)$ (or $4\Per(U)$). Apply Lemma~\ref{lem:iso}.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2.4]
-\def\wall{(0,0.62) .. controls (0.2,0.6) and (0.38,0.52) .. (0.5,0.42)
-  .. controls (0.58,0.3) and (0.6,0.15) .. (0.62,0)}
-\fill[blue!6] (0,0) -- \wall -- cycle;
-\foreach \sx/\sy in {-1/1,-1/-1,1/-1}
-  {\begin{scope}[xscale=\sx,yscale=\sy]\draw[thick,gray] \wall;\end{scope}}
-\draw[very thick] \wall;
-\draw[dashed] (-0.5,-0.42) rectangle (0.5,0.42);
-\draw[thick] (-0.9,0) -- (0.9,0) node[above] {\small side};
-\draw[thick] (0,-0.8) -- (0,0.8) node[above] {\small side};
-\fill (0.5,0.42) circle[radius=0.02] node[above right=-1pt] {\small $J$};
-\fill (0,0) circle[radius=0.02];
-\node[below left] at (0,0) {\small $O$};
-\node at (0.27,0.2) {$\Omega$};
-\node at (-0.25,0.5) {\scriptsize $s_A$}; \node at (0.25,-0.5) {\scriptsize $s_A$};
-\draw[thin] (-0.56,0.2) -- (-0.78,0.32) node[left=-2pt] {\scriptsize $s_B$};
-\draw[thin] (0.56,-0.2) -- (0.78,-0.32) node[right=-2pt] {\scriptsize $s_B$};
-\draw[gray,<->] (-0.5,-0.92) -- node[below=-1pt] {\small $2p$} (0.5,-0.92);
-\draw[gray,<->] (1.18,-0.42) -- node[right=-1pt] {\small $2q$} (1.18,0.42);
-\end{tikzpicture}
-\caption{A region $\Omega$ at a corner $O$ of $Q$ (shaded; drawn after a rotation, with its sides along
-the axes) and its three mirror images across the two sides at $O$. Their union is a set with four times
-the area of $\Omega$ and four times its wall length. Its boundary passes through the corners of a
-$2p\times2q$ rectangle (dashed), where $J$ is at distance $p$ and $q$ from the two sides;
-Lemma~\ref{lem:corner} applies Dido's problem to the four caps over the sides of that rectangle, two of
-signed area $s_A$ and two of signed area $s_B$.}
-\label{fig:reflect}
-\end{figure}
-
-\begin{lemma}[crossing]\label{lem:cross}
-If the trace of $U$ contains a side and the trace of its complement contains the opposite side, then
-$\Per(U)\ge1$.
-\end{lemma}
-\begin{proof}
-Almost every segment perpendicular to that side runs from a point next to $U$ to a point next to the
-complement, so it meets a wall of $U$; projection onto the side is $1$-Lipschitz and covers it.
-\end{proof}
-
-The next two lemmas package these bounds according to how many corners of $Q$ a set holds.
-
 \begin{lemma}[one-arc trace]\label{lem:onearc}
 Let $U$ be a union of regions of area $x$ whose trace is a single arc (possibly a point or empty), with
-$n$ corners of $Q$ strictly inside the arc. Then $\Per(U)$ is at least
-\[
-\sqrt{2\pi x},\quad \sqrt{\pi x},\quad 1,\quad \sqrt{\pi(1-x)},\quad \sqrt{2\pi(1-x)}
-\]
-for $n=0,1,2,3,4$ respectively. In particular
-\[
-\Per(U)\ge F(x):=\min\bigl\{\sqrt{\pi x},\,1,\,\sqrt{\pi(1-x)}\bigr\}.
-\]
+$n$ corners of $Q$ strictly inside the arc. Then $\Per(U)$ is at least $\sqrt{2\pi x},\sqrt{\pi x},1,\sqrt{\pi(1-x)},\sqrt{2\pi(1-x)}$ for $n=0,\dots,4$ respectively; in particular $\Per(U)\ge F(x):=\min\{\sqrt{\pi x},1,\sqrt{\pi(1-x)}\}$.
 \end{lemma}
 \begin{proof}
-$n=0,1$: Lemma~\ref{lem:refl}. $n=2$: the arc contains a whole side and the complementary arc contains
-the opposite side; Lemma~\ref{lem:cross}. $n=3,4$: apply Lemma~\ref{lem:refl} to the complement, which
-has the same walls.
+$n=0,1$: Lemma~\ref{lem:refl}. $n=2$: the arc contains a whole side and the complementary arc the opposite side; almost every segment perpendicular to that side meets a wall of $U$, and projection onto the side is $1$-Lipschitz, so $\Per(U)\ge1$. $n=3,4$: apply Lemma~\ref{lem:refl} to the complement, which has the same walls.
 \end{proof}
-
-\idea A region whose trace has several pieces separates $Q$; whatever lies on the far side of one of its
-gaps is walled in by that region alone, so the region's walls are at least those of that piece.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3.2]
-\fill[green!10] (0,0.68) .. controls (0.3,0.6) and (0.7,0.62) .. (1,0.7) -- (1,1) -- (0,1) -- cycle;
-\fill[blue!8] (0,0.3) .. controls (0.3,0.4) and (0.7,0.38) .. (1,0.33) -- (1,0.7)
-  .. controls (0.7,0.62) and (0.3,0.6) .. (0,0.68) -- cycle;
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0,0.68) .. controls (0.3,0.6) and (0.7,0.62) .. (1,0.7);
-\draw[very thick] (0,0.3) .. controls (0.3,0.4) and (0.7,0.38) .. (1,0.33);
-\draw[very thick] (0.52,0.375) -- (0.5,0);
-\draw[dashed] (0.02,0.5) -- node[above=-1pt,pos=0.72] {\small path} (0.98,0.5);
-\draw[line width=2.2pt,green!50!black] (0,0.68) -- (0,1) -- (1,1) -- (1,0.7);
-\node at (0.5,0.82) {$U$}; \node at (0.2,0.43) {$\Omega$};
-\node[green!40!black,above] at (0.5,1) {\small $\Gamma$};
-\end{tikzpicture}
-\caption{Lemma~\ref{lem:G}. The region $\Omega$ (blue) has two trace arcs, on the left and right sides. A
-path in $\Omega$ joining them cuts $Q$ in two; the regions beyond the gap $\Gamma$ (bold) form a set $U$
-whose walls all lie on $\partial\Omega$, so $\Per(\Omega)\ge\Per(U)$.}
-\label{fig:G}
-\end{figure}
 
 \begin{lemma}[every region]\label{lem:G}
 In a split of class $\cA$ with areas $x_1,\dots,x_4$, every region $\Omega$ has
-$\Per(\Omega)\ge\min\{F(x_\Omega),F(x_{\min})\}$, where $x_\Omega$ is its area and $x_{\min}$ is the least of
-the other three areas. With equal areas this is $\Per(\Omega)\ge\sqrt\pi/2$.
+$\Per(\Omega)\ge\min\{F(x_\Omega),F(x_{\min})\}$, where $x_{\min}$ is the least of the other three areas.
+With equal areas, $\Per(\Omega)\ge\sqrt\pi/2$.
 \end{lemma}
 \begin{proof}
-If the trace of $\Omega$ is one arc, use Lemma~\ref{lem:onearc}. Otherwise (Figure~\ref{fig:G}) pick a gap
-$\Gamma$ between two trace arcs and a path in $\Omega$ joining the trace arcs on either side of $\Gamma$. It
-cuts $Q$ in two, and every other region is connected and misses the path, so lies on one side. The union
-$U$ of the regions on the side of $\Gamma$ is nonempty, all its walls lie on $\partial\Omega$, and its
-trace is $\Gamma$. Its area $w$ satisfies $x_{\min}\le w\le 1-x_\Omega$, and $F$ is unimodal, so
+If the trace of $\Omega$ is one arc, use Lemma~\ref{lem:onearc}. Otherwise a path in $\Omega$ joins the trace arcs on either side of a gap $\Gamma$ and cuts $Q$ in two; every other region is connected and misses the path, so lies on one side. The union
+$U$ of the regions on the side of $\Gamma$ is nonempty, has all its walls on $\partial\Omega$, and has trace $\Gamma$. Its area $w$ satisfies $x_{\min}\le w\le 1-x_\Omega$, and $F$ is unimodal, so
 $\Per(\Omega)\ge\Per(U)\ge F(w)\ge\min\{F(x_{\min}),F(1-x_\Omega)\}$, and $F(1-x_\Omega)=F(x_\Omega)$.
 \end{proof}
 
-Lemma~\ref{lem:cutbound} in Section~\ref{sec:short} gives the stronger bound $\Per(U)\ge F(|U|)$ for every
-union $U$, connected or not, by a different argument from \cite{FourRegion}.
-
+\endgroup
 \section{Counting: only four layouts}\label{sec:count}
+\begingroup\small
 
-\idea In a connected split the walls form a plane graph with four faces inside $Q$. Every junction has
-at least three walls, and Euler's formula then leaves very little room: at most two junctions, and only
-the four shapes of Figure~\ref{fig:layouts}.
-
-Regard two walls meeting at a point of degree $2$ as one wall. No wall ends loose inside $Q$ (the same region would lie on
-both sides, which the interior-of-closure condition forbids), so every interior vertex has degree at
-least $3$. Let $V$ be the number of interior vertices, $E$ the number of walls, $b$ the number of points
-where walls meet $\partial Q$, $m$ the number of walls with both ends on $\partial Q$ (cross-walls), and
-let the junction graph (interior vertices and the walls joining two of them) have $t$ components.
-
-\paragraph{Islands first.} A region whose closure misses $\partial Q$ is an island; let $z$ be the number
-of islands. The bounds for splits with islands use only the islands' areas and their empty traces (first
-item of Section~\ref{sec:cases}), so we treat those splits there and assume $z=0$ in the count below.
-Then the walls contain no closed curve inside $\operatorname{int}Q$, whether a cycle of the junction graph
-or a single closed wall with no junction on it: such a curve bounds a disk in $\operatorname{int}Q$, and a
-region meeting that disk would be an island.
-
-\paragraph{Euler count.} Suppose $z=0$. Every component of the walls reaches $\partial Q$ (otherwise it
-is a closed wall or has all degrees $\ge3$, and in both cases contains a closed curve), so walls and $\partial Q$ form a connected plane graph with
-$4$ inner faces (the regions are connected). Euler's formula gives $(V+b)-(E+b)+5=2$, so $E=V+3$. The
-junction graph is a forest with $V-t$ edges, so $3+t-m$ walls run from a junction to $\partial Q$, and
-\[
-3V\le2(V-t)+(3+t-m)\quad\Longrightarrow\quad V+t+m\le3 .
-\]
-With $t\ge1$ when $V\ge1$, the possibilities are: $V=0,m=3$ (three cross-walls); $V=1,t=1,m=1$ (a Y and
-a cross-wall); $V=1,t=1,m=0$ (X: one junction of degree $4$); $V=2,t=1,m=0$ (H: two junctions joined
-by a wall $s$, each with two walls to $\partial Q$). This proves:
+Regard two walls meeting at a point of degree $2$ as one wall. Interior vertices have degree $\ge3$ (no wall ends loose: the same region would lie on both sides). Let $V$ be the number of interior vertices, $E$ of walls, $b$ of points
+where walls meet $\partial Q$, $m$ of walls with both ends on $\partial Q$ (cross-walls), and $t$ of components of the junction graph (interior
+vertices and walls joining two of them). An \emph{island} is a region whose closure misses $\partial Q$; splits with islands are treated in Section~\ref{sec:cases}, so assume none. Then the walls contain
+no closed curve in $\intQ$ (it bounds a disk, which a region would meet in an island), so
+every component of the walls reaches $\partial Q$ (else it has all degrees $\ge3$ or is a closed wall, and contains a closed curve), and the walls with $\partial Q$ form a connected plane graph with $4$ inner faces (the regions are connected). Euler's formula gives $(V+b)-(E+b)+5=2$, so $E=V+3$. The junction graph is a forest
+with $V-t$ edges, so $3+t-m$ walls run from a junction to $\partial Q$, and
+$3V\le2(V-t)+(3+t-m)$, i.e.\ $V+t+m\le3$. With $t\ge1$ if $V\ge1$ the possibilities are: $V=0,m=3$ (three
+cross-walls); $V=t=1,m=1$ (a Y and a cross-wall); $V=t=1,m=0$ (X: one junction of degree $4$);
+$V=2,t=1,m=0$ (H: two junctions joined by a wall $s$, each with two walls to $\partial Q$).
 
 \begin{lemma}[four layouts]\label{lem:layouts}
-In a split of class $\cA$ with no islands, the walls form one of the four layouts of
-Figure~\ref{fig:layouts}: three cross-walls, a Y and a cross-wall, an X, or an H.
+In a split of class $\cA$ with no islands the walls form one of: three cross-walls, a Y and a cross-wall,
+an X, or an H.
 \end{lemma}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=1.75]
-\begin{scope}
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0.27,0) .. controls (0.22,0.4) and (0.3,0.7) .. (0.25,1);
-\draw[very thick] (0.52,0) .. controls (0.47,0.4) and (0.55,0.7) .. (0.5,1);
-\draw[very thick] (0.77,0) .. controls (0.72,0.4) and (0.8,0.7) .. (0.75,1);
-\node[below] at (0.5,0) {\small (a)};
-\end{scope}
-\begin{scope}[xshift=1.35cm]
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0,0.6) .. controls (0.3,0.62) and (0.4,0.75) .. (0.4,1);
-\draw[very thick] (0.6,1) .. controls (0.62,0.7) and (0.75,0.6) .. (1,0.58);
-\draw[very thick] (0.3,0) .. controls (0.35,0.3) and (0.65,0.3) .. (0.7,0);
-\node[below] at (0.5,0) {\small (a$'$)};
-\end{scope}
-\begin{scope}[xshift=2.7cm]
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0.6,0.45) -- (0.55,1);
-\draw[very thick] (0.6,0.45) -- (1,0.4);
-\draw[very thick] (0.6,0.45) -- (0.5,0);
-\draw[very thick] (0,0.3) .. controls (0.15,0.25) and (0.22,0.15) .. (0.25,0);
-\fill (0.6,0.45) circle[radius=0.025];
-\node[below] at (0.5,0) {\small (b)};
-\end{scope}
-\begin{scope}[xshift=4.05cm]
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0.5,0.5) -- (0,0.55);
-\draw[very thick] (0.5,0.5) -- (0.45,1);
-\draw[very thick] (0.5,0.5) -- (1,0.45);
-\draw[very thick] (0.5,0.5) -- (0.55,0);
-\fill (0.5,0.5) circle[radius=0.025];
-\node[below] at (0.5,0) {\small (c)};
-\end{scope}
-\begin{scope}[xshift=5.4cm]
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0.42,0.58) -- (0,0.55);
-\draw[very thick] (0.42,0.58) -- (0.45,1);
-\draw[very thick] (0.58,0.42) -- (1,0.45);
-\draw[very thick] (0.58,0.42) -- (0.55,0);
-\draw[very thick] (0.42,0.58) -- (0.58,0.42);
-\fill (0.42,0.58) circle[radius=0.025];
-\fill (0.58,0.42) circle[radius=0.025];
-\node[below] at (0.5,0) {\small (d)};
-\end{scope}
-\end{tikzpicture}
-\caption{The four layouts left by the Euler count when no region is an island (schematic): three
-cross-walls, with the regions in a path (a) or a star (a$'$), in which three cross-walls each cut off
-one region; (b) a Y and a cross-wall; (c) an X; (d) an H.}
-\label{fig:layouts}
-\end{figure}
-
 \section{All layouts but one}\label{sec:cases}
-
-\idea Each layout is ruled out by adding up lower bounds from Section~\ref{sec:tools}, region by
-region, using $2L=\sum_i\Per(R_i)$. The bounds depend only on how many corners of $Q$ each region holds.
-They beat $\Lstar$ comfortably (by at least $0.037$) in every case except one: an H or X in which each
-region holds exactly one corner, which is the shape of the candidate itself.
 
 \begin{proposition}[all layouts but one]\label{prop:easy}
 Every split in $\cA$ has $L\ge\Lstar+0.037$ unless it is an H or X in which each region holds exactly one
 corner of $Q$.
 \end{proposition}
-
 \begin{proof}
-We treat splits with islands first, then the layouts of Lemma~\ref{lem:layouts}; Table~\ref{tab:HX} lists
-the H and X cases. Note $\Lstar+0.037=2.01259\ldots<2.0128$.
-\begin{itemize}[leftmargin=*]
-\item \emph{Islands.} $z=1$: $2L\ge\sqrt\pi+3\sqrt\pi/2$, $L\ge5\sqrt\pi/4=2.2156$. $z=2$: the two
-islands have total area $1/2$ and empty trace, $L\ge2\sqrt{\pi/2}=2.5066$. $z=3$: $L\ge2\sqrt{3\pi/4}=3.0700$.
-$z=4$ is impossible since some region touches $\partial Q$.
-\item \emph{Three cross-walls.} The regions form a path or a star. Star: three leaves, each cut off by
-one cross-wall, $L\ge3\sqrt\pi/2=2.6587$. Path $A$--$B$--$C$--$D$: $L\ge\sqrt\pi/2+1+\sqrt\pi/2=2.7725$.
-\item \emph{Y and a cross-wall.} The cross-wall cuts off a single region, so it is $\ge\sqrt\pi/2$. For
-the arms $y_1,y_2,y_3$: $y_1+y_2\ge\sqrt\pi/2$, $y_2+y_3\ge\sqrt\pi/2$, $y_3+y_1\ge1$ (the sector holding two
-regions has area $1/2$ and a one-arc trace). So $L\ge\sqrt\pi/2+(\sqrt\pi+1)/2=2.2725$.
-\item \emph{H and X.} In an H with boundary points $p_1,\dots,p_4$ in order, regions $R_1$ (trace
-$p_1p_2$, walls $e_1,e_2$), $R_3$ (trace $p_2p_3$, walls $e_2,s,e_3$), $R_2$ (trace $p_3p_4$, walls $e_3,e_4$)
-and $R_4$ (trace $p_4p_1$, walls $e_4,s,e_1$); see Figure~\ref{fig:H}. Let $n_1,n_3,n_2,n_4$ be the numbers
-of corners strictly inside these arcs; since no wall ends at a corner they add up to $4$. Note
-$L=\Per(R_1)+\Per(R_2)+s$.
-\end{itemize}
+Note $\Lstar+0.037=2.01259\ldots<2.0128$; we use $2L=\sum_i\Per(R_i)$.
+\emph{Islands} ($z$ of them). $z=1$: $2L\ge\sqrt\pi+3\sqrt\pi/2$ (Lemma~\ref{lem:G} for the others), $L\ge2.2156$. $z=2$: total area $1/2$, empty trace, $L\ge2\sqrt{\pi/2}=2.5066$. $z=3$: $L\ge2\sqrt{3\pi/4}=3.0700$. $z=4$ is impossible. \emph{Three cross-walls.} Star (three leaves cut off): $L\ge3\sqrt\pi/2=2.6587$; path $A$--$B$--$C$--$D$: $L\ge\sqrt\pi/2+1+\sqrt\pi/2=2.7725$.
+\emph{Y and a cross-wall.} The cross-wall cuts off one region, so is $\ge\sqrt\pi/2$; for
+the arms, $y_1+y_2\ge\sqrt\pi/2$, $y_2+y_3\ge\sqrt\pi/2$, $y_3+y_1\ge1$ (the sector holding two
+regions has area $1/2$ and a one-arc trace), so $L\ge\sqrt\pi/2+(\sqrt\pi+1)/2=2.2725$.
+\emph{H and X.} In an H with boundary points $p_1,\dots,p_4$ in order, $R_1$ has trace
+$p_1p_2$ and walls $e_1,e_2$; $R_3$: $p_2p_3$, $e_2,s,e_3$; $R_2$: $p_3p_4$, $e_3,e_4$; $R_4$: $p_4p_1$, $e_4,s,e_1$. Let $n_1,n_3,n_2,n_4$ be the numbers of corners strictly
+inside these arcs; they add up to $4$ since no wall ends at a corner. Note $L=\Per(R_1)+\Per(R_2)+s$.
+In Table~\ref{tab:HX}, $1.2533=\sqrt{2\pi/4}$ (Lemma~\ref{lem:onearc}, $n=0$),
+$0.8862=\sqrt{\pi/4}$ (one corner, or Lemma~\ref{lem:G}) and $1$ is a crossing; in row 1 a region with no
+corner has trace in one side and the other of $R_1,R_2$ is bounded by Lemma~\ref{lem:G}; in rows 3 and 4 the
+four terms are $\Per(R_1),\dots,\Per(R_4)$ in some order. An X is an H with $s=0$; $R_1,R_2$ are opposite and
+share no wall, so every wall borders exactly one of them and $L=\Per(R_1)+\Per(R_2)=\Per(R_3)+\Per(R_4)$; if some region has no corner, $L\ge2.1395$, and otherwise it is the main case with $J_1=J_2$. If two boundary points
+coincide, the region between them has a one-point trace and $L\ge2.2156$.
+\end{proof}
 
 \begin{table}[ht]
 \centering
 \small
-\caption{Lower bounds for the H and X layouts, by corner pattern.}
+\caption{Lower bounds for the H and X layouts by corner pattern $(n_1,n_3,n_2,n_4)$.}
 \label{tab:HX}
 \begin{tabular}{lll}
 \toprule
-Pattern $(n_1,n_3,n_2,n_4)$ & Bound & $L\ge$\\
+Pattern & Bound & $L\ge$\\
 \midrule
 $n_1=0$ or $n_2=0$ & $L\ge\Per(R_1)+\Per(R_2)\ge1.2533+0.8862$ & $2.1395$\\
 $n_1,n_2\ge1$, $n_3=n_4=0$ & $2L\ge2(1.2533)+2(0.8862)$ & $2.1395$\\
 $(1,2,1,0)$, $(1,0,1,2)$ & $2L\ge0.8862+0.8862+1+1.2533$ & $2.0129$\\
-$(2,1,1,0)$, $(2,0,1,1)$, & $2L\ge1+0.8862+0.8862+1.2533$ & $2.0129$\\
-\quad $(1,1,2,0)$, $(1,0,2,1)$ & & \\
+$(2,1,1,0)$, $(2,0,1,1)$ & $2L\ge1+0.8862+0.8862+1.2533$ & $2.0129$\\
+$(1,1,2,0)$, $(1,0,2,1)$ & same & $2.0129$\\
 $(1,1,1,1)$ & main case, Section~\ref{sec:mainred} & $\Lstar$\\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Here $1.2533=\sqrt{2\pi/4}$ (one side, Lemma~\ref{lem:onearc} with $n=0$), $0.8862=\sqrt{\pi/4}$ (one corner,
-or Lemma~\ref{lem:G}) and $1$ is a crossing (two corners). In the first row, a region with no corner
-has trace in one side, and the other of $R_1,R_2$ is bounded by Lemma~\ref{lem:G}; in the third and fourth
-rows the four terms are $\Per(R_1),\Per(R_2),\Per(R_3),\Per(R_4)$ in some order.
-
-An X is an H with $s=0$, and $R_1$ and $R_2$ are opposite in the cyclic order $R_1,R_3,R_2,R_4$ and share no
-wall, so every wall borders exactly one of them and $L=\Per(R_1)+\Per(R_2)=\Per(R_3)+\Per(R_4)$;
-if some region has no corner, $L\ge2.1395$, and otherwise it is the main case with $J_1=J_2$. If two
-boundary points coincide, the region between them has a one-point trace and $L\ge2.2156$.
-\end{proof}
-
+\endgroup
 \section{The main case}\label{sec:mainred}
-
-\idea In the remaining case the walls look like Figure~\ref{fig:H}. We bound the two diagonal regions
-$R_1$ and $R_2$ separately, each by reflection and Dido's problem, and charge the middle wall
-$s$ only its chord $|J_1J_2|$. Each bound depends only on where its junction is, so the whole problem
-becomes an inequality in the four coordinates $d_1,\dots,d_4$ of the two junctions. All three bounds are
-tight at the candidate, so the inequality has no slack there, and it has to be proved carefully.
 
 \begin{figure}[ht]
 \centering
@@ -725,466 +332,13 @@ the case $J_1=J_2$.}
 \label{fig:H}
 \end{figure}
 
-By symmetry $R_1$ holds the top-left corner and $R_2$ the bottom-right. Write $J_1=(d_1,1-d_2)$ and
-$J_2=(1-d_3,d_4)$ with $d\in[0,1]^4$. Since $s\ge|J_1J_2|$,
-\begin{equation}\label{eq:Lsplit}
-L\ge \Per(R_1)+\Per(R_2)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}.
-\end{equation}
+\emph{Calibration route (aishvar \cite[\S1]{FourRegion}).} The reduction of Sections~\ref{sec:count}--\ref{sec:cases} leaves exactly one configuration, an H or X in which each region holds one corner. This is precisely what the calibration of \cite[\S1]{FourRegion} handles, for arbitrary areas, in half a page and without a computer. We give that argument in our setting; it is the proof of the main case, and the Dido route that we found first is kept afterwards as an independent computer-assisted check.
 
-\idea Reflecting a region at a corner across its two sides gives a closed curve through the four corners of a
-$2p\times2q$ rectangle (Figure~\ref{fig:reflect}). The rectangle accounts for area $4pq$; the four caps over
-its sides account for the rest, and Dido's problem in the dual form bounds their length. The free radius
-$r$ is a tuning parameter: any admissible $r$ gives a valid bound.
-
-For a region of area $\alpha$ put $G(\alpha)=\min\{\sqrt{\pi\alpha},1\}$. For $p,q\in[0,1]$ and $r>0$ put
-$S=2(\alpha-pq)$ and
-\[
-\begin{gathered}
-m_r(x)=r\arcsin\frac xr+x\sqrt{1-\frac{x^2}{r^2}},\qquad
-B_r(p,q)=\frac{|S|}{2r}+\frac{m_r(p)+m_r(q)}2,\\
-\beta_r(p,q)=\max\bigl\{G(\alpha),\;p+q,\;B_r(p,q)\bigr\}.
-\end{gathered}
-\]
-Call $r$ \emph{admissible} for $(p,q)$ if $r\ge\max(p,q)$ and $\pi r^2/2\ge|S|$, and let $\beta(p,q)$ be
-the supremum of $\beta_r(p,q)$ over admissible $r$. All of these depend on $\alpha$ as well.
-
-\begin{lemma}[corner region]\label{lem:corner}
-Let $\Omega$ be a region of area $\alpha$ bounded by the left and top sides of $Q$ and two walls from an
-interior point $J$ at distances $p$ (from the left side) and $q$ (from the top side). Then
-$\Per(\Omega)\ge\beta_r(p,q)$ for every admissible $r$, and hence $\Per(\Omega)\ge\beta(p,q)$.
-\end{lemma}
-\begin{proof}
-The trace of $\Omega$ is a single arc of $\partial Q$ with exactly one corner of $Q$ inside it, so
-Lemma~\ref{lem:onearc} with $n=1$ gives $\Per(\Omega)\ge\sqrt{\pi\alpha}\ge G(\alpha)$ (the computer
-checks use the weaker form $G(\alpha)$). The bound $p+q$ holds because the two walls join $J$ to the two
-sides. For $B_r$, reflect $\Omega$ across both sides: four copies form a Jordan domain of area $4\alpha$
-whose boundary has length $4\Per(\Omega)$ and runs through the corners of a $2p\times2q$ rectangle. By the
-shoelace formula, $4\alpha=4pq+2s_A+2s_B$, where $s_A,s_B$ are the signed cap areas over the chords of
-length $2p$ and $2q$ (Figure~\ref{fig:reflect}); so $s_A+s_B=S$. Choose $t_A,t_B\ge0$ with
-$t_A+t_B=|S|$, $t_A\le|s_A|$, $t_B\le|s_B|$ (possible since either both have the sign of $S$, or one has
-$|\cdot|\ge|S|$). Lemmas~\ref{lem:dido} and~\ref{lem:dual} give
-$2\Per(\Omega)\ge\varphi(2p,t_A)+\varphi(2q,t_B)\ge|S|/r+M_r(2p)+M_r(2q)$, and $M_r(2x)=m_r(x)$.
-\end{proof}
-
-Inserting Lemma~\ref{lem:corner} for $R_1$ and $R_2$ in \eqref{eq:Lsplit} leaves one inequality.
-
-\begin{lemma}[four-variable inequality; computer-assisted]\label{lem:nine}
-For every $d\in[0,1]^4$, with $\alpha=1/4$,
-\[
-\Phi(d)=\beta(d_1,d_2)+\beta(d_3,d_4)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}\ \ge\ \Lstar .
-\]
-In the proof an admissible $r=r(p,q)$ is chosen explicitly on each box (Appendix~\ref{app:lemnine}).
-\end{lemma}
-
-\paragraph{Why it is tight.} At $d^\star=(u,u,u,u)$ with $r=R$: $u/R=\sin15^\circ$, $B_R(u,u)=\pi R/6$,
-the distance term is $2\sqrt2\,a$, so $\Phi(d^\star)=\Lstar$. The gradient vanishes there:
-$\partial B/\partial p=-\sin15^\circ+\cos15^\circ=\sqrt2/2$, $\partial B/\partial r=0$ at $r=R$ (this is
-the equation $Ku^2=1/4$), and the distance term has partials $-1/\sqrt2$. So $d^\star$ is a critical point
-of $\Phi$, and Lemma~\ref{lem:nine} says it is the global minimum.
-
-\paragraph{How it is proved.} Away from $d^\star$, the box $[0,1]^4$ is cut into small boxes, and on each
-box a lower bound for $\Phi$ above $\Lstar$ is certified in ball arithmetic. Near $d^\star$ the radius $r$
-is chosen to depend on $(p,q)$ so that the resulting lower bound is a convex function with the same value
-and zero gradient at $d^\star$ (Figure~\ref{fig:radius}); its Hessian is certified positive definite.
-Details are in Appendix~\ref{app:lemnine}. Section~\ref{sec:short} gives a proof of the main case with no
-computer.
+\idea Give each region a constant vector of length $\frac12$ pointing to its corner. Across a wall the jump has length at most $1$, so the wall is at least as long as the flux of the jump through it, and the total flux is $\sqrt2$ whatever the walls are. What is left on the walls of the diagonal regions is an anisotropic perimeter, bounded by their areas through the Wulff inequality; equality holds because the candidate's diagonal regions are quarters of scaled copies of the Wulff shape (Figure~\ref{fig:calib}).
 
 \begin{figure}[ht]
 \centering
-\begin{tikzpicture}[x=1.1cm,y=0.85cm]
-\draw[->] (-3.3,0) -- (3.5,0) node[right] {\small $t$};
-\draw[->] (0,-0.8) -- (0,4.8);
-\foreach \x/\l in {-3/-0.03,-2/-0.02,-1/-0.01,1/0.01,2/0.02,3/0.03} {\draw (\x,0.06) -- (\x,-0.06); \node[below] at (\x,-0.45) {\scriptsize $\l$};}
-\foreach \y in {1,2,3,4} \draw (0.06,\y) -- (-0.06,\y) node[left] {\scriptsize $\y$};
-\node[above right] at (0,4.6) {\small $10^3(\cdot-\Lstar)$};
-\draw[very thick,blue!70!black] plot[smooth] coordinates {(-3.0000,4.2809) (-2.7500,3.5855) (-2.5000,2.9534) (-2.2500,2.3843) (-2.0000,1.8775) (-1.7500,1.4325) (-1.5000,1.0488) (-1.2500,0.7258) (-1.0000,0.4628) (-0.7500,0.2594) (-0.5000,0.1149) (-0.2500,0.0286) (0.0000,0.0000) (0.2500,0.0284) (0.5000,0.1131) (0.7500,0.2535) (1.0000,0.4488) (1.2500,0.6983) (1.5000,1.0014) (1.7500,1.3572) (2.0000,1.7650) (2.2500,2.2240) (2.5000,2.7335) (2.7500,3.2926) (3.0000,3.9004)};
-\draw[very thick,dashed,red!70!black] plot[smooth] coordinates {(-3.0000,-0.3195) (-2.7500,-0.2685) (-2.5000,-0.2220) (-2.2500,-0.1798) (-2.0000,-0.1421) (-1.7500,-0.1088) (-1.5000,-0.0800) (-1.2500,-0.0556) (-1.0000,-0.0356) (-0.7500,-0.0200) (-0.5000,-0.0089) (-0.2500,-0.0022) (0.0000,0.0000) (0.2500,-0.0022) (0.5000,-0.0089) (0.7500,-0.0200) (1.0000,-0.0356) (1.2500,-0.0557) (1.5000,-0.0802) (1.7500,-0.1092) (2.0000,-0.1426) (2.2500,-0.1805) (2.5000,-0.2229) (2.7500,-0.2698) (3.0000,-0.3211)};
-\node[blue!70!black,right] at (0.3,3.9) {\small $r=1/\kappa(p,q)$};
-\node[red!70!black,right] at (0.3,3.4) {\small $r=R$ (dashed)};
-\end{tikzpicture}
-\caption{Why the radius must vary near the candidate. Let $\Phi_r$ be $\Phi$ with $\beta$ replaced by
-$\beta_r$. The figure shows $\Phi_r(d^\star+tv)-\Lstar$ along
-$v=\frac12(1,1,1,1)$, in units of $10^{-3}$, with the radius $r$ of Lemma~\ref{lem:corner} fixed at $R$
-(dashed: concave, below $0$, so useless) and chosen as $r=1/\kappa(p,q)$ as in Appendix~\ref{app:lemnine}
-(solid: convex, touching $0$ at $t=0$). Computed in floating point; an illustration, not part of the proof.
-Along $v=\frac12(1,-1,1,-1)$ the two radii agree, since $p+q$ does not change.}
-\label{fig:radius}
-\end{figure}
-
-Together with Proposition~\ref{prop:easy}, Lemma~\ref{lem:nine} proves Theorem~\ref{thm:A}: an H or X
-with one corner in each region has $L\ge\Phi(d)\ge\Lstar$ by \eqref{eq:Lsplit} and
-Lemma~\ref{lem:corner}, every other layout has $L\ge\Lstar+0.037$, and splits with islands are covered by
-Proposition~\ref{prop:easy}.
-
-\section{Existence, and no walls at the corners}\label{sec:reg}
-
-\idea So far we have only considered splits with a finite graph of walls. To cover all sets of finite
-perimeter we show that a minimizer exists and has such walls. The only delicate point is the corners of
-$Q$, where standard regularity theory does not apply directly; reflecting across both sides turns a corner
-into an interior point of a symmetric partition.
-
-The regularity theory applies to configurations that beat every local competitor up to an error
-proportional to the area moved. A competitor that changes a minimizer inside a small disk usually has
-the wrong areas, so we first need a way to repair the areas cheaply somewhere else, inside $Q$. In the
-plane this is \cite[\S\S29.5--29.6]{Maggi}; the lemma below is the version inside the square.
-
-\idea Push a little area across an interface between two regions with a small flow supported near a
-point of that interface. Three independent pushes, along a spanning tree of the graph of which regions
-touch, adjust three areas, and the fourth follows. The cost is linear in the area moved.
-
-\begin{lemma}[volume fixing]\label{lem:V}
-Let $E$ be a partition of $Q$ into four sets of finite perimeter, each of area $\frac14$. There are two
-families of three closed disks each, all six disks in $\operatorname{int}Q$ and at positive distance from
-one another, and constants $\varepsilon>0$ and $C$, with the following property. Let $\mathfrak B$ be
-either family and $F$ a partition of $Q$ that coincides with $E$ inside the
-disks of $\mathfrak B$, with every area within $\varepsilon$ of $\frac14$. Then there is a partition $F'$ that
-coincides with $F$ outside the disks of $\mathfrak B$, has all four areas equal to $\frac14$, and satisfies
-\[
-\Per(F')\le\Per(F)+C\sum_{i=1}^4\Bigl|\,|F_i|-\tfrac14\Bigr| .
-\]
-\end{lemma}
-
-\begin{proof}
-\emph{The interface graph is connected.} Say regions $i\neq j$ share an interface when
-$\mathcal H^1(\operatorname{int}Q\cap\partial^*E_i\cap\partial^*E_j)>0$. If a nonempty proper set
-$I\subset\{1,2,3,4\}$ shared no interface with its complement, then $G=\bigcup_{i\in I}E_i$ would have
-$\Per(G;\operatorname{int}Q)=0$, because for a partition into sets of finite perimeter the reduced boundary
-of $G$ inside $\operatorname{int}Q$ is, up to an $\mathcal H^1$-null set, the union of the interfaces
-between $I$ and its complement \cite[Ch.~29]{Maggi}. A set with zero perimeter in a connected open set
-is null or full there, which contradicts its area. So the interface graph on $\{1,2,3,4\}$ is connected;
-fix three edges $e=\{h_e,k_e\}$ forming a spanning tree.
-
-\emph{Points.} For each edge $e$, $\mathcal H^1$-almost every
-$z\in\operatorname{int}Q\cap\partial^*E_{h_e}\cap\partial^*E_{k_e}$ is a point where the blow-ups
-$(E_{h_e}-z)/r$ and $(E_{k_e}-z)/r$ converge in $L^1_{\rm loc}$, as $r\to0$, to complementary half-planes
-(De Giorgi's theorem, \cite[Thm.~15.5]{Maggi}); the other two regions then have density $0$ at $z$. Since
-each interface has positive length, we may choose two such points $z_e^1,z_e^2$ for each edge, all six
-distinct.
-
-\emph{Flows.} Fix a smooth radial function $\psi\ge0$ supported in the unit disk with
-$\int_{-1}^1\psi(t,0)\,dt=1$. For $z=z_e^m$ with outer unit normal $\nu=\nu_{E_{h_e}}(z)$ put
-$T_e^m(x)=\psi\bigl((x-z)/r\bigr)\,\nu$. By the Gauss--Green formula and the convergence of the blow-ups,
-$\frac1r\int_{E_j}\operatorname{div}T_e^m$ tends to $+1$ for $j=h_e$, to $-1$ for $j=k_e$ and to $0$ for
-the other two regions. So for each $m$ the $4\times3$ matrix $M^m(r)$ with entries
-$\frac1r\int_{E_j}\operatorname{div}T_e^m$ tends to the signed incidence matrix of the tree. Its columns sum
-to $0$, since $\int_Q\operatorname{div}T=0$ for $T$ supported inside $Q$. Deleting one row of the incidence
-matrix of a tree leaves a matrix of determinant $\pm1$, so for small $r$ the matrix $M^m(r)$ with that row
-deleted is invertible. Fix such an $r$, also small enough that the six disks $B(z_e^m,r)$ lie in
-$\operatorname{int}Q$ at positive distance from one another. The disks with $m=1$ form the first family,
-those with $m=2$ the second.
-
-\emph{Fixing the areas.} For a family $m$ and $t\in\mathbb R^3$ put $f_t=\mathrm{Id}+\sum_et_eT_e^m$. For
-small $|t|$ this is a diffeomorphism of the plane that is the identity outside the disks of the family
-and maps each disk onto itself. Let $V_j(t)=|f_t(E_j)|$. Then $V$ is smooth, $V(0)=(\frac14,\ldots,\frac14)$,
-$\sum_jV_j\equiv1$, and $DV(0)=r\,M^m(r)$ \cite[Prop.~17.8]{Maggi}. By the inverse function theorem there
-are $\varepsilon_0>0$ and $C_1$ such that for every $\eta$ with $\sum_j\eta_j=0$ and Euclidean norm
-$|\eta|<\varepsilon_0$ there is $t(\eta)$ with $|t(\eta)|\le C_1|\eta|$ and
-$V(t(\eta))=(\frac14,\ldots,\frac14)+\eta$. Put $\varepsilon=\varepsilon_0/2$. If $F$ coincides with $E$
-inside the disks, then $|f_t(F_j)|=|F_j|+V_j(t)-\frac14$, since $f_t$ moves nothing outside them. Take
-$\eta_j=\frac14-|F_j|$; then $|\eta|<2\varepsilon=\varepsilon_0$, and $F'_j=f_{t(\eta)}(F_j)$ has area
-$\frac14$.
-
-\emph{Cost.} The derivative of $f_t$ is within $C_2|t|$ of the identity, so every reduced boundary inside
-the disks is stretched by a factor at most $1+C_2|t|$ \cite[Prop.~17.1]{Maggi}. Inside the disks $F=E$,
-so $\Per(F')\le\Per(F)+C_2|t|\Per(E)\le\Per(F)+C_1C_2\Per(E)\,|\eta|$. Since $|\eta|\le\sum_j|\eta_j|$, the
-lemma holds with $C=C_1C_2\Per(E)$; for the two families together take the smaller $\varepsilon$ and the
-larger $C$.
-\end{proof}
-
-The minimizer is now obtained, and shown to have finitely many walls, in six steps.
-
-\begin{enumerate}[leftmargin=*,label=\textbf{Step \arabic*.}]
-\item \emph{Existence.} Minimizing sequences are bounded in $BV(Q)$; by compactness and lower
-semicontinuity of perimeter \cite[Ch.~12]{Maggi} a minimizing partition $E$ exists.
-\item \emph{Volume fixing.} Lemma~\ref{lem:V} above, applied to $E$, gives two families of three closed
-disks in $\operatorname{int}Q$, at distance $d_0>0$ from each other, and constants $\varepsilon>0$ and $C$.
-Take $\rho>0$ with $2\rho<d_0$ and $2\pi\rho^2<\varepsilon$, and put $r_0=\rho$. A disk $U$ of radius
-$\rho$ has diameter less than $d_0$, so it misses the disks of one family. If a partition $F$ of $Q$
-differs from $E$ only inside $U$, then each of its areas differs from $\frac14$
-by at most $\sum_i|F_i\triangle E_i|\le2|U|<\varepsilon$, and Lemma~\ref{lem:V} with that family gives a
-partition $F'$ with all areas $\frac14$, equal to $F$ outside the disks, with
-$\Per(F')\le\Per(F)+C\sum_i|F_i\triangle E_i|$.
-\end{enumerate}
-
-\begin{lemma}[reflected minimizer]\label{lem:reflect}
-Let $E$, $C$, $\rho$ and $r_0=\rho$ be as in Steps~1 and~2. Put a corner $O$ of $Q$ at the origin, so that
-near it $Q$ is the quadrant $\{x>0,\,y>0\}$. Let $\Gamma=\{\mathrm{id},\tau_1,\tau_2,\tau_1\tau_2\}$, where
-$\tau_1,\tau_2$ are the reflections in the two axes, let $U_\rho$ be the disk of radius $\rho$ about $O$,
-and let $D$ be the partition of $U_\rho$ whose chambers (the word used in \cite{CLM} for regions) are
-$D_i=\bigcup_{g\in\Gamma}g(E_i\cap U_\rho)$, up to null sets. Then $D$ is a $(16C,r_0)$-minimizing
-cluster in $U_\rho$ in the sense of \cite{CLM}: for every open ball $B\subset U_\rho$ of radius $r<r_0$ and
-every cluster $F$ of $U_\rho$, with chambers $F_1,\dots,F_4$ and exterior chamber $F_0$, such that
-$F_h\triangle D_h$ is compactly contained in $B$ for every $h$ (here $D_0=\emptyset$), we have
-\[
-\Per(D;B)\le\Per(F;B)+16C\cdot\tfrac12\sum_{h=0}^{4}|D_h\triangle F_h| ,
-\]
-where $\Per(F;B)=\frac12\sum_{h=0}^{4}\Per(F_h;B)$; this agrees with Section~\ref{sec:statement} when
-$F_0=\emptyset$.
-\end{lemma}
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2.6]
-  \tikzset{wall/.style={very thick,blue!60!black},mir/.style={thick,dashed,blue!40}}
-  \begin{scope}
-  \fill[blue!6] (0,0) -- (0.62,0) arc[start angle=0,end angle=90,radius=0.62] -- cycle;
-  \draw[gray] (0,0) circle[radius=0.62];
-  \draw[thick] (0,0) -- (0.75,0); \draw[thick] (0,0) -- (0,0.75);
-  \draw[gray,dashed] (-0.75,0) -- (0,0); \draw[gray,dashed] (0,-0.75) -- (0,0);
-  \foreach \sx/\sy/\st in {1/1/wall,-1/1/mir,1/-1/mir,-1/-1/mir}{
-    \draw[\st] (\sx*0.3,\sy*0.33) -- (\sx*0.3,0);
-    \draw[\st] (\sx*0.3,\sy*0.33) -- (0,\sy*0.5);
-    \draw[\st] (\sx*0.3,\sy*0.33) -- (\sx*0.45,\sy*0.45);
-  }
-  \fill[orange!25] (0.44,0.04) circle[radius=0.09]; \fill[orange!25] (-0.44,0.04) circle[radius=0.09];
-  \fill[orange!25] (0.44,-0.04) circle[radius=0.09]; \fill[orange!25] (-0.44,-0.04) circle[radius=0.09];
-  \draw[thick] (0.44,0.04) circle[radius=0.09];
-  \foreach \sx/\sy in {-1/1,1/-1,-1/-1}{\draw[dotted,thick] (\sx*0.44,\sy*0.04) circle[radius=0.09];}
-  \draw[thick] (0,0) -- (0.75,0);
-  \node[font=\scriptsize] at (0.44,0.2) {$B$};
-  \node[font=\scriptsize,left] at (0,0) {$O$};
-  \node[font=\scriptsize] at (0.55,0.5) {$Q$};
-  \node[font=\scriptsize,gray] at (-0.52,0.46) {$U_\rho$};
-  \node[font=\scriptsize,right] at (0.75,0) {$\tau_2$};
-  \node[font=\scriptsize,above] at (0,0.75) {$\tau_1$};
-  \node[font=\small] at (0,-0.85) {(a)};
-  \end{scope}
-  \begin{scope}[xshift=1.75cm]
-  \draw[gray] (-0.45,-0.45) rectangle (0.45,0.45);
-  \draw[gray,dashed] (-0.45,0) -- (0.45,0); \draw[gray,dashed] (0,-0.45) -- (0,0.45);
-  \draw[wall] (-0.45,0.02) .. controls (-0.2,0.0) and (0.2,0.0) .. (0.45,0.02);
-  \fill (0,0) circle (0.015);
-  \node[font=\scriptsize] at (0.22,0.18) {same};
-  \node[font=\scriptsize] at (0.22,-0.18) {chamber};
-  \node[font=\small] at (0,-0.85) {(b)};
-  \end{scope}
-  \begin{scope}[xshift=2.95cm]
-  \draw[gray] (-0.45,-0.45) rectangle (0.45,0.45);
-  \draw[wall] (0,0) -- (0,0.45); \draw[wall] (0,0) -- (0.45,0);
-  \draw[wall,dotted] (0,0) -- (210:0.45);
-  \fill (0,0) circle (0.015);
-  \draw (0.1,0) arc (0:90:0.1); \node[font=\scriptsize] at (0.16,0.16) {$90^\circ$};
-  \node[font=\small] at (0,-0.85) {(c)};
-  \end{scope}
-\end{tikzpicture}
-\caption{Reflection at a corner $O$. (a) The walls of $E$ in $U_\rho\cap Q$ (solid) and their images under
-$\tau_1$, $\tau_2$ and $\tau_1\tau_2$ (dashed) form the symmetric partition $D$ of the disk $U_\rho$. A ball
-$B$ (solid circle) may straddle an axis; its symmetric hull $\widehat B$ is the union of $B$ and its
-images (dotted), shaded. A competitor in $B$ is folded back into $Q$ from each quadrant. (b) A wall through
-the corner would be tangent to an axis, and the reflection in that axis would swap its two sides, which
-lie in one chamber. (c) A junction at the corner would need rays fixed by the reflections, along the axes,
-at $90^\circ$ instead of $120^\circ$.}
-\label{fig:corner}
-\end{figure}
-
-\begin{proof}
-$D$ is $\Gamma$-invariant, and $D$ has no wall on the two axes, because near a point of an axis the chambers on
-the two sides are mirror images of the same chamber of $E$. So $\Per(D;V)=4\Per(E;V\cap\operatorname{int}Q)$
-for every $\Gamma$-invariant open $V\subset U_\rho$.
-
-Let $F$ be a partition of $U_\rho$ with $F_i\triangle D_i$ compactly contained in an open ball
-$B\subset U_\rho$ of radius $r<r_0$, for every $i$. The center of $B$ may or may not lie on an axis. Let
-$\widehat B=\bigcup_{g\in\Gamma}g(B)$ be its symmetric hull: a union of up to four balls, which may overlap,
-and which lies in $U_\rho$ because each $g$ fixes the corner. For each $g\in\Gamma$ fold the quadrant
-$g(Q)$ back onto $Q$: let $F^g$ be the partition of $Q$ with chambers $g^{-1}\bigl(F_i\cap g(Q)\bigr)$ inside
-$U_\rho$ and $E_i$ outside. Since $D$ is $\Gamma$-invariant, $F^g$ differs from $E$ only inside
-$g^{-1}(B)\cap Q\subset\widehat B$, and
-\[
-\sum_i|F^g_i\triangle E_i|\le\sum_i|F_i\triangle D_i| .
-\]
-Each wall of $F$ inside an open quadrant $g(Q)\cap\widehat B$ is carried by $g^{-1}$ onto a wall of $F^g$
-in $\operatorname{int}Q\cap\widehat B$ of the same length; walls of $F$ on the axes become walls on
-$\partial Q$, which do not count. Hence
-\[
-\Per(F;\widehat B)\ \ge\ \sum_{g\in\Gamma}\Per(F^g;\widehat B\cap\operatorname{int}Q),
-\]
-and some $g$ has $\Per(F^g;\widehat B\cap\operatorname{int}Q)\le\frac14\Per(F;\widehat B)$. Since $F^g$
-differs from $E$ only inside $U_\rho$, Step~2 restores its areas to $\frac14$ at cost at most
-$C\sum_i|F^g_i\triangle E_i|$. Minimality of $E$ then gives
-$\Per(E;\widehat B\cap\operatorname{int}Q)\le\Per(F^g;\widehat B\cap\operatorname{int}Q)+C\sum_i|F_i\triangle D_i|$,
-and multiplying by $4$,
-\[
-\Per(D;\widehat B)\le\Per(F;\widehat B)+4C\sum_{i\ge1}|D_i\triangle F_i| .
-\]
-Since $F=D$ on a neighborhood of $\widehat B\setminus B$, the two sides may be computed on $B$ instead of
-$\widehat B$: whenever $F$ is a partition of $U_\rho$ as above,
-\[
-\Per(D;B)\le\Per(F;B)+4C\sum_{i\ge1}|D_i\triangle F_i| .
-\]
-Nothing here used where the center of $B$ lies.
-
-The competitors in \cite{CLM} are clusters, which may
-also leave a set $H=F_0\cap B$ to the exterior chamber $F_0$ (here $D_0\cap B=\emptyset$). Give $H$ to one
-chamber $F_j$: the walls between $H$ and $F_j$ disappear and the other walls of $H$ become walls of
-$F_j$, so the length in $B$ does not increase. Every point of $H$ lies in some $D_h$ but not in $F_h$,
-so $|H|\le\sum_{h\ge1}|D_h\triangle F_h|$ and the new partition $F'$ has
-$\sum_{h\ge1}|D_h\triangle F'_h|\le2\sum_{h\ge1}|D_h\triangle F_h|$. Hence
-\begin{multline*}
-\Per(D;B)\le\Per(F;B)+8C\sum_{h\ge1}|D_h\triangle F_h|\\
-\le\Per(F;B)+16C\cdot\tfrac12\sum_{h=0}^{4}|D_h\triangle F_h| ,
-\end{multline*}
-and the last sum, with its factor $\tfrac12$, is the distance used in \cite{CLM}.
-\end{proof}
-
-\begin{enumerate}[leftmargin=*,label=\textbf{Step \arabic*.},resume]
-\item \emph{Reflection.} By Lemma~\ref{lem:reflect} at each corner (Figure~\ref{fig:corner}a); at a point
-of a side the same argument with the group $\{\mathrm{id},\tau\}$ of one reflection gives the factor $2C$
-in place of $4C$, and at interior points no reflection is needed. So the reflected partition is a
-$(\Lambda,r_0)$-minimizing cluster near every point of $Q$, with $\Lambda=16C$.
-\item \emph{Regularity} \cite[Thm.~5.2]{CLM}: a $(\Lambda,r_0)$-minimizing
-cluster in an open planar set is a $C^{1,1}$ cluster there: finitely many $C^{1,1}$ curves locally, meeting
-only in triple junctions at $120^\circ$.
-\item \emph{No wall at a corner} (Figure~\ref{fig:corner}b,c). $D$ is invariant under the two mirror lines through the corner. A single
-interface curve through the corner would be mapped to itself, so its tangent and then (by uniqueness)
-the curve would lie along a mirror line; but a mirror line has the same region on both sides. A triple
-junction is impossible because rays off the mirror lines come in orbits of size $2$ or $4$.
-\item \emph{Sides.} A triple junction on a side would need a ray along the side; so walls meet the sides
-as single curves, at right angles.
-\end{enumerate}
-By compactness the minimizer has finitely many $C^{1,1}$ walls, none ending at a corner; choosing
-each region to be the interior of its closure, it lies in $\cAp$.
-
-\section{Disconnected regions}\label{sec:conn}
-
-\idea A region may fall apart into several pieces. A small stray piece of area $b$ needs walls of length
-about $\sqrt{\pi b}$ around it, which is much more than $b$ when $b$ is small. We move each stray piece
-into a neighboring region. This deletes a definite part of its walls, and it leaves a connected split
-whose areas are off by small amounts $\delta_i$. An unequal-area version of Theorem~\ref{thm:A},
-whose loss is linear in $\sum|\delta_i|$, shows that the saving wins.
-
-The definitions of Section~\ref{sec:statement} apply to quadruples of regions with any areas adding up to
-$1$.
-
-\begin{theorem}[unequal areas; computer-assisted]\label{thm:alpha}
-Every split in $\cA$ with areas $\frac14+\delta_i$, $|\delta_i|\le0.13835$ and $\sum|\delta_i|\le0.2767$, has
-$L\ge \Lstar-0.79\sum|\delta_i|$.
-\end{theorem}
-\begin{proof}
-Write $x_i=\frac14+\delta_i$ and $F(x)=\min\{\sqrt{\pi x},1,\sqrt{\pi(1-x)}\}$ as in
-Lemma~\ref{lem:onearc}, and let $b_n(x)$ be the bound of Lemma~\ref{lem:onearc} for a trace with $n$
-corners. Lemma~\ref{lem:layouts} and its proof do not use the areas. In each case below, the bound is
-taken over every assignment of the four areas to the roles, and is certified in ball arithmetic to be at
-least $\Lstar-0.79\sum|\delta_i|$ (Appendix~\ref{app:alpha}).
-\begin{enumerate}[leftmargin=*,label=(\arabic*)]
-\item \emph{One island, or one region with a one-point trace,} of area $m$, the others of areas
-$x_b,x_c,x_d$. First, $2L\ge2\sqrt{\pi m}+\sum_{j\in\{b,c,d\}}\Per(R_j)$, with $\Per(R_j)$ bounded by
-Lemma~\ref{lem:G}. Second, merge the island into the neighbor with which it shares the longest wall; that
-wall has length at least $\frac13\cdot2\sqrt{\pi m}$, since there are at most three neighbors. What is
-left is a connected split into three regions with areas $y_1,y_2,y_3$ (one of $x_b,x_c,x_d$ increased by
-$m$) and no island, so
-\[
-L\ \ge\ \frac{2\sqrt{\pi m}}{3}+\min\Bigl\{\tfrac12\bigl(F(y_1)+F(y_2)+F(y_3)\bigr),\ \min_{i<j}\bigl(F(y_i)+F(y_j)\bigr)\Bigr\},
-\]
-minimized over the three choices of neighbor. Here either every trace is one arc, and
-Lemma~\ref{lem:onearc} bounds each region, or one region has two trace arcs; then each of its two gaps
-holds exactly one of the other two regions, whose walls lie on its boundary, are disjoint, and are
-bounded by Lemma~\ref{lem:onearc}. So $L$ is at least the larger of these two bounds.
-\item \emph{Two or three islands} of total area $m'$: their union has empty trace, so
-$L\ge2\sqrt{\pi m'}$ by Lemma~\ref{lem:refl}.
-\item \emph{Three cross-walls:} $L\ge F(x_a)+F(x_b)+F(x_c)$ for a star with leaves $a,b,c$, and
-$L\ge F(x_a)+F(x_d)+F(x_a+x_b)$ for a path $a$--$b$--$c$--$d$.
-\item \emph{A Y and a cross-wall} cutting off $d$: $L\ge F(x_d)+\frac12\bigl(F(x_a)+F(x_b)+F(x_c+x_d)\bigr)$.
-\item \emph{An H or X with corner pattern other than $(1,1,1,1)$:} with $P_i=b_{n_i}(x_i)$, an H has
-$L\ge\max\{P_1+P_2,\frac12(P_1+P_2+P_3+P_4)\}$ and an X has $L\ge\max\{P_1+P_2,P_3+P_4\}$.
-\item \emph{The main case.} By \eqref{eq:Lsplit} and Lemma~\ref{lem:corner} with $\alpha=x_1$ and
-$\alpha=x_2$,
-\begin{multline*}
-L+0.79\bigl(|\delta_1|+|\delta_2|\bigr)\\
-\ge\ \tilde\beta(d_1,d_2)+\tilde\beta(d_3,d_4)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2},
-\end{multline*}
-where $\tilde\beta(p,q)=\min_{|\delta|\le0.13835}\bigl[\beta^{(1/4+\delta)}(p,q)+0.79|\delta|\bigr]$ and
-$\beta^{(\alpha)}$ is the function $\beta$ of Section~\ref{sec:mainred} for area $\alpha$. The right side
-is certified to be at least $\Lstar$ for all $d\in[0,1]^4$.
-\end{enumerate}
-Section~\ref{sec:short} proves case (6) without a computer.
-\end{proof}
-
-A \emph{cell} is a connected component of a region; the \emph{main cell} of a region is a cell of
-largest area, the others are \emph{stray}. Let $s_i$ be the stray area of region $i$ and
-$A_S=\sum s_i$. The cell perimeters add up to $2L$.
-
-\begin{lemma}[one cell]\label{lem:cell}
-A cell $C$ of area $b\le1/\pi$ has $\Per(C)\ge\sqrt{\pi b}$.
-\end{lemma}
-\begin{proof}
-Reflecting gives a set of area $4b$ and perimeter $4\Per(C)$ on the flat torus $\mathbb R^2/2\mathbb Z^2$,
-whose shortest closed geodesic has length $2$. By \cite[\S7]{HHM}, the least perimeter for area
-$A\le4/\pi$ there is that of a disk, $2\sqrt{\pi A}$. (Lemma~\ref{lem:cutbound} gives an elementary
-proof.)
-\end{proof}
-
-\paragraph{Stage A: the stray area is small.} For region $i$ with stray cells $b_k$ adding to $s$: each
-stray cell is at most the main cell, so $\sum\sqrt{b_k}\ge s/\sqrt{1/4-s}$, and by concavity
-$\sum\sqrt{b_k}\ge\sqrt s$. Hence $\Per(R_i)\ge\sqrt\pi/2+g(s_i)$, where
-\[
-g(s)=\begin{cases}\sqrt\pi\bigl(\sqrt{1/4-s}+\sqrt s\bigr)-\dfrac{\sqrt\pi}{2}, & 0\le s\le\frac18,\\[2ex]
-\dfrac{\sqrt\pi}{4\sqrt{1/4-s}}-\dfrac{\sqrt\pi}{2}, & \frac18<s<\frac14.\end{cases}
-\]
-On $[0,1/8]$ the first branch is concave and vanishes at $0$; on $[1/8,1/4)$ the second is convex with
-slope $\sqrt\pi\,8^{3/2}/8>c_1$ at $1/8$, where $c_1=8g(1/8)=2.936697\ldots$. So $g(s)\ge c_1s$, and if
-$L\le \Lstar$ then $A_S\le(2\Lstar-2\sqrt\pi)/c_1=0.138345\ldots<0.13835$.
-
-\paragraph{Stage B: merging.} While some region is disconnected, take a component $C$ of a region not
-containing that region's main cell (area $b\le A_S$). By Lemma~\ref{lem:cell} it shares a wall of length
-$\ge\sqrt{\pi b}/3$ with one of at most three other regions; move $C$ there and delete every wall between
-$C$ and that region, so that no slit is left (Figure~\ref{fig:merge}). The number of components drops
-each time, and the final split lies in $\cA$. Main cells never move and each stray cell ends up in
-exactly one region, so the final areas are $\frac14+\delta_i$ with $\delta_i=\gamma_i-s_i$, where $\gamma_i\ge0$ is
-the stray area region $i$ ends up holding and $\sum \gamma_i=\sum s_i=A_S$. Hence $|\delta_i|\le A_S$,
-$\sum|\delta_i|\le\sum(\gamma_i+s_i)=2A_S$, and also $\sum|\delta_i|\le2\sum_kb_k$; finally
-$L=L_{\rm final}+\sum_k\ell_k$ with $\ell_k\ge\sqrt{\pi b_k}/3$.
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2.4]
-\foreach \xs/\merged in {0/0,1.45/1}{
-\begin{scope}[xshift=\xs cm]
-\fill[blue!8] (0,1) -- (0.45,1) -- (0.42,0.58) -- (0,0.55) -- cycle;
-\ifnum\merged=0 \fill[blue!8] (0.75,0.75) circle[radius=0.08]; \draw[very thick] (0.75,0.75) circle[radius=0.08];
-  \node at (0.75,0.75) {\scriptsize $C$}; \fi
-\draw[thick] (0,0) rectangle (1,1);
-\draw[very thick] (0.42,0.58) -- (0,0.55);
-\draw[very thick] (0.42,0.58) -- (0.45,1);
-\draw[very thick] (0.58,0.42) -- (1,0.45);
-\draw[very thick] (0.58,0.42) -- (0.55,0);
-\draw[very thick] (0.42,0.58) -- (0.58,0.42);
-\node at (0.18,0.8) {\small $R_1$}; \node at (0.85,0.9) {\small $R_3$};
-\end{scope}}
-\draw[-{Stealth[length=2mm]},thick] (1.12,0.5) -- (1.33,0.5);
-\end{tikzpicture}
-\caption{Merging. Left: a stray cell $C$ of $R_1$ sits inside $R_3$. Right: $C$ is given to $R_3$ and the wall
-around it disappears. This saves at least $\sqrt{\pi|C|}/3$ in length and changes the areas of $R_1$ and
-$R_3$ by $\mp|C|$.}
-\label{fig:merge}
-\end{figure}
-
-\paragraph{Stage C: conclusion.} If a split in $\cAp$ had $L<\Lstar$, then $A_S<0.13835$, so Stage~B gives
-$|\delta_i|\le0.13835$ and $\sum|\delta_i|\le0.2767$, and if some region were disconnected,
-\[
-L\ge \Lstar-0.79\sum|\delta_i|+\sum_k\frac{\sqrt{\pi b_k}}3\ge \Lstar+\sum_k\Bigl(\frac{\sqrt{\pi b_k}}3-1.58\,b_k\Bigr)>\Lstar,
-\]
-since $b_k\le A_S<\pi/(36\cdot0.79^2)=0.13983$. If all regions are connected, Theorem~\ref{thm:A} applies.
-Either way $L\ge \Lstar$, which proves Theorem~\ref{thm:main}.
-
-\section{A shorter route: calibration in the main case}\label{sec:short}
-
-Our reduction (Sections~\ref{sec:count}--\ref{sec:cases}) leaves exactly one configuration: an H or X in
-which each region holds one corner. That is precisely the configuration that the calibration of
-\cite[\S1]{FourRegion} handles, and it handles it for arbitrary areas. This section gives that argument in our
-setting, and then an elementary cutting bound from \cite[\S2]{FourRegion} that strengthens
-Lemma~\ref{lem:G} and replaces the citation in Lemma~\ref{lem:cell}.
-
-\idea Give each region a constant vector of length $\frac12$ pointing to its corner. Across a wall the
-jump of these vectors has length at most $1$, so the wall's length is at least the flux of the jump
-through it; by the divergence theorem the total flux is fixed by what happens on $\partial Q$ and equals
-$\sqrt2$, whatever the walls look like. This accounts for the straight part of the candidate. What is
-left over on the walls of the two diagonal regions is an anisotropic perimeter, which the Wulff
-inequality bounds by their areas. Equality holds for the candidate because its diagonal regions are
-quarters of scaled copies of the Wulff shape (Figure~\ref{fig:calib}).
-
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3.4]
+\begin{tikzpicture}[scale=1.7]
 \def\R{1.7813267}
 \draw[thick] (0,0) rectangle (1,1);
 \draw[very thick] (0.5217385,1) arc[start angle=0,end angle=-15,radius=\R];
@@ -1273,30 +427,12 @@ opposite). A wall between $R_3$ and $R_4$ has $|z_w|=|v_4-v_3|=1$, so $1\ge z_w\
 borders exactly one of $R_1,R_2$ and one of $R_3,R_4$, so $z_w\in\{\pm c\,\mathbf e_1,\pm c\,\mathbf e_2\}$, where $\mathbf e_1,\mathbf e_2$ are the
 standard basis vectors. Since $W$ lies in
 the unit disk centered at $-z_w$, $W+z_w$ lies in the unit disk centered at $0$, and so
-$z_w\cdot\nu+h_W(\nu)\le1$ for every unit vector $\nu$ (Figure~\ref{fig:pointwise}). As $h_W$ is even, we may take $\nu$ to be the outer
+$z_w\cdot\nu+h_W(\nu)\le1$ for every unit vector $\nu$. As $h_W$ is even, we may take $\nu$ to be the outer
 normal of whichever of $R_1,R_2$ the wall borders. Integrating over all walls,
 \[
 L\ \ge\ \sqrt2+\Per_W(R_1;\operatorname{int}Q)+\Per_W(R_2;\operatorname{int}Q).
 \]
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=2]
-\draw[thick,dashed] (0,0) circle[radius=1];
-\draw[gray] (-1.2,0) -- (1.45,0); \draw[gray] (0,-1.2) -- (0,1.2);
-\begin{scope}[xshift=0.70710678cm]
-\fill[blue!15] \Wpath; \draw[very thick] \Wpath;
-\end{scope}
-\draw[-{Stealth[length=2mm]},thick,red!70!black] (0,0) -- node[below] {\small $z$} (0.70710678,0);
-\draw[-{Stealth[length=2mm]},thick] (0.9903,0.1392) -- ++(0.4,0.0562) node[right] {\small $\nu$};
-\draw[thin] (0.58,0.15) -- (0.25,0.5) node[above left=-2pt] {\small $W+z$};
-\node[left] at (-0.78,0.78) {\small unit disk};
-\end{tikzpicture}
-\caption{The pointwise bound in Lemma~\ref{lem:calib}. For a wall between $R_1$ and $R_3$, the jump is
-$z=c\,\mathbf e_1$, and $W+z$ lies in the unit disk (it touches the circle along one arc). Its support
-value in any direction $\nu$ is therefore at most $1$, which is $z\cdot\nu+h_W(\nu)\le1$.}
-\label{fig:pointwise}
-\end{figure}
 
 \emph{Wulff.} Reflect $R_1$ across the left and top sides of $Q$. The four copies form a set $D$ of area
 $4|R_1|$ whose reduced boundary lies in the four copies of the walls of $R_1$, with normals that are
@@ -1318,212 +454,143 @@ $\frac12-\sqrt{\frac14+\delta}\le\frac{|\delta|}{\frac12+\sqrt{0.11165}}$ for $-
 negative for $\delta>0$, and $k/(\frac12+\sqrt{0.11165})=0.6730\ldots<0.674$.
 \end{proof}
 
-Thus Lemma~\ref{lem:calib} proves the main case of Theorem~\ref{thm:A}, and the main case of
-Theorem~\ref{thm:alpha}, with no computer: Lemmas~\ref{lem:corner} and~\ref{lem:nine},
-Appendix~\ref{app:lemnine} and the second item of Appendix~\ref{app:alpha} become unnecessary.
+Thus Lemma~\ref{lem:calib} proves the main case of Theorem~\ref{thm:A}, and with Corollary~\ref{cor:calib} the main case of Theorem~\ref{thm:alpha}, with no computer. With Proposition~\ref{prop:easy} (every other split in $\cA$ has $L\ge\Lstar+0.037$) it proves Theorem~\ref{thm:A}.
 
-\paragraph{A cutting bound.} The next lemma is the planar part of \cite[(3)]{FourRegion}, stated for our
-splits. It holds for any union of regions or of cells, connected or not.
+\begingroup\footnotesize
+\paragraph{An independent check: the Dido route (computer-assisted).} The following was our original proof of the main case. It is not needed given Lemma~\ref{lem:calib}; we keep it as a second, independent verification of the same inequality.
 
-\begin{lemma}[cutting bound]\label{lem:cutbound}
-Let $E\subset Q$ be open with $\partial E\cap\operatorname{int}Q$ contained in the walls of a split in
-$\cAp$, and let $\Per(E)=\mathcal H^1(\partial E\cap\operatorname{int}Q)$ (for a union of regions this
-agrees with the definition of Section~\ref{sec:statement}). Then $\Per(E)\ge F(|E|)$.
+By symmetry $R_1$ holds the top-left corner and $R_2$ the bottom-right. Write $J_1=(d_1,1-d_2)$ and
+$J_2=(1-d_3,d_4)$ with $d\in[0,1]^4$. Since $s\ge|J_1J_2|$,
+\begin{equation}\label{eq:Lsplit}
+L\ge \Per(R_1)+\Per(R_2)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}.
+\end{equation}
+Here $\Per(R_1)\ge\beta^{(\alpha)}(d_1,d_2)$ and $\Per(R_2)\ge\beta^{(\alpha)}(d_3,d_4)$, where $\beta^{(\alpha)}(p,q)$ is the corner-region bound of the long version (\texttt{6ca82d6\string~1}, Lemma~6.1): the maximum of $\min\{\sqrt{\pi\alpha},1\}$, $p+q$ and $\sup_r\bigl[\frac{|S|}{2r}+\frac{m_r(p)+m_r(q)}2\bigr]$, with $S=2(\alpha-pq)$ and $m_r(x)=r\arcsin\frac xr+x\sqrt{1-x^2/r^2}$, obtained by reflecting the region across its two sides and applying Dido's problem (Lemmas~\ref{lem:dido}, \ref{lem:dual}) to the four caps. Write $\beta=\beta^{(1/4)}$.
+
+\begin{lemma}[four-variable inequality; computer-assisted, alternative to Lemma~\ref{lem:calib}]\label{lem:nine}
+For every $d\in[0,1]^4$, with $\alpha=1/4$,
+\[
+\Phi(d)=\beta(d_1,d_2)+\beta(d_3,d_4)+\sqrt{(1-d_1-d_3)^2+(1-d_2-d_4)^2}\ \ge\ \Lstar .
+\]
+\end{lemma}
+
+\emph{The check} (no slack: $\Phi(d^\star)=\Lstar$ at $d^\star=(u,u,u,u)$ with $r=R$, with vanishing gradient). All certified quantities are Arb balls \cite{Arb} (python-flint \cite{FLINT}, 80-bit precision); floating point only \emph{chooses} an
+admissible $r$, whose admissibility is certified. Outside $\mathcal N=[u-0.02,u+0.02]^4$ the cube is
+split adaptively into $393{,}175$ boxes on each of which a certified lower bound for $\Phi$ exceeds $\Lstar$ (smallest margin
+$1.39\cdot10^{-8}$). On $\mathcal N$ take $r=1/\kappa$, $\kappa(p,q)=1/R+\lambda(p+q-2u)$,
+$\lambda=-8.408520572008673$; the program certifies admissibility and positive definiteness of the Hessian of
+$B_{1/\kappa}$ on $35{,}544$ sub-squares, so the lower bound for $\Phi$ is convex on $\mathcal N$ with zero gradient and
+value $\Lstar$ at $d^\star$. Code and
+logs: \texttt{code/n4/} of \cite{Repo}, \texttt{verify.py} (outside $\mathcal N$) and \texttt{local4.py} (inside).
+
+Lemma~\ref{lem:nine} gives the main case again: an H or X with one corner in each region has $L\ge\Phi(d)\ge\Lstar$ by \eqref{eq:Lsplit} and the bound $\beta$. (This route does not depend on \cite{FourRegion}, but it is not used in the proofs of Theorems~\ref{thm:A}--\ref{thm:main}.)
+\endgroup
+
+\section{Existence, and no walls at the corners}\label{sec:reg}
+\begingroup\small
+
+Regularity theory needs a cheap way to repair areas after a local change (in the plane, \cite[\S\S29.5--29.6]{Maggi}).
+
+\begin{lemma}[volume fixing]\label{lem:V}
+Let $E$ be a partition of $Q$ into four sets of finite perimeter, each of area $\frac14$. There are two families of three closed disks each, all six in $\intQ$ and at positive distance from one another, and constants $\varepsilon>0$, $C$,
+such that: if $F$ is a partition of $Q$ that coincides with $E$ inside the disks of one family with every area
+within $\varepsilon$ of $\frac14$, there is a partition $F'$ that coincides with $F$ outside those disks, has all areas $\frac14$, and
+$\Per(F')\le\Per(F)+C\sum_i\bigl|\,|F_i|-\tfrac14\bigr|$.
 \end{lemma}
 \begin{proof}
-Suppose $\Per(E)<1$. The projections of $\partial E\cap\operatorname{int}Q$ to the two axes have measure less
-than $1$, so there are a vertical segment $\{x_0\}\times(0,1)$ and a horizontal segment $(0,1)\times\{y_0\}$
-that miss $\partial E$. Their union is connected, so it lies in $E$ or in $Q\setminus\overline E$; let $Y$ be
-the other of these two sets. The two segments cut $Q$ into four open rectangles $Q_1,\dots,Q_4$, each with a corner of $Q$
-(Figure~\ref{fig:cut}).
-In each rectangle, $Y_j=Y\cap Q_j$ has its boundary inside $Q_j$ on $\partial E$, and its closure misses the
-two segments. Reflect $Y_j$ across the two sides of $Q$ at that corner; the four copies form an open set
-whose boundary lies, apart from finitely many points, in the four copies of $\partial Y_j\cap\operatorname{int}Q$.
-By \cite[Prop.~3.62]{Maggi} it has finite perimeter at most $4\mathcal H^1(\partial Y_j\cap\operatorname{int}Q)$,
-and by the isoperimetric inequality for sets of finite perimeter \cite[Thm.~14.1]{Maggi},
-$4\mathcal H^1(\partial Y_j\cap\operatorname{int}Q)\ge2\sqrt{\pi\cdot4|Y_j|}$. Summing over $j$ and using
-$\sum\sqrt{|Y_j|}\ge\sqrt{|Y|}$, $\Per(E)\ge\sqrt{\pi|Y|}$, where $|Y|$ is $|E|$ or $1-|E|$. So
-$\Per(E)\ge\min\{1,\sqrt{\pi|E|},\sqrt{\pi(1-|E|)}\}=F(|E|)$.
+As in \cite[\S\S29.5--29.6]{Maggi}, with the disks placed in $\intQ$. The graph on $\{1,\dots,4\}$ whose edges are the pairs with $\mathcal H^1(\intQ\cap\partial^*E_i\cap\partial^*E_j)>0$ is connected (else some proper union $G$ of the $E_i$ has $\Per(G;\intQ)=0$ \cite[Ch.~29]{Maggi}, so is null or full in $\intQ$). For each edge of a spanning tree choose two points (all six distinct; the first points of the three edges give one family, the second points the other) of the interface where the blow-ups converge to complementary half-planes \cite[Thm.~15.5]{Maggi}, and a bump vector field $T=\psi((\cdot-z)/r)\,\nu_{E_h}(z)$ about each. By Gauss--Green, $\frac1r\int_{E_j}\operatorname{div}T\to+1,-1,0$ for the two regions $h,k$ of the edge and the others, so the $4\times3$ matrix of these numbers tends to the incidence matrix of the tree, whose rows deleting one leave determinant $\pm1$; fix $r$ small so that this persists and the six disks $B(z,r)$ lie in $\intQ$ at positive distance from one another. For one family $f_t=\mathrm{Id}+\sum_et_eT_e$ is a diffeomorphism that is the identity outside the disks and maps each disk onto itself, and $V_j(t)=|f_t(E_j)|$ has $\sum_jV_j\equiv1$, $V(0)=(\frac14,\dots,\frac14)$ and $DV(0)$ onto $\{\sum\eta_j=0\}$ \cite[Prop.~17.8]{Maggi}. The inverse function theorem gives $\varepsilon_0,C_1$ and $t(\eta)$ with $|t|\le C_1|\eta|$, $V(t)=(\frac14,\dots)+\eta$ for $\sum\eta_j=0$, $|\eta|<\varepsilon_0$; put $\varepsilon=\varepsilon_0/2$, $\eta_j=\frac14-|F_j|$ (so $|\eta|<2\varepsilon=\varepsilon_0$) and $F'_j=f_{t(\eta)}(F_j)$, of area $\frac14$ since $f_t$ moves nothing outside the disks, where $F=E$. For two families take the smaller $\varepsilon$ and larger $C$. As $Df_t$ is within $C_2|t|$ of $\mathrm{Id}$, boundaries are stretched by at most $1+C_2|t|$ \cite[Prop.~17.1]{Maggi}, so $\Per(F')\le\Per(F)+C_1C_2\Per(E)|\eta|$, and $|\eta|\le\sum_j|\eta_j|$ gives the lemma with $C=C_1C_2\Per(E)$.
 \end{proof}
 
-\begin{figure}[ht]
-\centering
-\begin{tikzpicture}[scale=3]
-\fill[blue!12] (0,1) -- (0.3,1) .. controls (0.32,0.8) and (0.2,0.7) .. (0,0.68) -- cycle;
-\fill[blue!12] (0.82,0.18) circle[radius=0.1];
-\fill[blue!12] (0.25,0.2) ellipse[x radius=0.13,y radius=0.08];
-\draw[very thick] (0.3,1) .. controls (0.32,0.8) and (0.2,0.7) .. (0,0.68);
-\draw[very thick] (0.82,0.18) circle[radius=0.1];
-\draw[very thick] (0.25,0.2) ellipse[x radius=0.13,y radius=0.08];
-\draw[thick] (0,0) rectangle (1,1);
-\draw[red!70!black,thick,dashed] (0.62,0) -- (0.62,1);
-\draw[red!70!black,thick,dashed] (0,0.42) -- (1,0.42);
-\node at (0.11,0.88) {\small $E$}; \node at (0.25,0.2) {\small $E$}; \node at (0.82,0.18) {\small $E$};
-\node[red!70!black,above] at (0.62,1) {\small $x=x_0$};
-\node[red!70!black,right] at (1,0.42) {\small $y=y_0$};
-\node[red!70!black] at (0.08,0.5) {\scriptsize $Q_1$}; \node[red!70!black] at (0.92,0.5) {\scriptsize $Q_2$};
-\node[red!70!black] at (0.92,0.34) {\scriptsize $Q_3$}; \node[red!70!black] at (0.5,0.06) {\scriptsize $Q_4$};
-\end{tikzpicture}
-\caption{The cutting bound. If $\Per(E)<1$, a vertical and a horizontal segment miss $\partial E$. They cut
-$Q$ into four rectangles, each with a corner of $Q$. The part of $E$ (or of its complement) in each rectangle
-is reflected across the two sides at that corner, and the isoperimetric inequality bounds its walls.}
-\label{fig:cut}
-\end{figure}
+\begin{enumerate}[leftmargin=*,label=\textbf{Step \arabic*.}]
+\item \emph{Existence.} Minimizing sequences are bounded in $BV(Q)$; compactness and lower semicontinuity of perimeter \cite[Ch.~12]{Maggi} give a minimizing partition $E$.
+\item \emph{Volume fixing.} Let $d_0>0$ be the distance between the two families; take $\rho$ with $2\rho<d_0$ and $2\pi\rho^2<\varepsilon$, and $r_0=\rho$. A disk $U$ of radius $\rho$ has diameter $<d_0$, so misses one family, and if $F$ differs from $E$ only in $U$ each area is within $2|U|<\varepsilon$ of $\frac14$, so by Lemma~\ref{lem:V} $F$ is corrected to equal areas at cost $C\sum_i|F_i\triangle E_i|$.
+\end{enumerate}
 
+\begin{lemma}[reflected minimizer]\label{lem:reflect}
+Let $E,C,\rho,r_0$ be as in Steps~1--2. Put a corner $O$ of $Q$ at the origin, $Q$ the quadrant $\{x,y>0\}$ near $O$, and let
+$\Gamma=\{\mathrm{id},\tau_1,\tau_2,\tau_1\tau_2\}$ be generated by the reflections in the axes. Let $U_\rho$ be the disk of radius $\rho$ about
+$O$ and $D$ the partition of $U_\rho$ with chambers $D_i=\bigcup_{g\in\Gamma}g(E_i\cap U_\rho)$. Then $D$ is a $(16C,r_0)$-minimizing cluster in
+$U_\rho$ in the sense of \cite{CLM}: for every open ball $B\subset U_\rho$ of radius $r<r_0$ and every cluster $F$ of $U_\rho$ with chambers $F_0$ (exterior), $F_1,\dots,F_4$ and
+$F_h\triangle D_h\Subset B$ (here $D_0=\emptyset$),
+$\Per(D;B)\le\Per(F;B)+16C\cdot\tfrac12\sum_{h=0}^4|D_h\triangle F_h|$.
+\end{lemma}
+\begin{proof}
+$D$ is $\Gamma$-invariant with no wall on the axes (near an axis the two sides are mirror images of one chamber of $E$), so
+$\Per(D;V)=4\Per(E;V\cap\intQ)$ for $\Gamma$-invariant open $V\subset U_\rho$. Let $F$ be a partition of $U_\rho$ with
+$F_i\triangle D_i\Subset B$, and $\widehat B=\bigcup_g g(B)\subset U_\rho$. For $g\in\Gamma$ let $F^g$ be the partition of $Q$ with chambers $g^{-1}(F_i\cap g(Q))$ in $U_\rho$ and $E_i$ outside: it differs from $E$ only in $\widehat B$, $\sum_i|F^g_i\triangle E_i|\le\sum_i|F_i\triangle D_i|$, and walls of $F$ in an open quadrant go to walls of $F^g$ of equal length (walls on the axes go to $\partial Q$ and do not count). So $\Per(F;\widehat B)\ge\sum_g\Per(F^g;\widehat B\cap\intQ)$, and some $g$ has $\Per(F^g;\widehat B\cap\intQ)\le\frac14\Per(F;\widehat B)$. Since $F^g$ differs from $E$ only inside $U_\rho$, Step~2 restores its areas at cost $\le C\sum_i|F^g_i\triangle E_i|$; using minimality of $E$, then multiplying by $4$ (note $F=D$ near $\widehat B\setminus B$), gives $\Per(D;B)\le\Per(F;B)+4C\sum_{i\ge1}|D_i\triangle F_i|$, whatever the position of the center of $B$. Competitors in \cite{CLM} may also leave $H=F_0\cap B$ to the exterior; give $H$ to one chamber, which does not increase length in $B$; as $|H|\le\sum_{h\ge1}|D_h\triangle F_h|$ this at most doubles $\sum_{h\ge1}|D_h\triangle F_h|$, and $\Per(D;B)\le\Per(F;B)+8C\sum_{h\ge1}|D_h\triangle F_h|\le\Per(F;B)+16C\cdot\frac12\sum_{h=0}^4|D_h\triangle F_h|$.
+\end{proof}
 
-For a region $R$ this gives $\Per(R)\ge F(x_R)$, which implies Lemma~\ref{lem:G}. For a cell of area
-$b\le1/\pi$ it gives $\Per(C)\ge\min\{1,\sqrt{\pi b},\sqrt{\pi(1-b)}\}=\sqrt{\pi b}$, since $\sqrt{\pi b}\le1$
-and $\sqrt{\pi(1-b)}\ge\sqrt{\pi-1}>1$; this is Lemma~\ref{lem:cell} without the theorem of \cite{HHM}.
+\begin{enumerate}[leftmargin=*,label=\textbf{Step \arabic*.},resume]
+\item \emph{Reflection.} Lemma~\ref{lem:reflect} at corners; at a point of a side the same argument with $\{\mathrm{id},\tau\}$ gives factor $2C$; interior points need no reflection. So the reflected partition is a $(16C,r_0)$-minimizing cluster near every point of $Q$.
+\item \emph{Regularity} \cite[Thm.~5.2]{CLM}: such a cluster in an open planar set is locally finitely many $C^{1,1}$ curves meeting only in triple junctions at $120^\circ$.
+\item \emph{No wall at a corner.} $D$ is invariant under the mirror lines through the corner. A single curve through the corner would be mapped to itself, so its tangent, and then by uniqueness the curve, would lie along a mirror line, which has the same region on both sides. A triple junction is impossible because rays off the mirror lines come in orbits of size $2$ or $4$.
+\item \emph{Sides.} A triple junction on a side would need a ray along the side, so walls meet the sides as single curves, at right angles.
+\end{enumerate}
+By compactness the minimizer has finitely many $C^{1,1}$ walls, none ending at a corner; choosing each
+region to be the interior of its closure, it lies in $\cAp$.
 
-\paragraph{The shorter proof.} Combining: Theorem~\ref{thm:A} follows from Sections~\ref{sec:count}
-and~\ref{sec:cases} and Corollary~\ref{cor:calib}, with no computer. Theorem~\ref{thm:main} follows from
-Sections~\ref{sec:reg} and~\ref{sec:conn}, where Theorem~\ref{thm:alpha} now needs the computer only for
-the layouts other than the main case: a check over the area deviations $\delta$ with $23{,}549$ boxes
-(Appendix~\ref{app:alpha}). We did not find a short hand proof of that check; the bounds there lose up to
-about $1.5|\delta_i|$ per region against a slack of $0.037+0.79\sum|\delta_i|$, so a hand proof would need
-a case split by the signs of the $\delta_i$.
+\endgroup
+\section{Unequal areas and disconnected regions}\label{sec:conn}
+\begingroup\small
 
-\section{How the two proofs relate}\label{sec:relate}
+A region may fall apart into several pieces. A small stray piece of area $b$ needs walls of length about
+$\sqrt{\pi b}$, much more than $b$; moving it to a neighbor saves that wall and changes the areas a little,
+and an unequal-area version of Theorem~\ref{thm:A} shows that the saving wins.
 
-\paragraph{Both are calibrations.} Lemma~\ref{lem:dual} says that length minus area$/r$ is smallest for an
-arc of radius $r$: it calibrates one curve at a time. Our main case applies it to each diagonal region
-separately and charges the middle wall only its chord. All three estimates are tight at the candidate,
-but away from it they are tight for different reasons, and Lemma~\ref{lem:nine} is the statement that
-their sum still exceeds $\Lstar$; this is where our proof needs the computer. The calibration of
-\cite{FourRegion} treats all walls at once. The flux identity is an exact identity, not an estimate, so the
-interaction between the two diagonal regions through the middle wall costs nothing, and the anisotropic
-perimeter plays the role of our length minus area$/r$: the boundary arcs of $W$ have radius $1$, and those
-of the candidate's diagonal regions have radius $R=1/k$.
+\begin{theorem}[unequal areas; computer-assisted for cases (1)--(5)]\label{thm:alpha}
+Every split in $\cA$ with areas $\frac14+\delta_i$, $|\delta_i|\le0.13835$ and $\sum|\delta_i|\le0.2767$, has
+$L\ge \Lstar-0.79\sum|\delta_i|$.
+\end{theorem}
+\begin{proof}
+Write $x_i=\frac14+\delta_i$, let $F$ be as in Lemma~\ref{lem:onearc} and $b_n(x)$ its bound for a trace with $n$
+corners. Lemma~\ref{lem:layouts} does not use the areas. In each case, the bound is taken over every assignment of the four areas to the roles.
+\begin{enumerate}[leftmargin=*,label=(\arabic*),itemsep=1pt]
+\item \emph{One island, or one region with a one-point trace,} of area $m$, the others of areas $x_b,x_c,x_d$. First, $2L\ge2\sqrt{\pi m}+\sum_{j}\Per(R_j)$ with $\Per(R_j)$ from Lemma~\ref{lem:G}. Second, merge the island into the neighbor sharing the longest wall, of length $\ge\frac13\cdot2\sqrt{\pi m}$; the result is a connected split into three regions of areas $y_1,y_2,y_3$ without island, so
+$L\ge\frac{2\sqrt{\pi m}}{3}+\min\bigl\{\tfrac12\sum_iF(y_i),\ \min_{i<j}(F(y_i)+F(y_j))\bigr\}$, minimized over the three neighbors: either every trace is one arc and Lemma~\ref{lem:onearc} bounds each region, or one region has two trace arcs, each of its two gaps holds one of the other two regions, whose disjoint walls lie on its boundary and are bounded by Lemma~\ref{lem:onearc}; $L$ is at least the larger of the two bounds. Here $y_1,y_2,y_3$ are $x_b,x_c,x_d$ with $m$ added to the one that receives the island.
+\item \emph{Two or three islands} of total area $m'$: empty trace, $L\ge2\sqrt{\pi m'}$ (Lemma~\ref{lem:refl}).
+\item \emph{Three cross-walls:} $L\ge F(x_a)+F(x_b)+F(x_c)$ (star, leaves $a,b,c$); $L\ge F(x_a)+F(x_d)+F(x_a+x_b)$ (path $a$--$b$--$c$--$d$).
+\item \emph{Y and a cross-wall} cutting off $d$: $L\ge F(x_d)+\frac12\bigl(F(x_a)+F(x_b)+F(x_c+x_d)\bigr)$.
+\item \emph{H or X, pattern not $(1,1,1,1)$:} with $P_i=b_{n_i}(x_i)$, an H has $L\ge\max\{P_1+P_2,\frac12\sum_iP_i\}$, an X has $L\ge\max\{P_1+P_2,P_3+P_4\}$.
+\item \emph{Main case:} $L\ge\Lstar-0.79\sum|\delta_i|$ by Corollary~\ref{cor:calib}, with no computer.
+\end{enumerate}
+\emph{The check} (cases (1)--(5)). Each bound is certified in ball arithmetic to be $\ge\Lstar-0.79\sum|\delta_i|$ over $\sum\delta_i=0$, $|\delta_i|\le0.1384$, $\sum|\delta_i|\le0.2768$ (slightly more than needed): $23{,}549$ boxes in $\delta$, smallest margin $9.3\cdot10^{-6}$ (\texttt{alpha\_cases.py}). \emph{Alternative for case (6)} (not needed): the Dido-route bound with $\tilde\beta(p,q)=\min_{|\delta|\le0.13835}[\beta^{(1/4+\delta)}(p,q)+0.79|\delta|]$ is certified with $713{,}621$ boxes outside $[u-0.01,u+0.01]^4$ (smallest margin $1.36\cdot10^{-9}$) and by $r=1/\kappa$ inside (\texttt{verify\_alpha.py}).
+\end{proof}
 
-\paragraph{What each proof provides.}
-\begin{itemize}[leftmargin=*]
-\item \emph{The proof of \cite{FourRegion}} needs no computer, proves uniqueness through the equality case of
-the Wulff inequality, and works directly with sets of finite perimeter through polygonal approximation.
-It uses the anisotropic isoperimetric inequality and a density theorem for polygonal partitions, and its
-constant fields depend on the square: on each side, every region that can touch it must have the same
-normal component.
-\item \emph{Our proof} uses only the Euclidean isoperimetric inequality and Dido's problem for the
-connected case. Its reduction is a classification: Euler's formula leaves four layouts in any simply
-connected domain, and in the square the reflection bounds remove all but one. Its unequal-area
-theorem gives an explicit loss, $L\ge \Lstar-0.79\sum|\delta_i|$, near the equal-area problem.
-\item \emph{The combination} (Section~\ref{sec:short}) is shorter than ours and keeps the classification; the
-calibration handles the one layout where it is needed, and the one remaining computer check is the
-unequal-area version for the easy layouts.
-\end{itemize}
+A \emph{cell} is a connected component of a region; the \emph{main cell} of a region is a cell of largest area and
+the others are \emph{stray}. Let $s_i$ be the stray area of region $i$ and $A_S=\sum s_i$. Cell perimeters add up to $2L$.
 
-\paragraph{Other domains.} The constant-field calibration uses two features of the square: on each side,
-every region that can touch it has a vector with the same normal component, so the boundary flux does not
-depend on where the walls meet the side; and the diagonal regions can be reflected across two perpendicular
-sides. Neither holds in the disk, so the method does not apply to the disk divided into four regions as it
-stands; a version with non-constant divergence-free fields might, but we have not attempted one. Polygons
-whose conjectured minimizers have one region at each corner seem the more natural next cases, and there our
-Euler count and reflection bounds may reduce the problem to the one configuration a calibration can handle.
+\begin{lemma}[one cell]\label{lem:cell}
+A cell $C$ of area $b\le1/\pi$ has $\Per(C)\ge\sqrt{\pi b}$.
+\end{lemma}
+\begin{proof}
+Reflecting gives a set of area $4b$ and perimeter $4\Per(C)$ on the flat torus $\mathbb R^2/2\mathbb Z^2$,
+whose shortest closed geodesic has length $2$. By \cite[\S7]{HHM}, the least perimeter for area
+$A\le4/\pi$ there is that of a disk, $2\sqrt{\pi A}$.
+\end{proof}
 
-\paragraph{Formal verification.} For a fuller formalization the proof of \cite{FourRegion}, or the combination of
-Section~\ref{sec:short}, is the better target: neither needs interval arithmetic in the connected case.
-Both still need results that Mathlib lacks: planar isoperimetry, the Jordan curve theorem, the Wulff
-inequality and, for general sets, a density theorem for polygonal partitions or the regularity of
-Section~\ref{sec:reg}.
+\paragraph{Stage A: the stray area is small.} If region $i$ has stray cells $b_k$ adding to $s$, each is at most the main cell, so $\sum\sqrt{b_k}\ge s/\sqrt{1/4-s}$, and by concavity $\sum\sqrt{b_k}\ge\sqrt s$. Hence $\Per(R_i)\ge\sqrt\pi/2+g(s_i)$, with $g(s)=\sqrt\pi(\sqrt{1/4-s}+\sqrt s)-\frac{\sqrt\pi}{2}$ on $[0,\frac18]$ (concave, $g(0)=0$) and $g(s)=\frac{\sqrt\pi}{4\sqrt{1/4-s}}-\frac{\sqrt\pi}{2}$ on $(\frac18,\frac14)$ (convex, slope at $\frac18$ exceeding $c_1=8g(1/8)=2.936697\ldots$). So $g(s)\ge c_1s$, and if $L\le \Lstar$ then $A_S\le(2\Lstar-2\sqrt\pi)/c_1=0.138345\ldots<0.13835$.
 
-\paragraph{Accompanying files.} The public repository
-\url{https://github.com/yanwrld/partitions} \cite{Repo} holds this paper (in \texttt{papers/}), the Python
-scripts for the ball-arithmetic checks, which use Arb \cite{Arb} through python-flint \cite{FLINT}, with
-their logs, in \texttt{code/n4/}, and the Lean~4 project with the formal checks listed in
-Appendix~\ref{app:status} in \texttt{lean/}. The Lean project uses the toolchain
-\texttt{leanprover/\allowbreak lean4:\allowbreak v4.37.0-rc2} and Mathlib \cite{Mathlib} at commit \texttt{6b0789bd}.
+\paragraph{Stage B: merging.} While some region is disconnected, take a component $C$ of a region not
+containing its main cell (area $b\le A_S$). By Lemma~\ref{lem:cell} it shares a wall of length
+$\ge\sqrt{\pi b}/3$ with one of at most three other regions; move $C$ there and delete every wall between
+$C$ and that region. The number of components drops, and the final split lies in $\cA$.
+Main cells never move, so the final areas are $\frac14+\delta_i$ with $\delta_i=\gamma_i-s_i$, $\gamma_i\ge0$ the stray area region $i$ ends up holding, $\sum\gamma_i=A_S$. Hence $|\delta_i|\le A_S$, $\sum|\delta_i|\le\min\{2A_S,2\sum_kb_k\}$, and $L=L_{\rm final}+\sum_k\ell_k$ with $\ell_k\ge\sqrt{\pi b_k}/3$.
 
-\appendix
+\paragraph{Stage C: conclusion.} If a split in $\cAp$ had $L<\Lstar$, then $A_S<0.13835$, so $|\delta_i|\le0.13835$, $\sum|\delta_i|\le0.2767$, and if some region were disconnected, by Theorem~\ref{thm:alpha}
+$L\ge \Lstar-0.79\sum|\delta_i|+\sum_k\frac{\sqrt{\pi b_k}}3\ge \Lstar+\sum_k\bigl(\frac{\sqrt{\pi b_k}}3-1.58\,b_k\bigr)>\Lstar$,
+since $b_k\le A_S<\pi/(36\cdot0.79^2)=0.13983$. If all regions are connected, Theorem~\ref{thm:A} applies. Either way $L\ge \Lstar$, which with Section~\ref{sec:reg} and the candidate proves Theorem~\ref{thm:main}.
 
-\section{The computer-assisted steps}\label{app:comp}
-
-All certified quantities are Arb balls \cite{Arb} (python-flint 0.9.0 \cite{FLINT}, 80-bit precision). Floating point is used only
-to \emph{choose} the radius $r$ in Lemma~\ref{lem:corner}; any admissible $r$ gives a valid bound, and
-admissibility is checked in ball arithmetic on each box. Boxes are dyadic, so their centers and widths are
-exact.
-
-\subsection{Proof of Lemma~\ref{lem:nine}}\label{app:lemnine}
-
-\paragraph{Part 1: away from the candidate.} Outside $\mathcal N=[u-0.02,u+0.02]^4$, $[0,1]^4$ is split adaptively
-into boxes, each passing when a certified lower bound for $\Phi$ exceeds $\Lstar$. The lower bound is the
-larger of a direct bound (monotone pieces of $\beta$ and the exact minimum of the distance term) and a
-centered form (value at the center plus an enclosure of the gradient times the half-widths, used where
-$1-4pq$ keeps one sign). Result: certified with $393{,}175$ boxes, smallest margin $1.39\cdot10^{-8}$,
-smallest width $1/256$.
-
-\paragraph{Part 2: near the candidate.} On $\mathcal N$ use the radius $r=1/\kappa$ with
-$\kappa(p,q)=1/R+\lambda(p+q-2u)$, $\lambda=-8.408520572008673$, so $\Phi\ge \Psi(d)=\beta_{\rm loc}(d_1,d_2)+
-\beta_{\rm loc}(d_3,d_4)+|w(d)|$ with $\beta_{\rm loc}=B_{1/\kappa}$ and $w(d)=(1-d_1-d_3,1-d_2-d_4)$. On
-$[u-0.02,u+0.02]^2$ the program certifies admissibility and that the Hessian of $\beta_{\rm loc}$ is positive
-definite ($35{,}544$ sub-squares, determinant $\ge0.0035$). Hence $\Psi$ is convex on $\mathcal N$ with zero
-gradient at $d^\star$ and $\Psi(d^\star)=\Lstar$, so $\Phi\ge \Lstar$ on $\mathcal N$. (With a fixed radius
-$r=R$ the bound $B_R$ is concave near $d^\star$, which is why the radius has to vary;
-Figure~\ref{fig:radius}.)
-
-\subsection{Computations for Theorem~\ref{thm:alpha}}\label{app:alpha}
-
-The bounds listed in the proof of Theorem~\ref{thm:alpha} are certified in ball arithmetic over
-$\sum\delta_i=0$, $|\delta_i|\le0.1384$, $\sum|\delta_i|\le0.2768$, slightly larger than the range
-$0.13835$, $0.2767$ that the theorem needs (boxes on which every point has $\sum|\delta_i|>0.2768$ are
-skipped).
-\begin{itemize}[leftmargin=*]
-\item All layouts except the main case, cases (1)--(5): $23{,}549$ boxes in $\delta$, smallest margin $9.3\cdot10^{-6}$.
-\item The main case, case (6), outside $[u-0.01,u+0.01]^4$: $713{,}621$ boxes, smallest margin $1.36\cdot10^{-9}$.
-Inside, with $r=1/\kappa$ as in Part~2, the program certifies $0.393\le\kappa\le0.730<0.79$ and
-admissibility for all areas in range; changing the area by $\delta$ changes $B_{1/\kappa}$ by at most
-$\kappa|\delta|$, so the penalized bound dominates $\beta_{\rm loc}$ and Part~2 applies.
-\end{itemize}
-
-\paragraph{Reproducibility.} Four scripts, with their logs, in the folder \texttt{code/n4/} of the
-repository \cite{Repo}, carry out these checks:
-\begin{itemize}[leftmargin=*]
-\item \texttt{verify.py}: Part~1 of Appendix~\ref{app:lemnine};
-\item \texttt{local4.py}: Part~2 of Appendix~\ref{app:lemnine};
-\item \texttt{alpha\_cases.py}: the first item above;
-\item \texttt{verify\_alpha.py}: the second item above. Its last run, an independent rerun with exact box
-endpoints, took $1759$ seconds on one core.
-\end{itemize}
-
-\section{What is cited, computed and formally checked}\label{app:status}
-
-\begin{itemize}[leftmargin=*]
-\item Classical: the isoperimetric inequality for rectifiable curves (Hurwitz's Fourier proof \cite{Hurwitz}
-uses only an arc-length parametrization and Wirtinger's inequality, so it covers rectifiable curves; the
-survey \cite{Osserman} states it for smooth curves, and inscribed polygons, smoothed, give the
-rectifiable case by approximation); the Jordan curve theorem; Euler's formula; Lindemann's theorem.
-\item Geometric measure theory: \cite[Ch.~12 and \S\S29.5--29.6]{Maggi}; \cite[Thm.~5.2]{CLM};
-\cite[\S7]{HHM} (not needed with Lemma~\ref{lem:cutbound}, which uses \cite[Prop.~3.62 and
-Thm.~14.1]{Maggi}). Section~\ref{sec:short} also uses the Wulff inequality \cite[Thm.~2.3]{FMP}.
-\item Computer-assisted (ball arithmetic): Lemma~\ref{lem:nine} and both items of
-Appendix~\ref{app:alpha} for Theorem~\ref{thm:alpha}; with Section~\ref{sec:short}, only the first item.
-\item Ours: the reflection argument and the adaptation of volume-fixing variations to $Q$ in
-Section~\ref{sec:reg} (Lemmas~\ref{lem:V} and~\ref{lem:reflect}), and the merging argument of Section~\ref{sec:conn}. From \cite{FourRegion}:
-Lemmas~\ref{lem:calib} and~\ref{lem:cutbound}.
-\item Lean~4 with Mathlib \cite{Mathlib} (the project in \texttt{lean/} of the repository \cite{Repo}) checks, with no \texttt{sorry} and no added
-axioms: the closed form, $Ku^2=\frac14$ and $\Lstar=\sqrt2+k$; $1.97559<\Lstar<1.9755931$ and that $\Lstar$ is below
-every bound of Section~\ref{sec:cases} (the margin $0.037$ in Proposition~\ref{prop:easy} is checked by hand,
-not in Lean); the transcendence of $\Lstar$; the four layouts from the counting
-relations; $B_R(u,u)=\pi R/6$ and $\Phi(d^\star)=\Lstar$; Lemma~\ref{lem:dual} for $c>0$, $A>0$; the algebra
-of Section~\ref{sec:conn} (Stages~A--C), with the geometric inputs as explicit hypotheses; the identities
-behind Lemma~\ref{lem:Warea}; and the arithmetic of Corollary~\ref{cor:calib}. It does not check the
-isoperimetric inequality and the lemmas built on it, the Jordan curve theorem, Euler's formula, the Wulff
-inequality, the results of Section~\ref{sec:reg}, Lemma~\ref{lem:cell}, or the ball-arithmetic checks, so it
-does not by itself prove Theorems~\ref{thm:A} and~\ref{thm:main}. Further theorems check, for \cite{FourRegion},
-its constants and every numerical cutoff in its table. All 41 theorems listed in
-\texttt{lean/AxiomsCheck.lean} print only Lean's three standard axioms; the log \texttt{lean/axioms.log} has
-one line for each.
-\item Not claimed here: uniqueness of the minimizer up to symmetry; \cite{FourRegion} proves it.
-\end{itemize}
+\endgroup
+\paragraph{What is cited, computed and checked.} \emph{Cited:} the isoperimetric inequality \cite{Hurwitz,Osserman}, the Jordan curve theorem, Euler's formula, Lindemann's theorem; \cite[Ch.~12, 15, 29, Props.~17.1, 17.8]{Maggi}, \cite[Thm.~5.2]{CLM}, \cite[\S7]{HHM}. \emph{Computer-assisted} (Arb \cite{Arb}): only cases (1)--(5) of Theorem~\ref{thm:alpha} (\texttt{alpha\_cases.py}); the main case is by hand (Lemma~\ref{lem:calib}, Corollary~\ref{cor:calib}, from \cite{FourRegion}, using the Wulff inequality \cite[Thm.~2.3]{FMP}), and Lemma~\ref{lem:nine} with case (6) (\texttt{verify.py}, \texttt{local4.py}, \texttt{verify\_alpha.py}) is an independent alternative check; scripts and logs in \texttt{code/n4/} of \cite{Repo}; the arguments of Sections~\ref{sec:reg} and~\ref{sec:conn} are ours. \emph{Checked in Lean~4} with Mathlib \cite{Mathlib} (\texttt{lean/}, see \texttt{lean/README.md}): the closed form, the numerical comparisons of Section~\ref{sec:cases} (the margin $0.037$ of Proposition~\ref{prop:easy} by hand, not in Lean), the algebra of Stages~A--C with the geometric inputs as explicit hypotheses, transcendence of $\Lstar$, Lemma~\ref{lem:dual}, the arithmetic of Corollary~\ref{cor:calib} and the identities behind Lemma~\ref{lem:Warea} (not the isoperimetric lemmas, the Wulff inequality, Lemma~\ref{lem:cell}, regularity or the ball-arithmetic checks, so Lean does not by itself prove the theorems). Section and lemma numbers in \texttt{lean/README.md} refer to this version. A longer version of this paper with more discussion is in the repository history (git commit \texttt{6ca82d6\string~1} of \cite{Repo}); its numbering differs. Uniqueness is not claimed; \cite{FourRegion} proves it.
 
 \subsection*{Authorship}
 Claude is an AI system made by Anthropic. The arguments, code and text were developed by the two authors
 together; every computer-assisted step ships with its code and logs so that it can be checked
 independently. This paper is licensed under CC BY 4.0.
 
-% References formatted as amsplain.bst would format them, kept inline so the source is one file.
 \begingroup
 \raggedright
+\footnotesize
 \begin{thebibliography}{99}
-
 \bibitem{FourRegion}
 aishvar, \emph{The least perimeter of four equal-area regions in a square}, research note (AI-assisted,
 unrefereed), Revision~3, December 2026, \url{https://github.com/aishvar/square-partition}.
@@ -1539,16 +606,13 @@ M.~Cicalese, G.~P. Leonardi, and F.~Maggi, \emph{Improved convergence theorems f
 \bibitem{CoxFlikkema}
 S.~J. Cox and E.~Flikkema, \emph{The minimal perimeter for {$N$} confined deformable bubbles of equal
 area}, Electron. J. Combin. \textbf{17} (2010), \#R45.
-\href{https://doi.org/10.37236/317}{doi:10.37236/317}.
 
 \bibitem{FMP}
 A.~Figalli, F.~Maggi, and A.~Pratelli, \emph{A mass transportation approach to quantitative isoperimetric
 inequalities}, Invent. Math. \textbf{182} (2010), no.~1, 167--211.
-\href{https://doi.org/10.1007/s00222-010-0261-z}{doi:10.1007/s00222-010-0261-z}.
 
 \bibitem{FLINT}
-The FLINT team, \emph{FLINT: Fast Library for Number Theory}, \url{https://flintlib.org}; Python bindings
-python-flint, \url{https://github.com/flintlib/python-flint}.
+The FLINT team, \emph{FLINT: Fast Library for Number Theory}, and python-flint, \url{https://flintlib.org}.
 
 \bibitem{HHM}
 H.~Howards, M.~Hutchings, and F.~Morgan, \emph{The isoperimetric problem on surfaces}, Amer. Math.
@@ -1561,13 +625,12 @@ A.~Hurwitz, \emph{Sur quelques applications g\'eom\'etriques des s\'eries de {F}
 \bibitem{Arb}
 F.~Johansson, \emph{Arb: efficient arbitrary-precision midpoint-radius interval arithmetic}, IEEE Trans.
 Comput. \textbf{66} (2017), 1281--1292.
-\href{https://doi.org/10.1109/TC.2017.2690633}{doi:10.1109/TC.2017.2690633}.
 
 \bibitem{Disk}
-R.~Liu and Claude, \emph{The least-perimeter partition of the disk into four equal areas}, revision 3, December 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
+R.~Liu and Claude, \emph{The least-perimeter partition of the disk into four equal areas}, revision 5 (condensed), December 2026, \texttt{papers/disk4.pdf} in \cite{Repo}.
 
 \bibitem{Three}
-R.~Liu and Claude, \emph{The least-perimeter partition of the square into three equal areas}, revision 3,
+R.~Liu and Claude, \emph{The least-perimeter partition of the square into three equal areas}, revision 5 (condensed),
 December 2026, \texttt{papers/square3.pdf} in \cite{Repo}.
 
 \bibitem{Repo}
@@ -1577,12 +640,10 @@ R.~Liu and Claude, \emph{partitions}, code, logs and papers, 2026,
 \bibitem{Maggi}
 F.~Maggi, \emph{Sets of finite perimeter and geometric variational problems: an introduction to geometric
 measure theory}, Cambridge Stud. Adv. Math., vol.~135, Cambridge University Press, 2012.
-\href{https://doi.org/10.1017/CBO9781139108133}{doi:10.1017/CBO9781139108133}.
 
 \bibitem{Mathlib}
 The mathlib Community, \emph{The {L}ean mathematical library}, Proceedings of the 9th ACM SIGPLAN
 International Conference on Certified Programs and Proofs (CPP 2020), ACM, 2020.
-\href{https://doi.org/10.1145/3372885.3373824}{doi:10.1145/3372885.3373824}.
 
 \bibitem{OEIS}
 OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequence A307235,
@@ -1590,7 +651,7 @@ OEIS Foundation, \emph{The On-Line Encyclopedia of Integer Sequences}, sequence 
 
 \bibitem{Osserman}
 R.~Osserman, \emph{The isoperimetric inequality}, Bull. Amer. Math. Soc. \textbf{84} (1978), no.~6,
-1182--1238. \href{https://doi.org/10.1090/S0002-9904-1978-14553-4}{doi:10.1090/S0002-9904-1978-14553-4}.
+1182--1238.
 
 \bibitem{Tomonaga}
 Y.~Tomonaga, 1974, cited in \cite{CoxFlikkema}; not consulted by us.

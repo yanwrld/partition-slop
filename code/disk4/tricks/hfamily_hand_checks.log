@@ -1,0 +1,25 @@
+== (A) pressure differences = wall curvatures (magnitudes)
+(0.1220101566767176, 0, 0)
+  |dp|  {'R|T': np.float64(0.214521), 'R|B': np.float64(0.214521), 'T|L': np.float64(0.214521), 'B|L': np.float64(0.214521), 'T|B': np.float64(0.0)}
+  curv  {'R|T': np.float64(0.214521), 'R|B': np.float64(0.214521), 'T|L': np.float64(0.214521), 'B|L': np.float64(0.214521), 'T|B': 0.0}
+(0.09, 0.05, 0.03)
+  |dp|  {'R|T': np.float64(0.100015), 'R|B': np.float64(0.03981), 'T|L': np.float64(0.276649), 'B|L': np.float64(0.216445), 'T|B': np.float64(0.060205)}
+  curv  {'R|T': np.float64(0.100015), 'R|B': np.float64(0.03981), 'T|L': np.float64(0.276649), 'B|L': np.float64(0.216445), 'T|B': np.float64(0.060205)}
+(0.17, 0.08, 0.02)
+  |dp|  {'R|T': np.float64(0.179684), 'R|B': np.float64(0.13941), 'T|L': np.float64(0.475317), 'B|L': np.float64(0.435043), 'T|B': np.float64(0.040274)}
+  curv  {'R|T': np.float64(0.179684), 'R|B': np.float64(0.13941), 'T|L': np.float64(0.475317), 'B|L': np.float64(0.435043), 'T|B': np.float64(0.040274)}
+(0.06, 0.02, 0.09)
+  |dp|  {'R|T': np.float64(0.161668), 'R|B': np.float64(0.019875), 'T|L': np.float64(0.232049), 'B|L': np.float64(0.050506), 'T|B': np.float64(0.181543)}
+  curv  {'R|T': np.float64(0.161668), 'R|B': np.float64(0.019875), 'T|L': np.float64(0.232049), 'B|L': np.float64(0.050506), 'T|B': np.float64(0.181543)}
+== (B) closed form leg curvature at b=0: k(s)=2 s sin(g)/(1-2 s cos g+s^2)
+ s=0.0500 k(s)=0.086820  p_R-p_T=0.086820
+ s=0.0800 k(s)=0.139457  p_R-p_T=0.139457
+ s=0.1220 k(s)=0.214521  p_R-p_T=0.214521
+ s=0.1500 k(s)=0.265788  p_R-p_T=0.265788
+ s=0.2000 k(s)=0.360844  p_R-p_T=0.360844
+== (C) 1-D: f(s), e0(s), L(s) at b=0
+ f decreasing: True  f(0.04..0.21)= 0.9569270106782596 0.622091134676634
+ k(s) increasing: True  k range 0.06939306120067618 0.380511214132717
+ kappa0 = sup_{s>s*} (L*-L(s))/|e0| = 0.5889343902967551  bound 2*k(s_hi)= 0.761022428265434
+ s<s*: min (L-L*) = 8.620817930182767e-06 (>=0 expected)
+ dL/ds = 2 k f check at s=0.15: -1.0102521530441777 -1.0102521536346198

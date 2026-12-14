@@ -1,5 +1,5 @@
 /-
-  The concavity arguments of the disk proof (paper, Sections 5 and 6), with the
+  The concavity arguments of the disk proof (paper, Section 5), with the
   capillary profile Φ an abstract concave function on [0, P] with Φ 0 = 0.
   The numerical inputs (the inequalities (S1)-(S6), the merge inequality, the
   chord slopes of the layout bound, the constants of the local lemma) appear as

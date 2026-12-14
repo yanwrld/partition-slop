@@ -1,0 +1,6 @@
+min (G(x,0)-L)/(x-1/2)^2  = 0.66667
+min (G(x,Y0)-L)/(x-1/2)^2 = 1.47318
+both decreasing in x on (0,1/2): True
+smallest L in a 'bracket fails' case: 2.2891 > L = 1.6233
+max pressure 2.000 <= 2.8 (Theorem 8.1 penalty)
+random points with Phi < G: 0 of 100000

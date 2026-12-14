@@ -1,5 +1,5 @@
 /-
-  Section 5 (counting) and Lemma 7.1 (corner region): the arithmetic and combinatorial steps.
+  Section 4 (counting) and Lemma 6.1 (corner region): the arithmetic and combinatorial steps.
   The plane-topology inputs (Euler's formula, the Jordan curve theorem, the shoelace formula,
   Dido's inequality) are NOT formalized; the statements below take their consequences
   as explicit hypotheses.
@@ -10,7 +10,7 @@ open Real
 
 namespace SqProof
 
-/-- Section 5, the Euler count. `V` junctions, `t` components of the junction forest,
+/-- Section 4, the Euler count. `V` junctions, `t` components of the junction forest,
   `c` cross-walls; the walls from a junction to the edge number `3 + t - c` (from `E = V + 3`),
   every junction has degree at least 3, and a forest with `V` vertices and `t ≥ 1` components
   (when `V ≥ 1`) has `V - t` edges. Then only four layouts are possible. -/
@@ -22,7 +22,7 @@ theorem four_layouts (V t c : ℕ) (htV : t ≤ V) (ht1 : 0 < V → 1 ≤ t)
       (V = 2 ∧ t = 1 ∧ c = 0) := by
   omega
 
-/-- Lemma 7.1, the choice of cap areas: if the two signed cap areas add up to `S`, there are
+/-- Lemma 6.1, the choice of cap areas: if the two signed cap areas add up to `S`, there are
   `t_A, t_B ≥ 0` with `t_A + t_B = |S|`, `t_A ≤ |s_A|` and `t_B ≤ |s_B|`. -/
 lemma cap_split (sA sB S : ℝ) (h : sA + sB = S) :
     ∃ tA tB : ℝ, 0 ≤ tA ∧ 0 ≤ tB ∧ tA + tB = |S| ∧ tA ≤ |sA| ∧ tB ≤ |sB| := by
@@ -46,7 +46,7 @@ lemma cap_split (sA sB S : ℝ) (h : sA + sB = S) :
 /-- `m_r(x) = r arcsin(x/r) + x √(1 - x²/r²)`. -/
 noncomputable def mr (r x : ℝ) : ℝ := r * arcsin (x / r) + x * √(1 - x ^ 2 / r ^ 2)
 
-/-- The third bound of Lemma 7.1 for area `1/4`: `B_r(p,q) = |1 - 4pq|/(4r) + (m_r(p) + m_r(q))/2`. -/
+/-- The third bound of Lemma 6.1 for area `1/4`: `B_r(p,q) = |1 - 4pq|/(4r) + (m_r(p) + m_r(q))/2`. -/
 noncomputable def Br (r p q : ℝ) : ℝ := |1 - 4 * p * q| / (4 * r) + (mr r p + mr r q) / 2
 
 lemma u_eq_R_sin : u = R * sin θ0 := by
@@ -65,7 +65,7 @@ lemma u_lt_half : u < 1 / 2 := by
   have hu2 : u ^ 2 < 1 / 4 := by nlinarith [sq_pos_of_pos hu]
   nlinarith
 
-/-- Lemma 7.1's bound is sharp at the candidate point: `B_R(u,u) = πR/6`. This is where the
+/-- Lemma 6.1's bound is sharp at the candidate point: `B_R(u,u) = πR/6`. This is where the
   equal-area equation `K u² = 1/4` enters. -/
 theorem Br_center : Br R u u = π * R / 6 := by
   have hR := R_pos

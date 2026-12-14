@@ -1,4 +1,4 @@
-"""Rigorous compactness bounds of Step 3 (Theorem 4.1 of disk4.tex).
+"""Rigorous compactness bounds of Step 3 (Theorem 4.1 of an earlier revision of disk4.tex, not in the condensed paper).
 
 Claim: if e^{i alpha} M_b(H_s) has every boundary-arc angle in [THMIN, THMAX], with b = r e^{i phi},
 r < 1, phi in [0, pi/2] (reflections), then s <= 0.99 and r <= 0.95.

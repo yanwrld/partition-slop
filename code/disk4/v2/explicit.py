@@ -2,7 +2,7 @@
 
 Each line checks one inequality between closed-form numbers, enclosed in
 interval arithmetic.  The proofs that reduce the claims to these inequalities
-are in the paper (Section 5 and 6); numbering follows the paper.
+are in the paper (Section 5 of the condensed paper); numbering follows the paper.
 """
 import sys, os, itertools
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -12,6 +12,7 @@ import cap
 from constants import certify
 from hgeo import gamma
 from ad import P
+ia.set_prec(120)   # constants.py (imported above) sets 160; fix the working precision explicitly here
 
 LAM, MU, NU, T0 = ia.I('0.45'), ia.I('2.2'), ia.I('-1.4'), ia.I('0.065')
 W1, W2 = ia.I('0.64'), ia.I('0.93')        # the area window [w1, w2]
