@@ -67,7 +67,7 @@ All hypotheses are `CapP Φ` / `CapI I` (the parametrization of Φ_0.45 and of I
 
 Numbers refer to the condensed `papers/disk4.pdf` (revision 5, condensed); the numbering of Sections 3–5 and of their definitions, lemmas and propositions is unchanged from revision 4, the main theorem is now Theorem 1.1 (it was 1.2). Build with `lake build DiskProof`, then
 `lake env lean DiskAxiomsCheck.lean`. Result: success, no `sorry`, no `axiom`, no `native_decide`;
-each of the 45 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
+each of the 80 theorems reports exactly `[propext, Classical.choice, Quot.sound]` (log: `disk_axioms.log`).
 
 ## What is proved
 
@@ -124,8 +124,7 @@ isoperimetric and Dido inequalities for C¹ curves, reflection for a single arc 
 | Stray | `region_perimeter_bound`, `stray_area_small_regions` | Section 9, Proposition 9.2, Step 1: Γ(s) ≥ c·s on [0,1/3), c = 6(2√(π/6)−1), so (2L₃ − 3)/c < 0.0919 and the stray area is below 0.0919 |
 | Stray | `delta_bounds_conn`, `delta_sum_le_moves` | Step 2: \|δᵢ\| ≤ A_S and Σ\|δᵢ\| ≤ 2Σb_k |
 | Stray | `prop_conn_arith` | Step 3 and the contradiction proving Proposition 9.2 (arithmetic; ½√(πb) > 2.8b for 0 < b ≤ 0.0919 is `sqrt_gain_pos`) |
-| LemmaHArith | `theorem_1_1_walls` | `hY`; existence/regularity of a minimizer in 𝒜' (Section 7: BV compactness, Lemma 7.1, Prop. 7.2, cited Thm 7.3 of Cicalese–Leonardi–Maggi, Prop. 7.4); `hconnA`; `hwalls`: every tidy split has a `WallConfig` (the output of Prop. 4.1 (Jordan curve theorem, Euler) and Prop. 5.1: island / two cross-walls / Y with two or three ends on one side, given by chains of C¹ constant-speed arcs with the incidence of the boundary chains, the enclosed areas (eq. (2), Jordan domains) and the topological dichotomy of Lemma 3.4, or the main case given by three C¹ walls and eq. (2)); `hdisc`: the Section 9 absorption data (Step 1 `3 + cA_S ≤ 2L`, Step 2 area bookkeeping, a `WallConfig` of the merged split, and for each moved cell `StrayCell`: Lemma 9.1's boundary input for the cell plus the pigeonhole `P(C) ≤ 2ℓ`). Replaces `hlayout` and the numerical fields of `Layout`/`LayoutA` and the bare `½√(πb) ≤ ℓ` of `theorem_1_1_geometric` |
-| `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 9.1 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
+| LemmaHArith | `lemmaH_opposite`, `lemmaH_adjacent` | arithmetic of the elementary proof of Lemma 9.1 (Lemma H), replacing the torus-profile citation (`code/n3/tricks/CONNECTEDNESS_NOTES.md`) |
 | LemmaHArith | `alpha_Y_one_side_K1`, `alpha_Y_all_one_side_K1`, `step3_K1` | the easy cases of Theorem 8.1 and Proposition 9.2, Step 3 with penalty K = 1 (a side result of the notes) |
 | GeomProj | `crossing` | **Lemma 4.4 (Crossing) of the long version (git commit `6ca82d6~1`; not in the condensed paper)**, for curves of bounded variation: if 1-Lipschitz projections of finitely many curves cover [0,1], their lengths sum to at least 1 |
 | GeomProj | `length_ge_two_projections`, `two_direction_length_ge_one` | the geometric core of Lemma 9.1 for curves of bounded variation in the plane: V(x) + V(y) ≤ √2·length, and walls whose two projections cover [0,1] up to full lines of measures σv, σh with σv + σh − σvσh ≤ 1/2 have total length ≥ 1 (also `crossing_measure`, `two_direction_crossing`) |
@@ -159,6 +158,7 @@ These replace all three ball-arithmetic checks for n = 3 (1,870 + 32,768 + 93,59
 | `theorem_7_2_hand`, `theorem_9_1_hand`, `theorem_1_1_geometric` | the combinatorial `Layout`/`LayoutA` fields (consequences of Lemmas 3.3 and 3.4, Euler count, unfolding), existence and regularity of a minimizer, and the Section 9 absorption data |
 | `main_geom_Lstar`, `main_geom_alpha` | the area link (equation (2)) and the wall/region incidence |
 | `lemmaH_opposite`, `lemmaH_adjacent` | the projection/area inputs of Lemma H (the case split and the full-line measure argument are hand-proved only) |
+| `theorem_1_1_walls` | `hY`; existence/regularity of a minimizer in 𝒜' (Section 7: BV compactness, Lemma 7.1, Prop. 7.2, cited Thm 7.3 of Cicalese–Leonardi–Maggi, Prop. 7.4); `hconnA`; `hwalls`: every tidy split has a `WallConfig` (the output of Prop. 4.1 (Jordan curve theorem, Euler) and Prop. 5.1: island / two cross-walls / Y with two or three ends on one side, given by chains of C¹ constant-speed arcs with the incidence of the boundary chains, the enclosed areas (eq. (2), Jordan domains) and the topological dichotomy of Lemma 3.4, or the main case given by three C¹ walls and eq. (2)); `hdisc`: the Section 9 absorption data (Step 1 `3 + cA_S ≤ 2L`, Step 2 area bookkeeping, a `WallConfig` of the merged split, and for each moved cell `StrayCell`: Lemma 9.1's boundary input for the cell plus the pigeonhole `P(C) ≤ 2ℓ`). Replaces `hlayout` and the numerical fields of `Layout`/`LayoutA` and the bare `½√(πb) ≤ ℓ` of `theorem_1_1_geometric` |
 
 ## Not formalized
 
